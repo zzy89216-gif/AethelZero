@@ -3,6 +3,7 @@ package com.aethelzero;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import com.aethelzero.config.AethelZeroConfig;
 import com.aethelzero.data.AnchorState;
 import com.aethelzero.entity.CorridorBoss;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -83,9 +84,14 @@ public class AethelZero implements ModInitializer {
         return type;
     }
 
-    /** 安全平台地板高度（寂静石庭高度带），落点在其上方一格。 */
-    static final int PLATFORM_Y = 160;
-    static final BlockPos LANDING = new BlockPos(0, PLATFORM_Y + 1, 2);
+    /** 安全平台地板高度（寂静石庭高度带，可配置），落点在其上方一格。 */
+    static int platformY() {
+        return AethelZeroConfig.platformY;
+    }
+
+    static BlockPos landing() {
+        return new BlockPos(0, platformY() + 1, 2);
+    }
 
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
@@ -104,6 +110,7 @@ public class AethelZero implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        AethelZeroConfig.load();
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
             entries.accept(QUIET_STONE);
             entries.accept(STILL_WOOD_LOG);
@@ -119,20 +126,21 @@ public class AethelZero implements ModInitializer {
                 if (!player.level().dimension().equals(DIMENSION)) continue;
                 // 维度规则：微重力缓降（摔落伤害减半靠 fallDistance 折算），孢光护符免减益占位
                 if (!player.onGround() && player.getDeltaMovement().y < -0.5) {
-                    player.setDeltaMovement(player.getDeltaMovement().multiply(1.0, 0.92, 1.0));
-                    player.fallDistance *= 0.5f;
+                    player.setDeltaMovement(player.getDeltaMovement().multiply(1.0, AethelZeroConfig.slowFallFactor, 1.0));
+                    player.fallDistance *= AethelZeroConfig.fallDistanceFactor;
                 }
                 AnchorState anchorState = AnchorState.get(server);
                 if (player.onGround() && player.getY() >= 0) {
                     anchorState.setAnchor(player.getUUID(), player.blockPosition());
                 }
-                if (player.getY() < -16) {
+                if (player.getY() < AethelZeroConfig.voidReturnY) {
                     ServerLevel level = server.getLevel(DIMENSION);
                     if (level == null) continue;
                     BlockPos anchor = anchorState.anchor(player.getUUID());
                     // 锚点已被挖掉/堵住就回安全平台，不把人送进虚空或方块里。
-                    BlockPos dest = anchor != null && isSafeStand(level, anchor) ? anchor : LANDING;
-                    if (dest == LANDING) ensurePlatform(level, anchorState);
+                    boolean useAnchor = anchor != null && isSafeStand(level, anchor);
+                    BlockPos dest = useAnchor ? anchor : landing();
+                    if (!useAnchor) ensurePlatform(level, anchorState);
                     player.teleportTo(level, dest.getX() + 0.5, dest.getY(),
                             dest.getZ() + 0.5, player.getYRot(), player.getXRot());
                     player.setDeltaMovement(0, 0, 0);
@@ -165,28 +173,28 @@ public class AethelZero implements ModInitializer {
                 for (int z = -3; z <= 3; z++) {
                     boolean corner = Math.abs(x) == 3 && Math.abs(z) == 3;
                     boolean border = Math.abs(x) == 3 || Math.abs(z) == 3;
-                    place(level, x, PLATFORM_Y, z,
+                    place(level, x, platformY(), z,
                             corner ? GLOW_CRYSTAL_BLOCK : border ? STILL_WOOD_PLANKS : QUIET_STONE_BRICKS);
-                    for (int y = PLATFORM_Y + 1; y <= PLATFORM_Y + 3; y++) {
+                    for (int y = platformY() + 1; y <= platformY() + 3; y++) {
                         place(level, x, y, z, Blocks.AIR);
                     }
                 }
             }
-            place(level, 0, PLATFORM_Y, 0, CORRIDOR_ALTAR);
+            place(level, 0, platformY(), 0, CORRIDOR_ALTAR);
             state.setPlatformBuilt();
-        } else if (!isSafeStand(level, LANDING)) {
+        } else if (!isSafeStand(level, landing())) {
             for (int x = -3; x <= 3; x++) {
                 for (int z = -3; z <= 3; z++) {
-                    BlockPos floor = new BlockPos(x, PLATFORM_Y, z);
+                    BlockPos floor = new BlockPos(x, platformY(), z);
                     if (level.getBlockState(floor).isAir()) {
-                        place(level, x, PLATFORM_Y, z, QUIET_STONE_BRICKS);
+                        place(level, x, platformY(), z, QUIET_STONE_BRICKS);
                     }
                 }
             }
-            place(level, LANDING.getX(), LANDING.getY(), LANDING.getZ(), Blocks.AIR);
-            place(level, LANDING.getX(), LANDING.getY() + 1, LANDING.getZ(), Blocks.AIR);
+            place(level, landing().getX(), landing().getY(), landing().getZ(), Blocks.AIR);
+            place(level, landing().getX(), landing().getY() + 1, landing().getZ(), Blocks.AIR);
         }
-        if (!state.ruinBuilt()) {
+        if (AethelZeroConfig.testRuin && !state.ruinBuilt()) {
             buildTestRuin(level);
             state.setRuinBuilt();
         }
@@ -194,26 +202,26 @@ public class AethelZero implements ModInitializer {
 
     /** 代码生成的测试遗迹：平台东侧小石亭 + 桥 + 战利品箱，非世界生成结构、不随新区块刷。 */
     private static void buildTestRuin(ServerLevel level) {
-        for (int x = 4; x <= 5; x++) place(level, x, PLATFORM_Y, 0, STILL_WOOD_PLANKS);
+        for (int x = 4; x <= 5; x++) place(level, x, platformY(), 0, STILL_WOOD_PLANKS);
         for (int x = 6; x <= 10; x++) {
             for (int z = -2; z <= 2; z++) {
-                place(level, x, PLATFORM_Y, z, QUIET_STONE_BRICKS);
-                for (int y = PLATFORM_Y + 1; y <= PLATFORM_Y + 3; y++) {
+                place(level, x, platformY(), z, QUIET_STONE_BRICKS);
+                for (int y = platformY() + 1; y <= platformY() + 3; y++) {
                     place(level, x, y, z, Blocks.AIR);
                 }
                 boolean edge = x == 6 || x == 10 || z == -2 || z == 2;
-                if (edge) place(level, x, PLATFORM_Y + 4, z, STILL_WOOD_PLANKS);
+                if (edge) place(level, x, platformY() + 4, z, STILL_WOOD_PLANKS);
             }
         }
         for (int x : new int[]{6, 10}) {
             for (int z : new int[]{-2, 2}) {
-                for (int y = PLATFORM_Y + 1; y <= PLATFORM_Y + 3; y++) {
+                for (int y = platformY() + 1; y <= platformY() + 3; y++) {
                     place(level, x, y, z, STILL_WOOD_LOG);
                 }
             }
         }
-        place(level, 8, PLATFORM_Y + 4, 0, GLOW_CRYSTAL_BLOCK);
-        BlockPos chestPos = new BlockPos(8, PLATFORM_Y + 1, 0);
+        place(level, 8, platformY() + 4, 0, GLOW_CRYSTAL_BLOCK);
+        BlockPos chestPos = new BlockPos(8, platformY() + 1, 0);
         place(level, chestPos.getX(), chestPos.getY(), chestPos.getZ(), Blocks.CHEST);
         if (level.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) {
             chest.setItem(13, new ItemStack(RUIN_COMPASS));
@@ -244,10 +252,10 @@ public class AethelZero implements ModInitializer {
                 AnchorState anchorState = AnchorState.get(serverPlayer.server);
                 ensurePlatform(target, anchorState);
                 if (anchorState.markEntered(serverPlayer.getUUID())) {
-                    anchorState.setAnchor(serverPlayer.getUUID(), LANDING);
+                    anchorState.setAnchor(serverPlayer.getUUID(), landing());
                 }
-                serverPlayer.teleportTo(target, LANDING.getX() + 0.5, LANDING.getY(),
-                        LANDING.getZ() + 0.5, serverPlayer.getYRot(), serverPlayer.getXRot());
+                serverPlayer.teleportTo(target, landing().getX() + 0.5, landing().getY(),
+                        landing().getZ() + 0.5, serverPlayer.getYRot(), serverPlayer.getXRot());
                 serverPlayer.setDeltaMovement(0, 0, 0);
                 serverPlayer.fallDistance = 0;
             }
