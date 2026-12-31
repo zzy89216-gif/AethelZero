@@ -1,17 +1,17 @@
 # 机制与配置
 
-- 祭坛右键进出维度，落点为 y=160 安全平台（7×7，中心回城祭坛、四角辉晶照明）；首次进入强制生成并清上方三格，之后进维度检查落点支撑、缺失补地板（未真机）。
-- 测试遗迹：平台东侧代码生成小石亭（桥+四柱+战利品箱含遗迹罗盘），只生成一次、拆掉不重刷；不是世界生成结构，不随新区块出现、无 locate。
-- 虚空折返：Y<-16 传回最近安全锚点；锚点已被挖掉/堵住或无锚点时回安全平台落点。
-- 微重力缓降：维度内下落减速、摔落距离折半。
-- Boss 三阶段加速，血条同步，掉落推进道具。
-- 配置：`config/aethelzero.properties`（首次启动生成），可调 platform_y、void_return_y、slow_fall_factor、fall_distance_factor、test_ruin，数值自动钳制；改 platform_y 只影响新生成平台。游戏内配置界面未做（可选兼容批次评估 Mod Menu/Cloth，不硬依赖）。
-- 联机：服务端逻辑在 ServerTick；锚点、首次进入标记、平台/遗迹生成标记走服务端 SavedData 持久化（`aethelzero_anchors`），重启不丢。压测未做。
+- 右键祭坛进出维度，落点是 y=160 的安全平台（7×7，中心是回城祭坛，四角用辉晶照明）。首次进入时强制生成平台，并清空落点上方三格；之后每次进入都会检查落点有没有支撑，缺了就补上地板（未真机验证）。
+- 测试遗迹：安全平台东侧由代码生成的小石亭（桥、四根柱子、一个含遗迹罗盘的战利品箱），只生成一次，拆掉后不会重新生成。它不是随世界生成的结构，不会出现在新区块里，也不能用 `/locate` 定位。
+- 虚空折返：跌到 Y < -16 时传回最近的安全锚点；锚点被挖掉、被堵住，或还没有锚点时，回到安全平台。
+- 微重力缓降：维度内下落更慢，摔落距离减半计算。
+- Boss 血量越低，阶段越高，移动越快；血条同步显示，掉落推进用的道具。
+- 配置：`config/aethelzero.properties`（首次启动时生成），可调 `platform_y`、`void_return_y`、`slow_fall_factor`、`fall_distance_factor`、`test_ruin`，超出范围的数值会自动限制在允许范围内；改 `platform_y` 只影响之后新生成的平台。装了 Mod Menu + Cloth Config 时可在游戏内改配置（可选兼容，不硬依赖，见 [compat.md](compat.md)）；没装就改配置文件。
+- 联机：相关逻辑在服务端 tick 中运行；安全锚点、首次进入标记、平台与遗迹的生成标记都保存在服务端（SavedData `aethelzero_anchors`），重启后不丢失。联机压测还没做。
 
-## 原版互通
+## 与原版互通
 
-- 苍木进 `minecraft:logs/planks/logs_that_burn` 与木制楼梯/台阶/栅栏/门等 Tag，原版配方（木棍、工作台等）与熔炉燃料自动接受；烧炭配方齐。
-- 断界合金锭/块、蚀铜块、辉晶块进 `c:ingots/*`、`c:storage_blocks/*`、`c:gems/*`，并提供 `forge:` 别名 Tag 照顾旧数据包；静石镐进 `minecraft:pickaxes`、`enchantable/mining`、`c:tools/pickaxes`，附魔台类模组自动识别。
-- 自有配方用 Tag 取材：木棍用 `#c:rods/wooden`（原版/其他模组木棍都行），祭坛砖接受静石砖或原版石砖。
-- 建材变种：静石/静石砖楼梯台阶墙按钮压力板，苍木楼梯台阶栅栏栅栏门门活板门按钮压力板、去皮原木；切石机配方齐。告示牌/船/树叶/树苗未做。
-- Create：1.21.1 无 Create Fabric 版，Fabric 侧靠上述 `c:` Tag 与 NeoForge 版共用数据；Create 加工条件配方在 NeoForge 移植批做，不在 Fabric jar 里塞无效配方类型。
+- 苍木进了 `minecraft:logs`、`minecraft:planks`、`minecraft:logs_that_burn` 等原版 Tag，以及木制楼梯、台阶、栅栏、门等 Tag，原版配方（木棍、工作台等）和熔炉燃料都会自动认它；也能烧成木炭。
+- 断界合金锭与块、蚀铜块、辉晶块进了 `c:ingots/*`、`c:storage_blocks/*`、`c:gems/*`，另外提供 `forge:` 别名 Tag，兼容旧数据包；静石镐进了 `minecraft:pickaxes`、`minecraft:enchantable/mining`、`c:tools/pickaxes`，附魔台类模组能自动识别。
+- 本模组的配方按 Tag 取材：木棍用 `#c:rods/wooden`（原版或其他模组的木棍都行），祭坛砖接受静石砖或原版石砖。
+- 建材变种：静石与静石砖有楼梯、台阶、墙、按钮、压力板；苍木有楼梯、台阶、栅栏、栅栏门、门、活板门、按钮、压力板和去皮原木；切石机配方齐全。告示牌、船、树叶、树苗还没做。
+- Create：1.21.1 没有 Create 的 Fabric 版，Fabric 版靠上面的 `c:` Tag 与 NeoForge 版共用数据；Create 加工的条件配方只放在 NeoForge 版里，不往 Fabric 的 jar 里塞用不上的配方类型。
