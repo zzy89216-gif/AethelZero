@@ -26,8 +26,24 @@
 - Cloth Config + Mod Menu：已接入可选配置界面（compileOnly + modmenu 入口点）；只装 Mod Menu 没装 Cloth 时无界面，改配置文件。
 - 暮色森林等维度模组：共存冒烟（维度 id、传送触发不冲突）。
 
-## 第三批（P2/P3，计划）
+## 第三批（P2/P3）
 
-- Mekanism / AE2（NeoForge）：`c:dusts/*` 等 Tag 已备，条件配方后补。
-- Apotheosis 附魔 Tag、JourneyMap 深度、Aether/BetterNether/BetterEnd 共存冒烟、Patchouli 指南书评估。
+- Curios（NeoForge）：已备数据 Tag（`curios:necklace` 孢光护符、`curios:ring` 回廊神器），Fabric jar 内无 Curios 时被忽略；NeoForge 移植批验证槽位声明。
+- Mekanism / AE2（NeoForge）：锭/块/宝石已进 `c:` Tag，其矿石处理靠 Tag 自动识别；自有粉/板/齿轮物品未做，条件配方等 NeoForge 批。
+- Apotheosis / Enchanting Infuser：靠原版附魔 Tag 数据兼容（见第一批），无自有附魔需注册。
+- 维度类共存（暮色森林/Aether/BetterNether/BetterEnd）：维度 id 唯一、传送只认自家祭坛、不往其他维度塞结构；共存冒烟未真机，不宣称已测。
 - Botania：官方 1.21.1 未公开发布，等API；不对非官方移植写代码。
+- Patchouli 指南书：评估后暂不引入（避免多一个前置），指南靠 JEI 信息页与进度树。
+
+## 整合包作者说明
+
+- id 稳定承诺：维度 `aethelzero:aethelzero`、物品/方块/进度 id 不改名，FTB Quests/Chunks、KubeJS 可直接引用。
+- Waystones 等跨维度传送会绕过祭坛门槛，整合包作者可在其配置里限制跨维度；AethelZero 不拦截。
+- KubeJS 示例（改配方/加 Tag 走数据驱动即可）：
+
+```js
+// server_scripts 示例：让原版石砖也能切静石砖
+ServerEvents.recipes(event => {
+  event.stonecutting('aethelzero:quiet_stone_bricks', 'minecraft:stone_bricks')
+})
+```
