@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package com.aethelzero.entity;
 
+// 三大 Boss 共用实体：阶段、血条与掉落由数据区分，模型暂借人形模型加原创贴图。
+
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerPlayer;

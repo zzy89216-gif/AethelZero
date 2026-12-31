@@ -1,0 +1,49 @@
+# AethelZero
+
+[简体中文](README.md) | [English](README.en.md)
+
+[![CI](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml/badge.svg?style=for-the-badge)](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/zzy89216-gif/AethelZero?include_prereleases&label=release&style=for-the-badge)](https://github.com/zzy89216-gif/AethelZero/releases)
+[![Stars](https://img.shields.io/github/stars/zzy89216-gif/AethelZero?style=for-the-badge)](https://github.com/zzy89216-gif/AethelZero/stargazers)
+[![License](https://img.shields.io/badge/license-LGPL--3.0-blue?style=for-the-badge)](LICENSE)
+
+A vertical megastructure shattered by time, floating high above the world: five biomes with their own ecosystems, a clear line of progression, custom physics, and multi-phase bosses.
+
+> **Status: 0.3.0, the first prerelease (1.21.1 Fabric as the main version, plus a 1.21.1 NeoForge port).** It builds in CI but has not been tested in game yet, and it is not a stable release. The dimension, five biomes, three material tiers, three bosses, the advancement tree, the safety platform, saved safety anchors, and one code-generated test ruin are in as a first playable pass. World-generated structures (Jigsaw structures placed with chunks) and multiplayer load testing are not done yet. Platform height, void return, and slow fall can be tuned in the config file, or in game if you also install Mod Menu and Cloth Config. See [docs/versions.md](docs/versions.md) for the version matrix and [docs/mechanics.md](docs/mechanics.md) for how the mechanics work (both in Chinese).
+
+## What you play
+
+**AethelZero** has no flat continent like the Overworld — only floating ecosystems, suspended bodies of water, mechanical ruins, and abyssal rifts. The deeper you go and the higher you climb, the more the rules and the dangers change.
+
+- Five biomes: Quiet Courtyard, Refracted Shallows, Rusted Megastructure, Sporeglow Rift, and Fractured Firmament
+- Three bosses: Mechanical Sentry, Sporeglow Altar, and Corridor Sovereign
+- Three material tiers, with wood and ores that work with vanilla
+- Low-gravity slow fall, void return, and a safety platform
+
+## Versions and downloads
+
+| Game version | Loader | Status |
+| --- | --- | --- |
+| 1.21.1 | Fabric | Main version, first prerelease |
+| 1.21.1 | NeoForge | Port, first prerelease |
+| 1.20.1 | Forge | Planned |
+| 26.1.2 | NeoForge | Planned |
+| 26.4.1 | Fabric | Planned |
+| 26.4.1 | NeoForge | On hold until it is stable |
+| 1.12.2 | Forge | Ported last |
+
+Downloads are on the [Releases](https://github.com/zzy89216-gif/AethelZero/releases) page. This prerelease has not been tested in game; if it crashes, please open an issue and attach the log.
+
+## License
+
+The code is licensed under [LGPL-3.0](LICENSE). Art, models, audio, and story text are all rights reserved.
+
+## Contributors
+
+[![Contributors](https://contrib.rocks/image?repo=zzy89216-gif/AethelZero)](https://github.com/zzy89216-gif/AethelZero/graphs/contributors)
+
+## Star history
+
+[![Star History](https://api.star-history.com/svg?repos=zzy89216-gif/AethelZero&type=Date)](https://star-history.com/#zzy89216-gif/AethelZero&Date)
+
+Engineering notes are in [HANDOFF.md](HANDOFF.md) (Chinese).
