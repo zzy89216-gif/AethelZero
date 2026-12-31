@@ -2,12 +2,15 @@
 package com.aethelzero.client;
 
 import com.aethelzero.AethelZero;
+import com.aethelzero.entity.CorridorBoss;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.model.ZombieModel;
 import net.minecraft.client.model.geom.ModelLayers;
-import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
 
 public class AethelZeroClient implements ClientModInitializer {
     @Override
@@ -17,13 +20,21 @@ public class AethelZeroClient implements ClientModInitializer {
         register(AethelZero.CORRIDOR_SOVEREIGN, "textures/entity/corridor_sovereign.png");
     }
 
-    private void register(net.minecraft.world.entity.EntityType<com.aethelzero.entity.CorridorBoss> type, String texture) {
-        EntityRendererRegistry.register(type, context -> new HumanoidMobRenderer<>(
-                context, new ZombieModel<>(context.bakeLayer(ModelLayers.ZOMBIE)), 0.6f) {
-            @Override
-            public ResourceLocation getTextureLocation(com.aethelzero.entity.CorridorBoss entity) {
-                return AethelZero.id(texture);
-            }
-        });
+    private void register(EntityType<CorridorBoss> type, String texture) {
+        EntityRendererRegistry.register(type, context -> new BossRenderer(context, texture));
+    }
+
+    static class BossRenderer extends LivingEntityRenderer<CorridorBoss, ZombieModel<CorridorBoss>> {
+        private final ResourceLocation texture;
+
+        BossRenderer(EntityRendererProvider.Context context, String texture) {
+            super(context, new ZombieModel<>(context.bakeLayer(ModelLayers.ZOMBIE)), 0.6f);
+            this.texture = AethelZero.id(texture);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(CorridorBoss entity) {
+            return texture;
+        }
     }
 }
