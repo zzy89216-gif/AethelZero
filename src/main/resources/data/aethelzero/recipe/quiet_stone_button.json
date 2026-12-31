@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:quiet_stone"
+  ],
+  "result": {
+    "id": "aethelzero:quiet_stone_button",
+    "count": 1
+  }
+}

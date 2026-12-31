@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "#aethelzero:still_wood_logs",
+  "result": {
+    "id": "minecraft:charcoal",
+    "count": 1
+  },
+  "experience": 0.15,
+  "cookingtime": 200
+}

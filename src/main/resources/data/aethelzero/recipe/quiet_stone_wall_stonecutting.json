@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "aethelzero:quiet_stone",
+  "result": {
+    "id": "aethelzero:quiet_stone_wall",
+    "count": 1
+  }
+}

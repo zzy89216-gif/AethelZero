@@ -35,5 +35,22 @@
   "advancement.aethelzero.altar": "共鸣",
   "advancement.aethelzero.altar.desc": "击败孢光圣坛",
   "advancement.aethelzero.sovereign": "终局主宰",
-  "advancement.aethelzero.sovereign.desc": "击败断界主宰"
+  "advancement.aethelzero.sovereign.desc": "击败断界主宰",
+  "block.aethelzero.quiet_stone_stairs": "静石楼梯",
+  "block.aethelzero.quiet_stone_slab": "静石台阶",
+  "block.aethelzero.quiet_stone_wall": "静石墙",
+  "block.aethelzero.quiet_stone_brick_stairs": "静石砖楼梯",
+  "block.aethelzero.quiet_stone_brick_slab": "静石砖台阶",
+  "block.aethelzero.quiet_stone_brick_wall": "静石砖墙",
+  "block.aethelzero.still_wood_stairs": "苍木楼梯",
+  "block.aethelzero.still_wood_slab": "苍木台阶",
+  "block.aethelzero.still_wood_fence": "苍木栅栏",
+  "block.aethelzero.still_wood_fence_gate": "苍木栅栏门",
+  "block.aethelzero.still_wood_door": "苍木门",
+  "block.aethelzero.still_wood_trapdoor": "苍木活板门",
+  "block.aethelzero.still_wood_button": "苍木按钮",
+  "block.aethelzero.still_wood_pressure_plate": "苍木压力板",
+  "block.aethelzero.quiet_stone_button": "静石按钮",
+  "block.aethelzero.quiet_stone_pressure_plate": "静石压力板",
+  "block.aethelzero.stripped_still_wood_log": "去皮苍木原木"
 }

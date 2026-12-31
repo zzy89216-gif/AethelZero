@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "aethelzero:block/quiet_stone_brick_slab"
+    },
+    "type=top": {
+      "model": "aethelzero:block/quiet_stone_brick_slab_top"
+    },
+    "type=double": {
+      "model": "aethelzero:block/quiet_stone_bricks"
+    }
+  }
+}

@@ -7,7 +7,7 @@
   ],
   "key": {
     "Q": "aethelzero:quiet_stone",
-    "S": "minecraft:stick"
+    "S": "#c:rods/wooden"
   },
   "result": {
     "id": "aethelzero:quiet_stone_pickaxe",

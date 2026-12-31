@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "aethelzero:block/quiet_stone",
+    "top": "aethelzero:block/quiet_stone",
+    "side": "aethelzero:block/quiet_stone"
+  }
+}

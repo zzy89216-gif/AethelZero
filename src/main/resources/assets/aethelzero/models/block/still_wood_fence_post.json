@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/fence_post",
+  "textures": {
+    "texture": "aethelzero:block/still_wood_planks"
+  }
+}

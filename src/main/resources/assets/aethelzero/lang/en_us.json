@@ -35,5 +35,22 @@
   "advancement.aethelzero.altar": "Resonance",
   "advancement.aethelzero.altar.desc": "Defeat the Sporeglow Altar",
   "advancement.aethelzero.sovereign": "Sovereign",
-  "advancement.aethelzero.sovereign.desc": "Defeat the Corridor Sovereign"
+  "advancement.aethelzero.sovereign.desc": "Defeat the Corridor Sovereign",
+  "block.aethelzero.quiet_stone_stairs": "Quiet Stone Stairs",
+  "block.aethelzero.quiet_stone_slab": "Quiet Stone Slab",
+  "block.aethelzero.quiet_stone_wall": "Quiet Stone Wall",
+  "block.aethelzero.quiet_stone_brick_stairs": "Quiet Stone Brick Stairs",
+  "block.aethelzero.quiet_stone_brick_slab": "Quiet Stone Brick Slab",
+  "block.aethelzero.quiet_stone_brick_wall": "Quiet Stone Brick Wall",
+  "block.aethelzero.still_wood_stairs": "Stillwood Stairs",
+  "block.aethelzero.still_wood_slab": "Stillwood Slab",
+  "block.aethelzero.still_wood_fence": "Stillwood Fence",
+  "block.aethelzero.still_wood_fence_gate": "Stillwood Fence Gate",
+  "block.aethelzero.still_wood_door": "Stillwood Door",
+  "block.aethelzero.still_wood_trapdoor": "Stillwood Trapdoor",
+  "block.aethelzero.still_wood_button": "Stillwood Button",
+  "block.aethelzero.still_wood_pressure_plate": "Stillwood Pressure Plate",
+  "block.aethelzero.quiet_stone_button": "Quiet Stone Button",
+  "block.aethelzero.quiet_stone_pressure_plate": "Quiet Stone Pressure Plate",
+  "block.aethelzero.stripped_still_wood_log": "Stripped Stillwood Log"
 }
