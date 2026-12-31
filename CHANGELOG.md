@@ -12,4 +12,5 @@
 - 兼容第一批：JEI 信息页（可选）、Sodium/地图数据兼容、Trinkets 饰品 Tag、附魔 Tag，见 docs/compat.md
 - 兼容第二批：Mod Menu + Cloth Config 可选配置界面（缺失回退配置文件）
 - 兼容第三批：Curios 数据 Tag、整合包作者说明（id 稳定/Waystones/KubeJS 示例）
+- NeoForge 1.21.1 移植（共享数据/资源，Create 条件配方、Curios Tag）；26.4.1 NeoForge 延缓等稳定
 - 未真机验证，世界生成结构/压测未做
