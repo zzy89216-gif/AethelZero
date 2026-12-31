@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package com.aethelzero.data;
 
+// 锚点持久化：记录玩家进入前位置与安全锚点，重启不丢。
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;

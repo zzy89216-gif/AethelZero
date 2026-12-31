@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package com.aethelzero.config;
 
+// 配置：平台高度、折返线、缓降系数、遗迹开关，改后重启生效。
+
 import com.aethelzero.AethelZero;
 
 import java.io.IOException;
