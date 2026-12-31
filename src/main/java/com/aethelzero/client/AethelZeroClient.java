@@ -5,7 +5,7 @@ import com.aethelzero.AethelZero;
 import com.aethelzero.entity.CorridorBoss;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.minecraft.client.model.ZombieModel;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -24,11 +24,11 @@ public class AethelZeroClient implements ClientModInitializer {
         EntityRendererRegistry.register(type, context -> new BossRenderer(context, texture));
     }
 
-    static class BossRenderer extends LivingEntityRenderer<CorridorBoss, ZombieModel<CorridorBoss>> {
+    static class BossRenderer extends LivingEntityRenderer<CorridorBoss, HumanoidModel<CorridorBoss>> {
         private final ResourceLocation texture;
 
         BossRenderer(EntityRendererProvider.Context context, String texture) {
-            super(context, new ZombieModel<>(context.bakeLayer(ModelLayers.ZOMBIE)), 0.6f);
+            super(context, new HumanoidModel<>(context.bakeLayer(ModelLayers.PLAYER)), 0.6f);
             this.texture = AethelZero.id(texture);
         }
 
