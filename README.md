@@ -1,5 +1,7 @@
 # AethelZero（断界回廊）
 
+[![CI](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml/badge.svg)](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml)
+
 > 设计文档：探索被时间切碎的垂直多层高空巨构，体验独立生态群系、强引导推进线、专属物理规则与多阶段机制 Boss。
 
 > **当前状态：设计阶段，还没有可运行代码，也没有发布版本。** 下文是设计目标，不代表已实现。进度见第七节路线图。Minecraft 版本与加载器（Fabric / NeoForge 等）尚未定，M1 工程骨架时确定。

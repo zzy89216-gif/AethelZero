@@ -4,22 +4,84 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+# 同一分支新推送取消旧运行，省额度
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
 jobs:
-  build:
+  docs:
+    name: 文档检查
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      # 工程骨架（M1）落地前仓库没有代码，只做占位检查，不假装构建。
-      # 有 gradlew 后自动走真实构建；届时按实际加载器与 JDK 版本调整 setup-java。
-      - name: 构建（有 Gradle 工程时）
+      - name: 检查 Markdown 内部链接与格式
+        run: python3 scripts/ci/check_docs.py
+
+  validate:
+    name: 资源与配置校验
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 安装 PyYAML
+        run: pip install --quiet pyyaml
+      - name: 校验 JSON / YAML、资源命名、语言文件、模型贴图引用
+        run: python3 scripts/ci/check_resources.py
+      - name: 许可证头检查（只警告）
+        run: python3 scripts/ci/check_license_headers.py
+
+  build:
+    name: 构建
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: 检测 Gradle 工程
+        id: detect
         run: |
           if [ -f ./gradlew ]; then
-            chmod +x ./gradlew
-            ./gradlew build
+            echo "has_gradle=true" >> "$GITHUB_OUTPUT"
           else
-            echo "暂无 Gradle 工程，跳过构建（M1 工程骨架待落地）"
+            echo "has_gradle=false" >> "$GITHUB_OUTPUT"
+            echo "暂无 Gradle 工程，跳过构建（设计阶段，加载器未定，M1 工程骨架待落地）"
           fi
+      # 有工程后才装 JDK。版本先用 21，M1 定加载器与 Minecraft 版本时按实际调整。
+      - name: 安装 JDK 21
+        if: steps.detect.outputs.has_gradle == 'true'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Gradle 缓存
+        if: steps.detect.outputs.has_gradle == 'true'
+        uses: gradle/actions/setup-gradle@v4
+      - name: 构建与测试
+        if: steps.detect.outputs.has_gradle == 'true'
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build --stacktrace
+      - name: 上传构建产物 jar
+        if: steps.detect.outputs.has_gradle == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: aethelzero-jar-${{ github.sha }}
+          path: build/libs/*.jar
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: 上传测试报告（失败时）
+        if: failure() && steps.detect.outputs.has_gradle == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-${{ github.sha }}
+          path: |
+            build/reports/
+            build/test-results/
+          if-no-files-found: ignore
+          retention-days: 14
