@@ -9,4 +9,5 @@
 - 配置文件 config/aethelzero.properties（平台高度、虚空折返线、缓降系数、测试遗迹开关）
 - 未真机验证，世界生成结构/游戏内配置界面/压测未做
 - 原版互通：建材变种齐（楼梯/台阶/墙/栅栏/门等）、c:/forge:/minecraft: Tag、配方接受原版材料、苍木燃料/烧炭/切石
+- 兼容第一批：JEI 信息页（可选）、Sodium/地图数据兼容、Trinkets 饰品 Tag、附魔 Tag，见 docs/compat.md
 - 未真机验证，世界生成结构/配置/压测未做

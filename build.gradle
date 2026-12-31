@@ -5,12 +5,17 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 base { archivesName = project.archives_base_name }
-repositories { mavenCentral() }
+repositories {
+    mavenCentral()
+    maven { url 'https://maven.blamejared.com' }
+}
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    // JEI 可选兼容：只编译期引用 API，不打包、不硬依赖。
+    modCompileOnly "mezz.jei:jei-1.21.1-fabric-api:19.8.4.113"
 }
 processResources {
     inputs.property 'version', project.version
