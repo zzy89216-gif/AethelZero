@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package com.aethelzero.compat;
 
+// 兼容探测：可选模组缺失时静默跳过，绝不硬依赖。
+
 import com.aethelzero.AethelZero;
 import net.fabricmc.loader.api.FabricLoader;
 

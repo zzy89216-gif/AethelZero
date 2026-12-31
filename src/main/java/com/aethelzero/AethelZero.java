@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package com.aethelzero;
 
+// 主入口：注册方块/物品/实体、祭坛传送、虚空折返与微重力。服务端逻辑在此，客户端渲染见 client 包。
+
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import com.aethelzero.config.AethelZeroConfig;

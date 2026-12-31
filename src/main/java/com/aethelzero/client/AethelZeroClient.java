@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 package com.aethelzero.client;
 
+// 客户端入口：只做渲染注册，严禁服务端引用本包。
+
 import com.aethelzero.AethelZero;
 import com.aethelzero.entity.CorridorBoss;
 import net.fabricmc.api.ClientModInitializer;
