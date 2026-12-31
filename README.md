@@ -1,9 +1,9 @@
 # AethelZero（断界回廊）
 
-[![CI](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml/badge.svg)](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/zzy89216-gif/AethelZero?include_prereleases&label=release)](https://github.com/zzy89216-gif/AethelZero/releases)
-[![Stars](https://img.shields.io/github/stars/zzy89216-gif/AethelZero)](https://github.com/zzy89216-gif/AethelZero/stargazers)
-[![License](https://img.shields.io/badge/license-LGPL--3.0-blue)](LICENSE)
+[![CI](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml/badge.svg?style=for-the-badge)](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/zzy89216-gif/AethelZero?include_prereleases&label=release&style=for-the-badge)](https://github.com/zzy89216-gif/AethelZero/releases)
+[![Stars](https://img.shields.io/github/stars/zzy89216-gif/AethelZero?style=for-the-badge)](https://github.com/zzy89216-gif/AethelZero/stargazers)
+[![License](https://img.shields.io/badge/license-LGPL--3.0-blue?style=for-the-badge)](LICENSE)
 
 探索被时间切碎的垂直多层高空巨构：独立生态群系、强引导推进线、专属物理规则与多阶段机制 Boss。
 
