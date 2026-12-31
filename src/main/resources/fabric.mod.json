@@ -4,9 +4,23 @@
   "version": "${version}",
   "name": "AethelZero",
   "description": "断界回廊：垂直分层高空维度模组（M1 骨架）",
-  "authors": ["zzy"],
+  "authors": [
+    "zzy"
+  ],
   "license": "LGPL-3.0-only",
   "environment": "*",
-  "entrypoints": { "main": ["com.aethelzero.AethelZero"] },
-  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~1.21.1", "java": ">=21", "fabric-api": "*" }
+  "entrypoints": {
+    "main": [
+      "com.aethelzero.AethelZero"
+    ],
+    "client": [
+      "com.aethelzero.client.AethelZeroClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
 }
