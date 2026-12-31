@@ -19,5 +19,11 @@
   "item.aethelzero.spore_ward": "孢光护符",
   "biome.aethelzero.rusted_megastructure": "锈蚀巨构",
   "biome.aethelzero.sporeglow_rift": "孢光裂谷",
-  "biome.aethelzero.fractured_firmament": "断界穹顶"
+  "biome.aethelzero.fractured_firmament": "断界穹顶",
+  "entity.aethelzero.mechanical_sentry": "机械哨塔",
+  "entity.aethelzero.sporeglow_altar": "孢光圣坛",
+  "entity.aethelzero.corridor_sovereign": "断界主宰",
+  "item.aethelzero.mechanical_sentry_spawn_egg": "机械哨塔刷怪蛋",
+  "item.aethelzero.sporeglow_altar_spawn_egg": "孢光圣坛刷怪蛋",
+  "item.aethelzero.corridor_sovereign_spawn_egg": "断界主宰刷怪蛋"
 }

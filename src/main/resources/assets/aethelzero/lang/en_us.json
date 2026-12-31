@@ -19,5 +19,11 @@
   "item.aethelzero.spore_ward": "Spore Ward",
   "biome.aethelzero.rusted_megastructure": "Rusted Megastructure",
   "biome.aethelzero.sporeglow_rift": "Sporeglow Rift",
-  "biome.aethelzero.fractured_firmament": "Fractured Firmament"
+  "biome.aethelzero.fractured_firmament": "Fractured Firmament",
+  "entity.aethelzero.mechanical_sentry": "Mechanical Sentry",
+  "entity.aethelzero.sporeglow_altar": "Sporeglow Altar",
+  "entity.aethelzero.corridor_sovereign": "Corridor Sovereign",
+  "item.aethelzero.mechanical_sentry_spawn_egg": "Mechanical Sentry Spawn Egg",
+  "item.aethelzero.sporeglow_altar_spawn_egg": "Sporeglow Altar Spawn Egg",
+  "item.aethelzero.corridor_sovereign_spawn_egg": "Corridor Sovereign Spawn Egg"
 }

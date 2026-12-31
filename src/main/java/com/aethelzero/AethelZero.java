@@ -3,7 +3,12 @@ package com.aethelzero;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import com.aethelzero.entity.CorridorBoss;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -63,6 +68,20 @@ public class AethelZero implements ModInitializer {
     public static final Item QUIET_STONE_PICKAXE = registerItem("quiet_stone_pickaxe",
             new PickaxeItem(Tiers.STONE, new Item.Properties().attributes(
                     PickaxeItem.createAttributes(Tiers.STONE, 1.0f, -2.8f))));
+
+    public static final EntityType<CorridorBoss> MECHANICAL_SENTRY = registerBoss("mechanical_sentry", 200, 8, 0.30);
+    public static final EntityType<CorridorBoss> SPOREGLOW_ALTAR = registerBoss("sporeglow_altar", 320, 11, 0.32);
+    public static final EntityType<CorridorBoss> CORRIDOR_SOVEREIGN = registerBoss("corridor_sovereign", 500, 15, 0.34);
+
+    private static EntityType<CorridorBoss> registerBoss(String name, double health, double damage, double speed) {
+        EntityType<CorridorBoss> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, id(name),
+                EntityType.Builder.of(CorridorBoss::new, MobCategory.MONSTER)
+                        .sized(1.2f, 2.6f).clientTrackingRange(10).build(name));
+        FabricDefaultAttributeRegistry.register(type, CorridorBoss.createAttributes(health, damage, speed));
+        Registry.register(BuiltInRegistries.ITEM, id(name + "_spawn_egg"),
+                new SpawnEggItem(type, 0x6a5acd, 0x2e8b57, new Item.Properties()));
+        return type;
+    }
 
     private static final Map<UUID, BlockPos> SAFE_ANCHORS = new HashMap<>();
 
