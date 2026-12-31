@@ -30,7 +30,6 @@ A vertical megastructure shattered by time, floating high above the world: five 
 | 26.1.2 | NeoForge | Planned |
 | 26.4.1 | Fabric | Planned |
 | 26.4.1 | NeoForge | On hold until it is stable |
-| 1.12.2 | Forge | Ported last |
 
 Downloads are on the [Releases](https://github.com/zzy89216-gif/AethelZero/releases) page. This prerelease has not been tested in game; if it crashes, please open an issue and attach the log.
 

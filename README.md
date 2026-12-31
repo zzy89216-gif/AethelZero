@@ -30,7 +30,6 @@
 | 26.1.2 | NeoForge | 计划中 |
 | 26.4.1 | Fabric | 计划中 |
 | 26.4.1 | NeoForge | 暂缓，等稳定版 |
-| 1.12.2 | Forge | 最后移植 |
 
 下载见 [Releases](https://github.com/zzy89216-gif/AethelZero/releases)。预发布版未真机验证，遇到报错请带上日志提 Issue。
 
