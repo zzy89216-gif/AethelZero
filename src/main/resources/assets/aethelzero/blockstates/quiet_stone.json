@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"aethelzero:block/quiet_stone"}}}
+{
+  "variants": {
+    "": {
+      "model": "aethelzero:block/quiet_stone"
+    }
+  }
+}

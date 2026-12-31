@@ -43,6 +43,23 @@ public class AethelZero implements ModInitializer {
     public static final Block STILL_WOOD_LOG = registerBlock("still_wood_log",
             new Block(BlockBehaviour.Properties.of().strength(2.0f)));
     public static final Block CORRIDOR_ALTAR = registerBlock("corridor_altar", new AltarBlock());
+    public static final Block QUIET_STONE_BRICKS = registerBlock("quiet_stone_bricks",
+            new Block(BlockBehaviour.Properties.of().strength(1.5f, 6.0f).requiresCorrectToolForDrops()));
+    public static final Block STILL_WOOD_PLANKS = registerBlock("still_wood_planks",
+            new Block(BlockBehaviour.Properties.of().strength(2.0f)));
+    public static final Block RUSTED_COPPER_BLOCK = registerBlock("rusted_copper_block",
+            new Block(BlockBehaviour.Properties.of().strength(3.0f, 6.0f).requiresCorrectToolForDrops()));
+    public static final Block GLOW_CRYSTAL_BLOCK = registerBlock("glow_crystal_block",
+            new Block(BlockBehaviour.Properties.of().strength(1.5f).lightLevel(state -> 12)));
+    public static final Block AETHEL_ALLOY_BLOCK = registerBlock("aethel_alloy_block",
+            new Block(BlockBehaviour.Properties.of().strength(5.0f, 12.0f).requiresCorrectToolForDrops()));
+    public static final Item RUIN_COMPASS = registerItem("ruin_compass", new Item(new Item.Properties().stacksTo(1)));
+    public static final Item RUSTED_KEY = registerItem("rusted_key", new Item(new Item.Properties().stacksTo(1)));
+    public static final Item RESONANCE_CORE = registerItem("resonance_core", new Item(new Item.Properties().stacksTo(1)));
+    public static final Item AETHEL_ALLOY_INGOT = registerItem("aethel_alloy_ingot", new Item(new Item.Properties()));
+    public static final Item CHRONO_CORE = registerItem("chrono_core", new Item(new Item.Properties().stacksTo(1)));
+    public static final Item CORRIDOR_RELIC = registerItem("corridor_relic", new Item(new Item.Properties().stacksTo(1)));
+    public static final Item SPORE_WARD = registerItem("spore_ward", new Item(new Item.Properties().stacksTo(1)));
     public static final Item QUIET_STONE_PICKAXE = registerItem("quiet_stone_pickaxe",
             new PickaxeItem(Tiers.STONE, new Item.Properties().attributes(
                     PickaxeItem.createAttributes(Tiers.STONE, 1.0f, -2.8f))));
@@ -70,9 +87,12 @@ public class AethelZero implements ModInitializer {
             entries.accept(QUIET_STONE);
             entries.accept(STILL_WOOD_LOG);
             entries.accept(CORRIDOR_ALTAR);
+            entries.accept(QUIET_STONE_BRICKS); entries.accept(STILL_WOOD_PLANKS);
+            entries.accept(RUSTED_COPPER_BLOCK); entries.accept(GLOW_CRYSTAL_BLOCK);
+            entries.accept(AETHEL_ALLOY_BLOCK);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
-                .register(entries -> entries.accept(QUIET_STONE_PICKAXE));
+                .register(entries -> { entries.accept(QUIET_STONE_PICKAXE); entries.accept(RUIN_COMPASS); entries.accept(SPORE_WARD); });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 if (!player.level().dimension().equals(DIMENSION)) continue;

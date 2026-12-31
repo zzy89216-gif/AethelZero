@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": "aethelzero:aethel_alloy_ingot"
+  },
+  "result": {
+    "id": "aethelzero:aethel_alloy_block",
+    "count": 1
+  }
+}

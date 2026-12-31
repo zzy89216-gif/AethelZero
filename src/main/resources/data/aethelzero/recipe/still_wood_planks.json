@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L"
+  ],
+  "key": {
+    "L": "aethelzero:still_wood_log"
+  },
+  "result": {
+    "id": "aethelzero:still_wood_planks",
+    "count": 4
+  }
+}

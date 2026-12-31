@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "GCG",
+    " G "
+  ],
+  "key": {
+    "G": "aethelzero:glow_crystal_block",
+    "C": "aethelzero:resonance_core"
+  },
+  "result": {
+    "id": "aethelzero:spore_ward",
+    "count": 1
+  }
+}
