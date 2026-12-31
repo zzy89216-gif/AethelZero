@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # 工程骨架（M1）落地前仓库没有代码，只做占位检查，不假装构建。
+      # 有 gradlew 后自动走真实构建；届时按实际加载器与 JDK 版本调整 setup-java。
+      - name: 构建（有 Gradle 工程时）
+        run: |
+          if [ -f ./gradlew ]; then
+            chmod +x ./gradlew
+            ./gradlew build
+          else
+            echo "暂无 Gradle 工程，跳过构建（M1 工程骨架待落地）"
+          fi
