@@ -3,7 +3,7 @@
 ## 现在到哪
 - 0.3.0 首个预发布：1.21.1 Fabric 主版本 + 1.21.1 NeoForge 移植，两版共享数据和资源。
 - 已做：维度入口、安全平台、安全锚点保存、测试遗迹、配置、与原版互通、JEI/Sodium/地图/Trinkets/Curios/Mod Menu/Cloth Config 兼容、Create 条件配方。
-- 26.4.1 NeoForge 暂缓，等稳定版；1.20.1 Forge、26.1.2、1.12.2 还没移植，见 [docs/versions.md](docs/versions.md)。
+- 26.4.1 NeoForge 暂缓，等稳定版；1.20.1 Forge、26.1.2 还没移植；1.12.2 不做了，见 [docs/versions.md](docs/versions.md)。
 
 ## 没验证
 - 还没真机验证，首版大概率有报错，靠玩家反馈来修。

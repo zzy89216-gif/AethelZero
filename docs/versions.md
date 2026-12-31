@@ -10,6 +10,5 @@
 | 26.1.2 NeoForge | 26.1.2.x 稳定线 | ModDevGradle，Java 25，不混淆 | 占位 |
 | 26.4.1 Fabric | Loader 0.20.1、Fabric API 0.170.1 稳定 | fabric-loom（no-remap），Java 25 | 占位，优先移植 |
 | 26.4.1 NeoForge | 26.4.1.x 仅 beta | ModDevGradle，Java 25 | **暂缓**：等稳定版再做，不把 beta 当正式移植目标（zhou 定） |
-| 1.12.2 Forge | 14.23.5.x，Java 8 | ForgeGradle 旧版 | 独立分支移植，代码几乎要重写，最后做 |
 
 方案：一个仓库、多模块逐步演进。先在主版本把玩法做完整，逻辑尽量不绑死某个加载器；移植时用 Stonecutter 预处理，或拆成 common 加平台模块。不要为了凑版本把整个仓库复制一份。
