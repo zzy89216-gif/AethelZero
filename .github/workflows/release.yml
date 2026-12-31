@@ -1,7 +1,6 @@
 name: Release
 
-# 打 v 开头的 tag 触发，例如 v0.1.0。加载器未定、没有 Gradle 工程前，
-# 这个工作流只会明确报错说明原因，不会假装发版。M1 落地后自动真构建传 jar。
+# 打 v 开头的 tag 触发，例如 v0.3.0。首个版本为预发布：未真机验证明说。
 on:
   push:
     tags: ["v*"]
@@ -27,6 +26,7 @@ jobs:
             echo "::error::暂无 Gradle 工程（设计阶段，加载器未定），不能发版。M1 工程骨架落地后再打 tag。"
             exit 1
           fi
+      - uses: actions/checkout@v4
       - name: 安装 JDK 21
         uses: actions/setup-java@v6
         with:
@@ -35,15 +35,37 @@ jobs:
       - name: Gradle 缓存
         uses: gradle/actions/setup-gradle@v6
       - name: 构建
+        uses: gradle/actions/setup-gradle@v4
+      - name: 构建 Fabric 主版本
         run: |
           chmod +x ./gradlew
           ./gradlew build --stacktrace
-      - name: 确认 jar 产物
+      - name: 构建 NeoForge 移植
+        working-directory: versions/1.21.1-neoforge
         run: |
           ls -l build/libs/*.jar
       - name: 创建 GitHub Release 并上传 jar
         uses: softprops/action-gh-release@v3
+          chmod +x ./gradlew
+          ./gradlew build --stacktrace
+      - name: 生成发布说明（含 jar 大小实测）
+        run: |
+          {
+            echo "首个预发布，未真机验证，不是正式版。手动检查点见 README/CHANGELOG。"
+            echo
+            sed -n '/^## /,$p' CHANGELOG.md
+            echo
+            echo "## jar 大小（CI 实测）"
+            ls -l build/libs/*.jar versions/1.21.1-neoforge/build/libs/*.jar | awk '{print "- " $9 ": " $5 " bytes"}'
+          } > release-notes.md
+          cat release-notes.md >> "$GITHUB_STEP_SUMMARY"
+          ls -l build/libs/*.jar versions/1.21.1-neoforge/build/libs/*.jar
+      - name: 创建 GitHub 预发布并上传 jar
+        uses: softprops/action-gh-release@v2
         with:
-          files: build/libs/*.jar
-          generate_release_notes: true
+          files: |
+            build/libs/*.jar
+            versions/1.21.1-neoforge/build/libs/*.jar
+          body_path: release-notes.md
+          prerelease: true
           fail_on_unmatched_files: true
