@@ -19,7 +19,7 @@ import java.util.UUID;
 public class AnchorState extends SavedData {
     private static final String NAME = "aethelzero_anchors";
     private static final Factory<AnchorState> FACTORY =
-            new Factory<>(AnchorState::new, AnchorState::load);
+            new Factory<AnchorState>(AnchorState::new, AnchorState::load, null);
 
     private final Map<UUID, BlockPos> anchors = new HashMap<>();
     private final Set<UUID> entered = new HashSet<>();

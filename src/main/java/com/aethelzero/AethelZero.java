@@ -122,9 +122,9 @@ public class AethelZero implements ModInitializer {
                     player.setDeltaMovement(player.getDeltaMovement().multiply(1.0, 0.92, 1.0));
                     player.fallDistance *= 0.5f;
                 }
-                AnchorState state = AnchorState.get(server);
+                AnchorState anchorState = AnchorState.get(server);
                 if (player.onGround() && player.getY() >= 0) {
-                    state.setAnchor(player.getUUID(), player.blockPosition());
+                    anchorState.setAnchor(player.getUUID(), player.blockPosition());
                 }
                 if (player.getY() < -16) {
                     ServerLevel level = server.getLevel(DIMENSION);
@@ -241,10 +241,10 @@ public class AethelZero implements ModInitializer {
                         spawn.getZ() + 0.5, serverPlayer.getYRot(), serverPlayer.getXRot());
             } else {
                 // 进维度前强制保证安全平台存在，落点不窒息、不坠落；首次进入记锚点。
-                AnchorState state = AnchorState.get(serverPlayer.server);
-                ensurePlatform(target, state);
-                if (state.markEntered(serverPlayer.getUUID())) {
-                    state.setAnchor(serverPlayer.getUUID(), LANDING);
+                AnchorState anchorState = AnchorState.get(serverPlayer.server);
+                ensurePlatform(target, anchorState);
+                if (anchorState.markEntered(serverPlayer.getUUID())) {
+                    anchorState.setAnchor(serverPlayer.getUUID(), LANDING);
                 }
                 serverPlayer.teleportTo(target, LANDING.getX() + 0.5, LANDING.getY(),
                         LANDING.getZ() + 0.5, serverPlayer.getYRot(), serverPlayer.getXRot());
