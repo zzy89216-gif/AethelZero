@@ -55,5 +55,11 @@
   "block.aethelzero.stripped_still_wood_log": "Stripped Stillwood Log",
   "jei.aethelzero.info.corridor_altar": "Right-click the altar to enter the AethelZero dimension; right-click inside to return. First entry lands on a safety platform.",
   "jei.aethelzero.info.ruin_compass": "Found in the test ruin chest east of the safety platform.",
-  "jei.aethelzero.info.spore_ward": "Ward for the Sporeglow Rift (placeholder; resistance effect lands in a later version)."
+  "jei.aethelzero.info.spore_ward": "Ward for the Sporeglow Rift (placeholder; resistance effect lands in a later version).",
+  "config.aethelzero.title": "AethelZero Config",
+  "config.aethelzero.category.general": "General",
+  "config.aethelzero.platform_y": "Safety platform Y",
+  "config.aethelzero.void_return_y": "Void return Y",
+  "config.aethelzero.slow_fall_factor": "Slow fall factor",
+  "config.aethelzero.test_ruin": "Generate test ruin"
 }
