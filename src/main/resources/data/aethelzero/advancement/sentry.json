@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "aethelzero:rusted_key"
+    },
+    "title": {
+      "translate": "advancement.aethelzero.sentry"
+    },
+    "description": {
+      "translate": "advancement.aethelzero.sentry.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ],
+  "parent": "aethelzero:enter"
+}

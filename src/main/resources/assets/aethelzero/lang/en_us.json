@@ -25,5 +25,15 @@
   "entity.aethelzero.corridor_sovereign": "Corridor Sovereign",
   "item.aethelzero.mechanical_sentry_spawn_egg": "Mechanical Sentry Spawn Egg",
   "item.aethelzero.sporeglow_altar_spawn_egg": "Sporeglow Altar Spawn Egg",
-  "item.aethelzero.corridor_sovereign_spawn_egg": "Corridor Sovereign Spawn Egg"
+  "item.aethelzero.corridor_sovereign_spawn_egg": "Corridor Sovereign Spawn Egg",
+  "advancement.aethelzero.root": "AethelZero",
+  "advancement.aethelzero.root.desc": "Enter the corridor",
+  "advancement.aethelzero.enter": "Quiet Courtyard",
+  "advancement.aethelzero.enter.desc": "Gather T1 resources",
+  "advancement.aethelzero.sentry": "Gatekeeper",
+  "advancement.aethelzero.sentry.desc": "Defeat the Mechanical Sentry",
+  "advancement.aethelzero.altar": "Resonance",
+  "advancement.aethelzero.altar.desc": "Defeat the Sporeglow Altar",
+  "advancement.aethelzero.sovereign": "Sovereign",
+  "advancement.aethelzero.sovereign.desc": "Defeat the Corridor Sovereign"
 }

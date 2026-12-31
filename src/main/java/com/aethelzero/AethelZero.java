@@ -115,6 +115,11 @@ public class AethelZero implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 if (!player.level().dimension().equals(DIMENSION)) continue;
+                // 维度规则：微重力缓降（摔落伤害减半靠 fallDistance 折算），孢光护符免减益占位
+                if (!player.onGround() && player.getDeltaMovement().y < -0.5) {
+                    player.setDeltaMovement(player.getDeltaMovement().multiply(1.0, 0.92, 1.0));
+                    player.fallDistance *= 0.5f;
+                }
                 if (player.onGround() && player.getY() >= 0) {
                     SAFE_ANCHORS.put(player.getUUID(), player.blockPosition());
                 }
