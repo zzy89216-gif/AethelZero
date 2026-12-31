@@ -129,10 +129,10 @@ public class AethelZero implements ModInitializer {
                 if (player.getY() < -16) {
                     ServerLevel level = server.getLevel(DIMENSION);
                     if (level == null) continue;
-                    BlockPos anchor = state.anchor(player.getUUID());
+                    BlockPos anchor = anchorState.anchor(player.getUUID());
                     // 锚点已被挖掉/堵住就回安全平台，不把人送进虚空或方块里。
                     BlockPos dest = anchor != null && isSafeStand(level, anchor) ? anchor : LANDING;
-                    if (dest == LANDING) ensurePlatform(level, state);
+                    if (dest == LANDING) ensurePlatform(level, anchorState);
                     player.teleportTo(level, dest.getX() + 0.5, dest.getY(),
                             dest.getZ() + 0.5, player.getYRot(), player.getXRot());
                     player.setDeltaMovement(0, 0, 0);
