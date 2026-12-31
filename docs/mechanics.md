@@ -5,5 +5,5 @@
 - 虚空折返：Y<-16 传回最近安全锚点；锚点已被挖掉/堵住或无锚点时回安全平台落点。
 - 微重力缓降：维度内下落减速、摔落距离折半。
 - Boss 三阶段加速，血条同步，掉落推进道具。
-- 配置文件尚未接入游戏内设置，数值在代码常量，后续版本做 config。
+- 配置：`config/aethelzero.properties`（首次启动生成），可调 platform_y、void_return_y、slow_fall_factor、fall_distance_factor、test_ruin，数值自动钳制；改 platform_y 只影响新生成平台。游戏内配置界面未做（可选兼容批次评估 Mod Menu/Cloth，不硬依赖）。
 - 联机：服务端逻辑在 ServerTick；锚点、首次进入标记、平台/遗迹生成标记走服务端 SavedData 持久化（`aethelzero_anchors`），重启不丢。压测未做。
