@@ -1,1 +1,23 @@
-{"block.aethelzero.quiet_stone":"Quiet Stone","block.aethelzero.still_wood_log":"Stillwood Log","block.aethelzero.corridor_altar":"Corridor Altar","item.aethelzero.quiet_stone_pickaxe":"Quiet Stone Pickaxe","biome.aethelzero.quiet_courtyard":"Quiet Courtyard","biome.aethelzero.refracted_shallows":"Refracted Shallows"}
+{
+  "block.aethelzero.quiet_stone": "Quiet Stone",
+  "block.aethelzero.still_wood_log": "Stillwood Log",
+  "block.aethelzero.corridor_altar": "Corridor Altar",
+  "item.aethelzero.quiet_stone_pickaxe": "Quiet Stone Pickaxe",
+  "biome.aethelzero.quiet_courtyard": "Quiet Courtyard",
+  "biome.aethelzero.refracted_shallows": "Refracted Shallows",
+  "block.aethelzero.quiet_stone_bricks": "Quiet Stone Bricks",
+  "block.aethelzero.still_wood_planks": "Stillwood Planks",
+  "block.aethelzero.rusted_copper_block": "Rusted Copper Block",
+  "block.aethelzero.glow_crystal_block": "Glow Crystal Block",
+  "block.aethelzero.aethel_alloy_block": "Aethel Alloy Block",
+  "item.aethelzero.ruin_compass": "Ruin Compass",
+  "item.aethelzero.rusted_key": "Rusted Key",
+  "item.aethelzero.resonance_core": "Resonance Core",
+  "item.aethelzero.aethel_alloy_ingot": "Aethel Alloy Ingot",
+  "item.aethelzero.chrono_core": "Chrono Core",
+  "item.aethelzero.corridor_relic": "Corridor Relic",
+  "item.aethelzero.spore_ward": "Spore Ward",
+  "biome.aethelzero.rusted_megastructure": "Rusted Megastructure",
+  "biome.aethelzero.sporeglow_rift": "Sporeglow Rift",
+  "biome.aethelzero.fractured_firmament": "Fractured Firmament"
+}

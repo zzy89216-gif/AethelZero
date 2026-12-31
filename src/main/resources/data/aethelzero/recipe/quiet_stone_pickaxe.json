@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QQQ",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "Q": "aethelzero:quiet_stone",
+    "S": "minecraft:stick"
+  },
+  "result": {
+    "id": "aethelzero:quiet_stone_pickaxe",
+    "count": 1
+  }
+}

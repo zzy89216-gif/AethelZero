@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"aethelzero:block/still_wood_log"}}}
+{
+  "variants": {
+    "": {
+      "model": "aethelzero:block/still_wood_log"
+    }
+  }
+}

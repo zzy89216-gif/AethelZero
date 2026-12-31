@@ -1,0 +1,17 @@
+{
+  "altar_activate": {
+    "sounds": [
+      "aethelzero:altar_activate"
+    ]
+  },
+  "void_return": {
+    "sounds": [
+      "aethelzero:void_return"
+    ]
+  },
+  "boss_spawn": {
+    "sounds": [
+      "aethelzero:boss_spawn"
+    ]
+  }
+}

@@ -1,1 +1,7 @@
-{"variants":{"":{"model":"aethelzero:block/corridor_altar"}}}
+{
+  "variants": {
+    "": {
+      "model": "aethelzero:block/corridor_altar"
+    }
+  }
+}
