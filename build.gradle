@@ -8,6 +8,8 @@ base { archivesName = project.archives_base_name }
 repositories {
     mavenCentral()
     maven { url 'https://maven.blamejared.com' }
+    maven { url 'https://maven.shedaniel.me/' }
+    maven { url 'https://maven.terraformersmc.com/' }
 }
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -16,6 +18,8 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
     // JEI 可选兼容：只编译期引用 API，不打包、不硬依赖。
     modCompileOnly "mezz.jei:jei-1.21.1-fabric-api:19.8.4.113"
+    modCompileOnly "me.shedaniel.cloth:cloth-config-fabric:15.0.140"
+    modCompileOnly "com.terraformersmc:modmenu:11.0.5"
 }
 processResources {
     inputs.property 'version', project.version

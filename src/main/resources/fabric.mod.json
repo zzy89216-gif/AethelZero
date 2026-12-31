@@ -18,6 +18,9 @@
     ],
     "jei_mod_plugin": [
       "com.aethelzero.compat.AethelZeroJeiPlugin"
+    ],
+    "modmenu": [
+      "com.aethelzero.compat.AethelZeroModMenu"
     ]
   },
   "depends": {

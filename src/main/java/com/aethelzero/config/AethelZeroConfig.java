@@ -55,6 +55,25 @@ public final class AethelZeroConfig {
             } catch (IOException e) {
                 AethelZero.LOGGER.warn("AethelZero 配置写入失败", e);
             }
+        if (!Files.exists(file)) save();
+    }
+
+    /** 把当前配置写回 config/aethelzero.properties（配置界面保存时调用）。 */
+    public static void save() {
+        Path file = FabricLoader.getInstance().getConfigDir().resolve("aethelzero.properties");
+        Properties props = new Properties();
+        props.setProperty("platform_y", Integer.toString(platformY));
+        props.setProperty("void_return_y", Integer.toString(voidReturnY));
+        props.setProperty("slow_fall_factor", Double.toString(slowFallFactor));
+        props.setProperty("fall_distance_factor", Float.toString(fallDistanceFactor));
+        props.setProperty("test_ruin", Boolean.toString(testRuin));
+        try {
+            Files.createDirectories(file.getParent());
+            try (OutputStream out = Files.newOutputStream(file)) {
+                props.store(out, "AethelZero config");
+            }
+        } catch (IOException e) {
+            AethelZero.LOGGER.warn("AethelZero 配置写入失败", e);
         }
     }
 

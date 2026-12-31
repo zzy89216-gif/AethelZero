@@ -18,12 +18,12 @@
 
 启动时日志会列出在场的可选兼容模组（`AethelZero 可选兼容在场: ...`），方便排查共存问题。
 
-## 第二批（P1，计划）
+## 第二批（P1）
 
 - Create（NeoForge）：粉碎/压制/锯切条件配方（`neoforge:conditions`），维度内动力运转共存测试。
 - Curios（NeoForge）：饰品槽位数据 Tag，与 Trinkets 按加载器分发。
 - Waystones / FTB / KubeJS：不写代码，靠维度/物品/进度 id 稳定；跨维度传送绕门槛的配置建议写进整合包说明。
-- Cloth Config + Mod Menu：游戏内配置界面可选入口，缺失回退配置文件。
+- Cloth Config + Mod Menu：已接入可选配置界面（compileOnly + modmenu 入口点）；只装 Mod Menu 没装 Cloth 时无界面，改配置文件。
 - 暮色森林等维度模组：共存冒烟（维度 id、传送触发不冲突）。
 
 ## 第三批（P2/P3，计划）
