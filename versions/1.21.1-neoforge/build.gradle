@@ -1,0 +1,59 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+
+version = '0.2.0'
+group = 'com.aethelzero'
+base { archivesName = 'aethelzero-neoforge' }
+
+repositories {
+    mavenCentral()
+    maven { url 'https://maven.blamejared.com' }
+}
+
+neoForge {
+    version = '21.1.172'
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods {
+        aethelzero { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    // JEI 可选兼容：只编译期引用 API，不打包、不硬依赖。
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.8.4.113"
+}
+
+// 与 Fabric 主版本共享纯 Mojang 类（锚点持久化、Boss）与全部数据/资源，
+// 平台层（注册、事件、配置目录）只在本模块，不复制整仓。
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', '../../src/main/java']
+            include 'com/aethelzero/AethelZero.java'
+            include 'com/aethelzero/neoforge/**'
+            include 'com/aethelzero/data/**'
+            include 'com/aethelzero/entity/**'
+            include 'com/aethelzero/config/**'
+            // 同名主类只取 NeoForge 版，排除 Fabric 入口避免重复类
+            exclude { details -> details.file.canonicalPath == file('../../src/main/java/com/aethelzero/AethelZero.java').canonicalPath }
+        }
+        resources {
+            srcDirs = ['src/main/resources', '../../src/main/resources']
+            exclude 'fabric.mod.json'
+        }
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand 'version': project.version }
+}
+
+java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+jar { from('../../LICENSE') { rename { "${it}_${project.base.archivesName.get()}" } } }
