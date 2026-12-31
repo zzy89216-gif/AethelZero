@@ -2,7 +2,6 @@
 package com.aethelzero.config;
 
 import com.aethelzero.AethelZero;
-import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -22,12 +21,15 @@ public final class AethelZeroConfig {
     public static double slowFallFactor = 0.92;
     public static float fallDistanceFactor = 0.5f;
     public static boolean testRuin = true;
+    private static Path configFile;
 
     private AethelZeroConfig() {
     }
 
-    public static void load() {
-        Path file = FabricLoader.getInstance().getConfigDir().resolve("aethelzero.properties");
+    /** 平台层传入各自的配置目录（Fabric/NeoForge 共用本类）。 */
+    public static void load(Path configDir) {
+        Path file = configDir.resolve("aethelzero.properties");
+        configFile = file;
         Properties props = new Properties();
         if (Files.exists(file)) {
             try (InputStream in = Files.newInputStream(file)) {
@@ -60,7 +62,8 @@ public final class AethelZeroConfig {
 
     /** 把当前配置写回 config/aethelzero.properties（配置界面保存时调用）。 */
     public static void save() {
-        Path file = FabricLoader.getInstance().getConfigDir().resolve("aethelzero.properties");
+        if (configFile == null) return;
+        Path file = configFile;
         Properties props = new Properties();
         props.setProperty("platform_y", Integer.toString(platformY));
         props.setProperty("void_return_y", Integer.toString(voidReturnY));

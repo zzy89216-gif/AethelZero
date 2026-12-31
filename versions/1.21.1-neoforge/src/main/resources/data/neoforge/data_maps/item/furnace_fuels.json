@@ -1,0 +1,34 @@
+{
+  "values": {
+    "aethelzero:still_wood_log": {
+      "burn_time": 300
+    },
+    "aethelzero:stripped_still_wood_log": {
+      "burn_time": 300
+    },
+    "aethelzero:still_wood_planks": {
+      "burn_time": 300
+    },
+    "aethelzero:still_wood_stairs": {
+      "burn_time": 300
+    },
+    "aethelzero:still_wood_slab": {
+      "burn_time": 300
+    },
+    "aethelzero:still_wood_fence": {
+      "burn_time": 300
+    },
+    "aethelzero:still_wood_fence_gate": {
+      "burn_time": 300
+    },
+    "aethelzero:still_wood_trapdoor": {
+      "burn_time": 300
+    },
+    "aethelzero:still_wood_button": {
+      "burn_time": 300
+    },
+    "aethelzero:still_wood_pressure_plate": {
+      "burn_time": 300
+    }
+  }
+}

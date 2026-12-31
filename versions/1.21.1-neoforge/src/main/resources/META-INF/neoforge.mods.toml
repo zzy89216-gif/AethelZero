@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "LGPL-3.0-only"
+
+[[mods]]
+modId = "aethelzero"
+version = "${version}"
+displayName = "AethelZero"
+description = "断界回廊：垂直分层高空维度模组（NeoForge 1.21.1 移植，未真机验证）"
+authors = "zzy"
+
+[[dependencies.aethelzero]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.aethelzero]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"

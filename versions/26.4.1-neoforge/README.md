@@ -1,2 +1,2 @@
-# 占位说明
-见 docs/versions.md。主版本 1.21.1 Fabric 完整实现后移植到此，未实现前不发布此版本 jar。
+# 延缓
+26.4.1 NeoForge 目前仅 beta，等稳定版再移植，不做 beta（zhou 定）。见 docs/versions.md。

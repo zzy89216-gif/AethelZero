@@ -20,7 +20,7 @@
 
 ## 第二批（P1）
 
-- Create（NeoForge）：粉碎/压制/锯切条件配方（`neoforge:conditions`），维度内动力运转共存测试。
+- Create（NeoForge）：已接入锯切苍木/粉碎静石条件配方（`neoforge:conditions`，没装 Create 跳过）；维度内动力运转共存测试未真机。
 - Curios（NeoForge）：饰品槽位数据 Tag，与 Trinkets 按加载器分发。
 - Waystones / FTB / KubeJS：不写代码，靠维度/物品/进度 id 稳定；跨维度传送绕门槛的配置建议写进整合包说明。
 - Cloth Config + Mod Menu：已接入可选配置界面（compileOnly + modmenu 入口点）；只装 Mod Menu 没装 Cloth 时无界面，改配置文件。
