@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # 每周检查 GitHub Actions 版本，有更新自动提 PR
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  # 有 Gradle 工程后自动检查依赖更新；没有构建文件时不会提 PR
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly

@@ -13,7 +13,10 @@
 - main 有分支保护，必须走 PR，不能直接推。
 - 一个 PR 只做一件事，改动尽量小。
 - 正文写清改了什么、怎么验证；没验证的明说。
-- CI 会跑文档检查；有 Gradle 工程后自动跑构建。
+- CI 三条：文档检查（内部链接与格式）、资源与配置校验（JSON/YAML 能解析、资源路径全小写、语言文件对齐、模型贴图引用存在、许可证头只警告）、构建（有 Gradle 工程后自动真构建并上传 jar，没有就跳过不假装）。本地可先跑 `python3 scripts/ci/check_docs.py` 和 `python3 scripts/ci/check_resources.py`。
+- 资源文件放 `src/main/resources/assets/aethelzero/` 与 `data/aethelzero/`，路径全小写不带空格；语言文件 `lang/en_us.json` 与 `zh_cn.json` 键尽量对齐。
+- Java 文件建议带许可证头：`// SPDX-License-Identifier: LGPL-3.0-only`。
+- 发版打 `v*` tag 触发 Release 工作流构建上传 jar；没有工程前打 tag 会明确报错，不会假发版。
 
 ## 许可证
 
