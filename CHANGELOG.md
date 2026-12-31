@@ -11,4 +11,5 @@
 - 原版互通：建材变种齐（楼梯/台阶/墙/栅栏/门等）、c:/forge:/minecraft: Tag、配方接受原版材料、苍木燃料/烧炭/切石
 - 兼容第一批：JEI 信息页（可选）、Sodium/地图数据兼容、Trinkets 饰品 Tag、附魔 Tag，见 docs/compat.md
 - 兼容第二批：Mod Menu + Cloth Config 可选配置界面（缺失回退配置文件）
+- 兼容第三批：Curios 数据 Tag、整合包作者说明（id 稳定/Waystones/KubeJS 示例）
 - 未真机验证，世界生成结构/压测未做
