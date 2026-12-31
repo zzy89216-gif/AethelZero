@@ -60,7 +60,7 @@ if res_root.is_dir():
 else:
     print("暂无 src/main/resources，跳过资源命名检查（M1 工程骨架待落地）")
 
-# 4. 语言文件：值必须是字符串；en_us 与 zh_cn 键对齐（缺键只警告，允许先写一种语言）
+# 4. 语言文件：值必须是字符串；en_us 与 zh_cn 键必须对齐，缺键报错（中英双语自适应游戏语言）
 lang_dirs = list(root.rglob("assets/*/lang"))
 for lang_dir in lang_dirs:
     langs = {}
@@ -73,9 +73,9 @@ for lang_dir in lang_dirs:
                     errors.append(f"{rel(p)}: 语言键 {k} 的值不是字符串")
     if "en_us" in langs and "zh_cn" in langs:
         for missing in sorted(langs["en_us"] - langs["zh_cn"]):
-            warnings.append(f"{rel(lang_dir)}: zh_cn 缺键 {missing}")
+            errors.append(f"{rel(lang_dir)}: zh_cn 缺键 {missing}")
         for missing in sorted(langs["zh_cn"] - langs["en_us"]):
-            warnings.append(f"{rel(lang_dir)}: en_us 缺键 {missing}")
+            errors.append(f"{rel(lang_dir)}: en_us 缺键 {missing}")
 
 # 5. 模型贴图引用：aethelzero 命名空间的贴图文件必须存在
 for p, data in parsed.items():

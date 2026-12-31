@@ -19,6 +19,7 @@ The Fractured Corridor has no flat overworld continent, only floating ecosystems
 - 3 bosses: Mechanical Watchtower, Sporeglow Altar, Lord of the Fractured Temple
 - Three material tiers; wood and ores interwork with vanilla
 - Low gravity with slow falling, void return, and a safety platform
+- Chinese and English, automatically follows the game language
 
 ## Versions and downloads
 
