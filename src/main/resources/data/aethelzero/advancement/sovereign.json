@@ -1,0 +1,27 @@
+{
+  "display": {
+    "icon": {
+      "id": "aethelzero:chrono_core"
+    },
+    "title": {
+      "translate": "advancement.aethelzero.sovereign"
+    },
+    "description": {
+      "translate": "advancement.aethelzero.sovereign.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "requirements": [
+    [
+      "tick"
+    ]
+  ],
+  "parent": "aethelzero:altar"
+}

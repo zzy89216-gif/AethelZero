@@ -25,5 +25,15 @@
   "entity.aethelzero.corridor_sovereign": "断界主宰",
   "item.aethelzero.mechanical_sentry_spawn_egg": "机械哨塔刷怪蛋",
   "item.aethelzero.sporeglow_altar_spawn_egg": "孢光圣坛刷怪蛋",
-  "item.aethelzero.corridor_sovereign_spawn_egg": "断界主宰刷怪蛋"
+  "item.aethelzero.corridor_sovereign_spawn_egg": "断界主宰刷怪蛋",
+  "advancement.aethelzero.root": "断界回廊",
+  "advancement.aethelzero.root.desc": "踏入回廊",
+  "advancement.aethelzero.enter": "寂静石庭",
+  "advancement.aethelzero.enter.desc": "收集 T1 资源",
+  "advancement.aethelzero.sentry": "守门者",
+  "advancement.aethelzero.sentry.desc": "击败机械哨塔",
+  "advancement.aethelzero.altar": "共鸣",
+  "advancement.aethelzero.altar.desc": "击败孢光圣坛",
+  "advancement.aethelzero.sovereign": "终局主宰",
+  "advancement.aethelzero.sovereign.desc": "击败断界主宰"
 }
