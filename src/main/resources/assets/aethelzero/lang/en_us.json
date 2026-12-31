@@ -52,5 +52,8 @@
   "block.aethelzero.still_wood_pressure_plate": "Stillwood Pressure Plate",
   "block.aethelzero.quiet_stone_button": "Quiet Stone Button",
   "block.aethelzero.quiet_stone_pressure_plate": "Quiet Stone Pressure Plate",
-  "block.aethelzero.stripped_still_wood_log": "Stripped Stillwood Log"
+  "block.aethelzero.stripped_still_wood_log": "Stripped Stillwood Log",
+  "jei.aethelzero.info.corridor_altar": "Right-click the altar to enter the AethelZero dimension; right-click inside to return. First entry lands on a safety platform.",
+  "jei.aethelzero.info.ruin_compass": "Found in the test ruin chest east of the safety platform.",
+  "jei.aethelzero.info.spore_ward": "Ward for the Sporeglow Rift (placeholder; resistance effect lands in a later version)."
 }

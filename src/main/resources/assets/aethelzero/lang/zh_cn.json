@@ -52,5 +52,8 @@
   "block.aethelzero.still_wood_pressure_plate": "苍木压力板",
   "block.aethelzero.quiet_stone_button": "静石按钮",
   "block.aethelzero.quiet_stone_pressure_plate": "静石压力板",
-  "block.aethelzero.stripped_still_wood_log": "去皮苍木原木"
+  "block.aethelzero.stripped_still_wood_log": "去皮苍木原木",
+  "jei.aethelzero.info.corridor_altar": "右键祭坛进入断界回廊，在维度内右键返回主世界。首次进入落点有安全平台。",
+  "jei.aethelzero.info.ruin_compass": "在安全平台东侧的测试遗迹战利品箱中获得。",
+  "jei.aethelzero.info.spore_ward": "孢光裂谷的护符（机制占位，抗性效果后续版本接入）。"
 }

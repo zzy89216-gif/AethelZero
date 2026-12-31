@@ -15,6 +15,9 @@
     ],
     "client": [
       "com.aethelzero.client.AethelZeroClient"
+    ],
+    "jei_mod_plugin": [
+      "com.aethelzero.compat.AethelZeroJeiPlugin"
     ]
   },
   "depends": {
@@ -22,5 +25,11 @@
     "minecraft": "~1.21.1",
     "java": ">=21",
     "fabric-api": "*"
+  },
+  "recommends": {
+    "jei": "*",
+    "sodium": "*",
+    "xaerominimap": "*",
+    "journeymap": "*"
   }
 }
