@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S#S",
+    "S#S"
+  ],
+  "key": {
+    "#": "aethelzero:still_wood_planks",
+    "S": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "aethelzero:still_wood_fence_gate",
+    "count": 1
+  }
+}

@@ -8,6 +8,7 @@ import com.aethelzero.data.AnchorState;
 import com.aethelzero.entity.CorridorBoss;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.SpawnEggItem;
@@ -30,6 +31,17 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -59,6 +71,41 @@ public class AethelZero implements ModInitializer {
             new Block(BlockBehaviour.Properties.of().strength(1.5f).lightLevel(state -> 12)));
     public static final Block AETHEL_ALLOY_BLOCK = registerBlock("aethel_alloy_block",
             new Block(BlockBehaviour.Properties.of().strength(5.0f, 12.0f).requiresCorrectToolForDrops()));
+    // 建材变种（原版互通）：静石/静石砖/苍木的楼梯、台阶、墙、栅栏、门等。
+    public static final Block QUIET_STONE_STAIRS = registerBlock("quiet_stone_stairs",
+            new StairBlock(QUIET_STONE.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(QUIET_STONE)));
+    public static final Block QUIET_STONE_SLAB = registerBlock("quiet_stone_slab",
+            new SlabBlock(BlockBehaviour.Properties.ofFullCopy(QUIET_STONE)));
+    public static final Block QUIET_STONE_WALL = registerBlock("quiet_stone_wall",
+            new WallBlock(BlockBehaviour.Properties.ofFullCopy(QUIET_STONE)));
+    public static final Block QUIET_STONE_BRICK_STAIRS = registerBlock("quiet_stone_brick_stairs",
+            new StairBlock(QUIET_STONE_BRICKS.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(QUIET_STONE_BRICKS)));
+    public static final Block QUIET_STONE_BRICK_SLAB = registerBlock("quiet_stone_brick_slab",
+            new SlabBlock(BlockBehaviour.Properties.ofFullCopy(QUIET_STONE_BRICKS)));
+    public static final Block QUIET_STONE_BRICK_WALL = registerBlock("quiet_stone_brick_wall",
+            new WallBlock(BlockBehaviour.Properties.ofFullCopy(QUIET_STONE_BRICKS)));
+    public static final Block QUIET_STONE_BUTTON = registerBlock("quiet_stone_button",
+            new ButtonBlock(BlockSetType.STONE, 20, BlockBehaviour.Properties.ofFullCopy(QUIET_STONE).noCollission()));
+    public static final Block QUIET_STONE_PRESSURE_PLATE = registerBlock("quiet_stone_pressure_plate",
+            new PressurePlateBlock(BlockSetType.STONE, BlockBehaviour.Properties.ofFullCopy(QUIET_STONE).noCollission()));
+    public static final Block STRIPPED_STILL_WOOD_LOG = registerBlock("stripped_still_wood_log",
+            new Block(BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_LOG)));
+    public static final Block STILL_WOOD_STAIRS = registerBlock("still_wood_stairs",
+            new StairBlock(STILL_WOOD_PLANKS.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_PLANKS)));
+    public static final Block STILL_WOOD_SLAB = registerBlock("still_wood_slab",
+            new SlabBlock(BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_PLANKS)));
+    public static final Block STILL_WOOD_FENCE = registerBlock("still_wood_fence",
+            new FenceBlock(BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_PLANKS)));
+    public static final Block STILL_WOOD_FENCE_GATE = registerBlock("still_wood_fence_gate",
+            new FenceGateBlock(WoodType.OAK, BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_PLANKS)));
+    public static final Block STILL_WOOD_DOOR = registerBlock("still_wood_door",
+            new DoorBlock(BlockSetType.OAK, BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_PLANKS).noOcclusion()));
+    public static final Block STILL_WOOD_TRAPDOOR = registerBlock("still_wood_trapdoor",
+            new TrapDoorBlock(BlockSetType.OAK, BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_PLANKS).noOcclusion()));
+    public static final Block STILL_WOOD_BUTTON = registerBlock("still_wood_button",
+            new ButtonBlock(BlockSetType.OAK, 30, BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_PLANKS).noCollission()));
+    public static final Block STILL_WOOD_PRESSURE_PLATE = registerBlock("still_wood_pressure_plate",
+            new PressurePlateBlock(BlockSetType.OAK, BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_PLANKS).noCollission()));
     public static final Item RUIN_COMPASS = registerItem("ruin_compass", new Item(new Item.Properties().stacksTo(1)));
     public static final Item RUSTED_KEY = registerItem("rusted_key", new Item(new Item.Properties().stacksTo(1)));
     public static final Item RESONANCE_CORE = registerItem("resonance_core", new Item(new Item.Properties().stacksTo(1)));
@@ -111,6 +158,12 @@ public class AethelZero implements ModInitializer {
     @Override
     public void onInitialize() {
         AethelZeroConfig.load();
+        // 苍木与原版木材同等作燃料。
+        for (Block wood : new Block[]{STILL_WOOD_LOG, STRIPPED_STILL_WOOD_LOG, STILL_WOOD_PLANKS,
+                STILL_WOOD_STAIRS, STILL_WOOD_SLAB, STILL_WOOD_FENCE, STILL_WOOD_FENCE_GATE,
+                STILL_WOOD_TRAPDOOR, STILL_WOOD_BUTTON, STILL_WOOD_PRESSURE_PLATE}) {
+            FuelRegistry.INSTANCE.add(wood, 300);
+        }
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
             entries.accept(QUIET_STONE);
             entries.accept(STILL_WOOD_LOG);
@@ -118,6 +171,13 @@ public class AethelZero implements ModInitializer {
             entries.accept(QUIET_STONE_BRICKS); entries.accept(STILL_WOOD_PLANKS);
             entries.accept(RUSTED_COPPER_BLOCK); entries.accept(GLOW_CRYSTAL_BLOCK);
             entries.accept(AETHEL_ALLOY_BLOCK);
+            entries.accept(QUIET_STONE_STAIRS); entries.accept(QUIET_STONE_SLAB); entries.accept(QUIET_STONE_WALL);
+            entries.accept(QUIET_STONE_BRICK_STAIRS); entries.accept(QUIET_STONE_BRICK_SLAB);
+            entries.accept(QUIET_STONE_BRICK_WALL); entries.accept(QUIET_STONE_BUTTON);
+            entries.accept(QUIET_STONE_PRESSURE_PLATE); entries.accept(STRIPPED_STILL_WOOD_LOG);
+            entries.accept(STILL_WOOD_STAIRS); entries.accept(STILL_WOOD_SLAB); entries.accept(STILL_WOOD_FENCE);
+            entries.accept(STILL_WOOD_FENCE_GATE); entries.accept(STILL_WOOD_DOOR); entries.accept(STILL_WOOD_TRAPDOOR);
+            entries.accept(STILL_WOOD_BUTTON); entries.accept(STILL_WOOD_PRESSURE_PLATE);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register(entries -> { entries.accept(QUIET_STONE_PICKAXE); entries.accept(RUIN_COMPASS); entries.accept(SPORE_WARD); });

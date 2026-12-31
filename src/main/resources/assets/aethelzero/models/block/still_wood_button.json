@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button",
+  "textures": {
+    "texture": "aethelzero:block/still_wood_planks"
+  }
+}

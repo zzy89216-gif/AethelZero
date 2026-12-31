@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "aethelzero:still_wood_planks"
+  },
+  "result": {
+    "id": "aethelzero:still_wood_trapdoor",
+    "count": 2
+  }
+}

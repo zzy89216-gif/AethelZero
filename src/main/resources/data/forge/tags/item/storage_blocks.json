@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:storage_blocks/aethel_alloy",
+    "#forge:storage_blocks/rusted_copper"
+  ]
+}

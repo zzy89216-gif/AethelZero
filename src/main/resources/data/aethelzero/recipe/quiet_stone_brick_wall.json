@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "aethelzero:quiet_stone_bricks"
+  },
+  "result": {
+    "id": "aethelzero:quiet_stone_brick_wall",
+    "count": 6
+  }
+}
