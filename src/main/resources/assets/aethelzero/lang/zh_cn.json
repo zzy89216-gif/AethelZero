@@ -55,5 +55,11 @@
   "block.aethelzero.stripped_still_wood_log": "去皮苍木原木",
   "jei.aethelzero.info.corridor_altar": "右键祭坛进入断界回廊，在维度内右键返回主世界。首次进入落点有安全平台。",
   "jei.aethelzero.info.ruin_compass": "在安全平台东侧的测试遗迹战利品箱中获得。",
-  "jei.aethelzero.info.spore_ward": "孢光裂谷的护符（机制占位，抗性效果后续版本接入）。"
+  "jei.aethelzero.info.spore_ward": "孢光裂谷的护符（机制占位，抗性效果后续版本接入）。",
+  "config.aethelzero.title": "AethelZero 配置",
+  "config.aethelzero.category.general": "通用",
+  "config.aethelzero.platform_y": "安全平台高度",
+  "config.aethelzero.void_return_y": "虚空折返线 Y",
+  "config.aethelzero.slow_fall_factor": "缓降系数",
+  "config.aethelzero.test_ruin": "生成测试遗迹"
 }

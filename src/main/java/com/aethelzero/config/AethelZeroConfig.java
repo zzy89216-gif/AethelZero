@@ -2,7 +2,6 @@
 package com.aethelzero.config;
 
 import com.aethelzero.AethelZero;
-import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -11,26 +10,23 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
-/**
- * 配置文件 config/aethelzero.properties，首次启动写默认值。
- * 不引入配置库硬依赖；游戏内配置界面走可选兼容（Mod Menu/Cloth），见 docs/compat.md。
- * 改 platform_y 只影响之后新生成的平台，已生成平台不会搬家。
- */
+/** 配置文件 config/aethelzero.properties，首次启动写默认值。 */
 public final class AethelZeroConfig {
     public static int platformY = 160;
     public static int voidReturnY = -16;
     public static double slowFallFactor = 0.92;
     public static float fallDistanceFactor = 0.5f;
     public static boolean testRuin = true;
+    private static Path configFile;
 
     private AethelZeroConfig() {
     }
 
-    public static void load() {
-        Path file = FabricLoader.getInstance().getConfigDir().resolve("aethelzero.properties");
+    public static void load(Path configDir) {
+        configFile = configDir.resolve("aethelzero.properties");
         Properties props = new Properties();
-        if (Files.exists(file)) {
-            try (InputStream in = Files.newInputStream(file)) {
+        if (Files.exists(configFile)) {
+            try (InputStream in = Files.newInputStream(configFile)) {
                 props.load(in);
             } catch (IOException e) {
                 AethelZero.LOGGER.warn("AethelZero 配置读取失败，用默认值", e);
@@ -41,20 +37,24 @@ public final class AethelZeroConfig {
         slowFallFactor = clampDouble(props, "slow_fall_factor", slowFallFactor, 0.5, 1.0);
         fallDistanceFactor = (float) clampDouble(props, "fall_distance_factor", fallDistanceFactor, 0.0, 1.0);
         testRuin = Boolean.parseBoolean(props.getProperty("test_ruin", Boolean.toString(testRuin)));
-        if (!Files.exists(file)) {
-            props.setProperty("platform_y", Integer.toString(platformY));
-            props.setProperty("void_return_y", Integer.toString(voidReturnY));
-            props.setProperty("slow_fall_factor", Double.toString(slowFallFactor));
-            props.setProperty("fall_distance_factor", Float.toString(fallDistanceFactor));
-            props.setProperty("test_ruin", Boolean.toString(testRuin));
-            try {
-                Files.createDirectories(file.getParent());
-                try (OutputStream out = Files.newOutputStream(file)) {
-                    props.store(out, "AethelZero config");
-                }
-            } catch (IOException e) {
-                AethelZero.LOGGER.warn("AethelZero 配置写入失败", e);
+        if (!Files.exists(configFile)) save();
+    }
+
+    public static void save() {
+        if (configFile == null) return;
+        Properties props = new Properties();
+        props.setProperty("platform_y", Integer.toString(platformY));
+        props.setProperty("void_return_y", Integer.toString(voidReturnY));
+        props.setProperty("slow_fall_factor", Double.toString(slowFallFactor));
+        props.setProperty("fall_distance_factor", Float.toString(fallDistanceFactor));
+        props.setProperty("test_ruin", Boolean.toString(testRuin));
+        try {
+            Files.createDirectories(configFile.getParent());
+            try (OutputStream out = Files.newOutputStream(configFile)) {
+                props.store(out, "AethelZero config");
             }
+        } catch (IOException e) {
+            AethelZero.LOGGER.warn("AethelZero 配置写入失败", e);
         }
     }
 
