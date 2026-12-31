@@ -162,7 +162,6 @@ public class AethelZero implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        AethelZeroConfig.load();
         AethelZeroConfig.load(FabricLoader.getInstance().getConfigDir());
         Compat.logDetected();
         // 苍木与原版木材同等作燃料。
