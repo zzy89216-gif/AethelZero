@@ -114,4 +114,4 @@
 
 ---
 
-提议题或 PR 前先看 [贡献说明](CONTRIBUTING.md)。
+议题仅供维护人员提交。维护人员提 PR 前先看 [贡献说明](CONTRIBUTING.md)。
