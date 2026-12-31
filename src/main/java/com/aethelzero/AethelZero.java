@@ -3,6 +3,7 @@ package com.aethelzero;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import com.aethelzero.data.AnchorState;
 import com.aethelzero.entity.CorridorBoss;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
@@ -25,16 +26,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
 
 /** AethelZero（断界回廊）M1 垂直切片：维度入口、T1 建材/工具、虚空折返最小实现。 */
 public class AethelZero implements ModInitializer {
@@ -83,7 +83,9 @@ public class AethelZero implements ModInitializer {
         return type;
     }
 
-    private static final Map<UUID, BlockPos> SAFE_ANCHORS = new HashMap<>();
+    /** 安全平台地板高度（寂静石庭高度带），落点在其上方一格。 */
+    static final int PLATFORM_Y = 160;
+    static final BlockPos LANDING = new BlockPos(0, PLATFORM_Y + 1, 2);
 
     public static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath(MOD_ID, path);
@@ -120,26 +122,103 @@ public class AethelZero implements ModInitializer {
                     player.setDeltaMovement(player.getDeltaMovement().multiply(1.0, 0.92, 1.0));
                     player.fallDistance *= 0.5f;
                 }
+                AnchorState anchorState = AnchorState.get(server);
                 if (player.onGround() && player.getY() >= 0) {
-                    SAFE_ANCHORS.put(player.getUUID(), player.blockPosition());
+                    anchorState.setAnchor(player.getUUID(), player.blockPosition());
                 }
                 if (player.getY() < -16) {
-                    BlockPos anchor = SAFE_ANCHORS.get(player.getUUID());
                     ServerLevel level = server.getLevel(DIMENSION);
                     if (level == null) continue;
-                    if (anchor != null) {
-                        player.teleportTo(level, anchor.getX() + 0.5, anchor.getY() + 1.0,
-                                anchor.getZ() + 0.5, player.getYRot(), player.getXRot());
-                    } else {
-                        BlockPos spawn = server.overworld().getSharedSpawnPos();
-                        player.teleportTo(server.overworld(), spawn.getX() + 0.5, spawn.getY() + 1.0,
-                                spawn.getZ() + 0.5, player.getYRot(), player.getXRot());
-                    }
+                    BlockPos anchor = anchorState.anchor(player.getUUID());
+                    // 锚点已被挖掉/堵住就回安全平台，不把人送进虚空或方块里。
+                    BlockPos dest = anchor != null && isSafeStand(level, anchor) ? anchor : LANDING;
+                    if (dest == LANDING) ensurePlatform(level, anchorState);
+                    player.teleportTo(level, dest.getX() + 0.5, dest.getY(),
+                            dest.getZ() + 0.5, player.getYRot(), player.getXRot());
+                    player.setDeltaMovement(0, 0, 0);
                     player.fallDistance = 0;
                 }
             }
         });
         LOGGER.info("AethelZero M1 skeleton loaded");
+    }
+
+    /** 脚下有支撑、头脚两格无碰撞才算能站。 */
+    private static boolean isSafeStand(ServerLevel level, BlockPos pos) {
+        BlockPos below = pos.below();
+        return !level.getBlockState(below).getCollisionShape(level, below).isEmpty()
+                && level.getBlockState(pos).getCollisionShape(level, pos).isEmpty()
+                && level.getBlockState(pos.above()).getCollisionShape(level, pos.above()).isEmpty();
+    }
+
+    private static void place(ServerLevel level, int x, int y, int z, Block block) {
+        level.setBlock(new BlockPos(x, y, z), block.defaultBlockState(), Block.UPDATE_ALL);
+    }
+
+    /**
+     * 安全平台 + 测试遗迹只生成一次（标记持久化，玩家拆掉不重刷）；
+     * 之后每次进维度只检查落点支撑，缺了补地板、清落点两格，防坠落窒息。
+     */
+    static void ensurePlatform(ServerLevel level, AnchorState state) {
+        if (!state.platformBuilt()) {
+            for (int x = -3; x <= 3; x++) {
+                for (int z = -3; z <= 3; z++) {
+                    boolean corner = Math.abs(x) == 3 && Math.abs(z) == 3;
+                    boolean border = Math.abs(x) == 3 || Math.abs(z) == 3;
+                    place(level, x, PLATFORM_Y, z,
+                            corner ? GLOW_CRYSTAL_BLOCK : border ? STILL_WOOD_PLANKS : QUIET_STONE_BRICKS);
+                    for (int y = PLATFORM_Y + 1; y <= PLATFORM_Y + 3; y++) {
+                        place(level, x, y, z, Blocks.AIR);
+                    }
+                }
+            }
+            place(level, 0, PLATFORM_Y, 0, CORRIDOR_ALTAR);
+            state.setPlatformBuilt();
+        } else if (!isSafeStand(level, LANDING)) {
+            for (int x = -3; x <= 3; x++) {
+                for (int z = -3; z <= 3; z++) {
+                    BlockPos floor = new BlockPos(x, PLATFORM_Y, z);
+                    if (level.getBlockState(floor).isAir()) {
+                        place(level, x, PLATFORM_Y, z, QUIET_STONE_BRICKS);
+                    }
+                }
+            }
+            place(level, LANDING.getX(), LANDING.getY(), LANDING.getZ(), Blocks.AIR);
+            place(level, LANDING.getX(), LANDING.getY() + 1, LANDING.getZ(), Blocks.AIR);
+        }
+        if (!state.ruinBuilt()) {
+            buildTestRuin(level);
+            state.setRuinBuilt();
+        }
+    }
+
+    /** 代码生成的测试遗迹：平台东侧小石亭 + 桥 + 战利品箱，非世界生成结构、不随新区块刷。 */
+    private static void buildTestRuin(ServerLevel level) {
+        for (int x = 4; x <= 5; x++) place(level, x, PLATFORM_Y, 0, STILL_WOOD_PLANKS);
+        for (int x = 6; x <= 10; x++) {
+            for (int z = -2; z <= 2; z++) {
+                place(level, x, PLATFORM_Y, z, QUIET_STONE_BRICKS);
+                for (int y = PLATFORM_Y + 1; y <= PLATFORM_Y + 3; y++) {
+                    place(level, x, y, z, Blocks.AIR);
+                }
+                boolean edge = x == 6 || x == 10 || z == -2 || z == 2;
+                if (edge) place(level, x, PLATFORM_Y + 4, z, STILL_WOOD_PLANKS);
+            }
+        }
+        for (int x : new int[]{6, 10}) {
+            for (int z : new int[]{-2, 2}) {
+                for (int y = PLATFORM_Y + 1; y <= PLATFORM_Y + 3; y++) {
+                    place(level, x, y, z, STILL_WOOD_LOG);
+                }
+            }
+        }
+        place(level, 8, PLATFORM_Y + 4, 0, GLOW_CRYSTAL_BLOCK);
+        BlockPos chestPos = new BlockPos(8, PLATFORM_Y + 1, 0);
+        place(level, chestPos.getX(), chestPos.getY(), chestPos.getZ(), Blocks.CHEST);
+        if (level.getBlockEntity(chestPos) instanceof ChestBlockEntity chest) {
+            chest.setItem(13, new ItemStack(RUIN_COMPASS));
+            chest.setItem(14, new ItemStack(QUIET_STONE, 8));
+        }
     }
 
     static class AltarBlock extends Block {
@@ -161,9 +240,16 @@ public class AethelZero implements ModInitializer {
                 serverPlayer.teleportTo(target, spawn.getX() + 0.5, spawn.getY() + 1.0,
                         spawn.getZ() + 0.5, serverPlayer.getYRot(), serverPlayer.getXRot());
             } else {
-                // M1 落点：寂静石庭高度带的安全平台由后续结构生成补齐，先固定高空落点。
-                serverPlayer.teleportTo(target, 0.5, 161.0, 0.5,
-                        serverPlayer.getYRot(), serverPlayer.getXRot());
+                // 进维度前强制保证安全平台存在，落点不窒息、不坠落；首次进入记锚点。
+                AnchorState anchorState = AnchorState.get(serverPlayer.server);
+                ensurePlatform(target, anchorState);
+                if (anchorState.markEntered(serverPlayer.getUUID())) {
+                    anchorState.setAnchor(serverPlayer.getUUID(), LANDING);
+                }
+                serverPlayer.teleportTo(target, LANDING.getX() + 0.5, LANDING.getY(),
+                        LANDING.getZ() + 0.5, serverPlayer.getYRot(), serverPlayer.getXRot());
+                serverPlayer.setDeltaMovement(0, 0, 0);
+                serverPlayer.fallDistance = 0;
             }
             return InteractionResult.CONSUME;
         }
