@@ -9,7 +9,7 @@
 
 A vertical megastructure shattered by time, floating high above the world: five biomes with their own ecosystems, a clear line of progression, custom physics, and multi-phase bosses.
 
-> **Status: 0.4.0 prerelease (1.21.1 Fabric as the main version, plus a 1.21.1 NeoForge port).** It builds in CI but has not been tested in game yet, and it is not a stable release. The dimension, five biomes, three material tiers, three bosses, the advancement tree, the safety platform and anchors, twelve world-generated ruins, twelve original music tracks with eight discs, and the codex-page story are in. Multiplayer load testing is not done yet. Platform height, void return, and slow fall can be tuned in the config file, or in game if you also install Mod Menu and Cloth Config. See [docs/versions.md](docs/versions.md) for the version matrix and [docs/mechanics.md](docs/mechanics.md) for how the mechanics work (both in Chinese).
+> **Status: 0.5.0 prerelease (1.21.1 Fabric as the main version, plus a 1.21.1 NeoForge port).** It builds in CI but has not been tested in game yet, and it is not a stable release. The dimension, five biomes, three material tiers, five bosses, the advancement tree, the safety platform and anchors, twelve world-generated ruins, twelve original music tracks with eight discs, and the codex-page story are in. Multiplayer load testing is not done yet. Platform height, void return, and slow fall can be tuned in the config file, or in game if you also install Mod Menu and Cloth Config. See [docs/versions.md](docs/versions.md) for the version matrix and [docs/mechanics.md](docs/mechanics.md) for how the mechanics work (both in Chinese).
 
 ## What you play
 
