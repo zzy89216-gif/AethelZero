@@ -9,6 +9,15 @@
           "name": "aethelzero:rusted_key"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "aethelzero:codex_page_2"
+        }
+      ]
     }
   ]
 }

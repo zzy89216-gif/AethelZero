@@ -14,13 +14,16 @@
     "announce_to_chat": true
   },
   "criteria": {
-    "tick": {
-      "trigger": "minecraft:tick"
+    "dim": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "aethelzero:aethelzero"
+      }
     }
   },
   "requirements": [
     [
-      "tick"
+      "dim"
     ]
   ],
   "parent": "aethelzero:root"

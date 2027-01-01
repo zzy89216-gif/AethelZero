@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "aethelzero:codex_page_1"
+    },
+    "title": {
+      "translate": "advancement.aethelzero.page1"
+    },
+    "description": {
+      "translate": "advancement.aethelzero.page1.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aethelzero:codex_page_1"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "parent": "aethelzero:enter"
+}

@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "aethelzero:rusted_copper_chestplate"
+    },
+    "title": {
+      "translate": "advancement.aethelzero.copper_armor"
+    },
+    "description": {
+      "translate": "advancement.aethelzero.copper_armor.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aethelzero:rusted_copper_chestplate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "parent": "aethelzero:sentry"
+}

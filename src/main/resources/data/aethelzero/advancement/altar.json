@@ -9,19 +9,30 @@
     "description": {
       "translate": "advancement.aethelzero.altar.desc"
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
     "announce_to_chat": true
   },
   "criteria": {
-    "tick": {
-      "trigger": "minecraft:tick"
+    "kill": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "aethelzero:sporeglow_altar"
+            }
+          }
+        ]
+      }
     }
   },
   "requirements": [
     [
-      "tick"
+      "kill"
     ]
   ],
-  "parent": "aethelzero:sentry"
+  "parent": "aethelzero:copper_armor"
 }
