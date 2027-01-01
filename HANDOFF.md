@@ -2,7 +2,7 @@
 
 ## 仓库地图（先看这里，别乱翻）
 - `src/`：1.21.1 Fabric 主版本代码与资源（assets/data）。
-- `versions/1.21.1-neoforge/`：NeoForge 移植工程，共享数据资源；其余 `versions/*` 只是占位说明。
+- `versions/1.21.1-neoforge/`：NeoForge 移植工程，共享数据资源；`versions/26.1.2-fabric/`、`versions/26.3-fabric/`、`versions/26.1.2-neoforge/` 为 26.x 移植工程（CI 构建，未真机，未发 jar），其余 `versions/*` 是占位/暂缓说明，见 [versions/README.md](versions/README.md)。
 - `docs/`：契约、机制、剧情、兼容、版本矩阵，索引见 [docs/README.md](docs/README.md)。
 - `scripts/`：CI 校验、Datagen、贴图重绘，索引见 [scripts/README.md](scripts/README.md)。
 - `.github/`：CI/Release 工作流、议题与 PR 模板。
@@ -21,7 +21,7 @@
 - 章节移动与二周目：折光滑翔翼（空中右键滑翔推进）、锈蚀升降索（右键向上弹射缓降）与 Boss NG+ 强化（带回廊典籍满血触发，生命 ×1.6/攻击 ×1.3/经验三倍/额外掉时序碎片）已落地四套工程，未真机。还剩：多房间 Jigsaw、NPC/交易、Boss 定制模型/体型、其余章节移动（水下上浮等）、联机压测（下版本）、真机验证。100 小时是设计预算，未实测不宣称已做完。
 
 ## 没验证
-- 还没真机验证，首版大概率有报错，靠玩家反馈来修。
+- 还没真机验证，0.5.0 预发布大概率有报错，靠玩家反馈来修；0.5.0 之后合入主线的内容还没发版。
 - 联机压测还没做；Boss 还没用上定制模型；结构生成位置与群系音乐未真机确认。
 
 ## 怎么接手

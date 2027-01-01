@@ -28,11 +28,13 @@ A vertical megastructure shattered by time, floating high above the world: five 
 | 1.21.1 | Fabric | Main version, prerelease |
 | 1.21.1 | NeoForge | Port, prerelease |
 | 1.20.1 | Forge | Planned |
-| 26.1.2 | NeoForge | Planned |
+| 26.1.2 | Fabric | Port in repo, builds in CI, not tested in game, no jar released |
+| 26.3 | Fabric | Port in repo, builds in CI, not tested in game, no jar released |
+| 26.1.2 | NeoForge | Port in repo, builds in CI, not tested in game, no jar released |
 | 26.4.1 | Fabric | Planned |
 | 26.4.1 | NeoForge | On hold until it is stable |
 
-Downloads are on the [Releases](https://github.com/zzy89216-gif/AethelZero/releases) page. This prerelease has not been tested in game; if it crashes, please open an issue and attach the log.
+Downloads are on the [Releases](https://github.com/zzy89216-gif/AethelZero/releases) page: the 0.5.0 prerelease ships only the 1.21.1 Fabric and 1.21.1 NeoForge jars; the 26.x ports build in CI in the repo but have no released jar yet. This prerelease has not been tested in game; if it crashes, please open an issue and attach the log. Work merged after 0.5.0 (anchor network, chapter mobility, New Game+ bosses) is not in a release yet; see the unreleased section of [CHANGELOG.md](CHANGELOG.md) (Chinese).
 
 ## License
 
