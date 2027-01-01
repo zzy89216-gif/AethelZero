@@ -304,7 +304,7 @@ public class AethelZero implements ModInitializer {
                     if (!useAnchor) ensurePlatform(level, anchorState);
                     level.playSound(null, dest, VOID_RETURN, SoundSource.PLAYERS, 1.0f, 1.0f);
                     player.teleportTo(level, dest.getX() + 0.5, dest.getY(),
-                            dest.getZ() + 0.5, player.getYRot(), player.getXRot().replace("player.getYRot()","Set.of(), player.getYRot()");
+                            dest.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
                     player.setDeltaMovement(0, 0, 0);
                     player.fallDistance = 0;
                 }
