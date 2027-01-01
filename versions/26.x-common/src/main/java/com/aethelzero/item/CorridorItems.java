@@ -27,6 +27,7 @@ import java.util.List;
 import java.util.Set;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -209,7 +210,10 @@ public final class CorridorItems {
                     Identifier.fromNamespaceAndPath("aethelzero", path));
             if (item != null) {
                 ItemStack stack = new ItemStack(item);
-                if (!player.getInventory().add(stack)) player.drop(stack, false);
+                if (!player.getInventory().add(stack)) {
+                    player.level().addFreshEntity(new ItemEntity(
+                            player.level(), player.getX(), player.getY(), player.getZ(), stack));
+                }
             }
         }
         overlay(player, "message.aethelzero.kept_items_restored");
