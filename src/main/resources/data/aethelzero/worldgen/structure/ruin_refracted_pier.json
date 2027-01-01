@@ -1,6 +1,8 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#aethelzero:has_structure/corridor_ruin",
+  "biomes": [
+    "aethelzero:refracted_shallows"
+  ],
   "step": "surface_structures",
   "start_pool": "aethelzero:ruin_refracted_pier",
   "size": 1,

@@ -1,6 +1,8 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#aethelzero:has_structure/corridor_ruin",
+  "biomes": [
+    "aethelzero:rusted_megastructure"
+  ],
   "step": "surface_structures",
   "start_pool": "aethelzero:ruin_archive_vault",
   "size": 1,

@@ -1,6 +1,8 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#aethelzero:has_structure/corridor_ruin",
+  "biomes": [
+    "aethelzero:quiet_courtyard"
+  ],
   "step": "surface_structures",
   "start_pool": "aethelzero:ruin_quiet_shrine",
   "size": 1,
