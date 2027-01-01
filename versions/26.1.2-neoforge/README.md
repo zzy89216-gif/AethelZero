@@ -1,2 +1,3 @@
-# 占位说明
-见 docs/versions.md。主版本 1.21.1 Fabric 完整实现后移植到此，未实现前不发布此版本 jar。
+# AethelZero Minecraft 26.1.2 NeoForge
+
+26.x 移植模块，Java 25，未真机验证。共享 `../26.x-common` 纯 Mojang 类与主版本资源，平台层在本模块。
