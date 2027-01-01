@@ -36,7 +36,7 @@ Downloads are on the [Releases](https://github.com/zzy89216-gif/AethelZero/relea
 
 ## License
 
-The code is licensed under [LGPL-3.0](LICENSE). Art, models, audio, and story text are all rights reserved.
+The code is licensed under [LGPL-3.0](LICENSE). Art, models, audio, and story text are all rights reserved; see [ASSETS_LICENSE.md](ASSETS_LICENSE.md).
 
 ## Contributors
 

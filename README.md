@@ -36,7 +36,7 @@
 
 ## 许可证
 
-代码采用 [LGPL-3.0](LICENSE)；美术、模型、音频与剧情文本保留所有权利。
+代码采用 [LGPL-3.0](LICENSE)；美术、模型、音频与剧情文本保留所有权利，详见 [ASSETS_LICENSE.md](ASSETS_LICENSE.md)。
 
 ## 贡献者
 

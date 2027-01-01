@@ -34,6 +34,10 @@ jobs:
         run: pip install --quiet pyyaml
       - name: 校验 JSON / YAML、资源命名、语言文件、模型贴图引用
         run: python3 scripts/ci/check_resources.py
+      - name: 契约冒烟校验（注册表/引用/双语/维度结构对齐）
+        run: python3 scripts/ci/check_contracts.py
+      - name: 战利品表 Datagen 校验
+        run: python3 scripts/datagen_loot.py --check
       - name: 许可证头检查（只警告）
         run: python3 scripts/ci/check_license_headers.py
 
