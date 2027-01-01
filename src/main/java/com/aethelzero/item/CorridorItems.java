@@ -30,20 +30,20 @@ public final class CorridorItems {
 
     public static final FoodProperties SPORE_BERRY_FOOD = new FoodProperties.Builder()
             .nutrition(5).saturationModifier(0.5f)
-            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 120, 0), 1.0f)
+            .effect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0), 1.0f)
             .build();
     public static final FoodProperties REFRACTED_FRUIT_FOOD = new FoodProperties.Builder()
             .nutrition(6).saturationModifier(0.7f)
-            .effect(() -> new MobEffectInstance(MobEffects.SLOW_FALLING, 300, 0), 1.0f)
+            .effect(new MobEffectInstance(MobEffects.SLOW_FALLING, 300, 0), 1.0f)
             .build();
     public static final FoodProperties SAP_BOTTLE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.6f)
-            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0f)
+            .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0f)
             .build();
     public static final FoodProperties CORRIDOR_STEW_FOOD = new FoodProperties.Builder()
             .nutrition(10).saturationModifier(0.9f)
-            .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 1200, 1), 1.0f)
-            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 200, 0), 1.0f)
+            .effect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 1), 1.0f)
+            .effect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0), 1.0f)
             .build();
 
     /** 护符在背包任意位置生效：清毒/凋零，裂谷深处给夜视。服务端每 tick 调用。 */
