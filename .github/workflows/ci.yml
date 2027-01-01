@@ -146,3 +146,26 @@ jobs:
           path: ${{ matrix.dir }}/build/libs/*.jar
           if-no-files-found: ignore
           retention-days: 14
+
+  build-neoforge-2612:
+    name: 构建 NeoForge 26.1.2
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - name: 构建 NeoForge 26.1.2
+        working-directory: versions/26.1.2-neoforge
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aethelzero-neoforge-26.1.2-jar-${{ github.sha }}
+          path: versions/26.1.2-neoforge/build/libs/*.jar
+          if-no-files-found: ignore
+          retention-days: 14

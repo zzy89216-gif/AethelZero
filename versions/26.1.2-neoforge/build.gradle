@@ -1,0 +1,40 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+version = '0.5.0'
+group = 'com.aethelzero'
+base { archivesName = 'aethelzero-26.1.2-neoforge' }
+repositories { mavenCentral() }
+neoForge {
+    version = '26.1.2.114'
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods {
+        aethelzero { sourceSet sourceSets.main }
+    }
+}
+// 共享 26.x 纯 Mojang 类（锚点/Boss/物品/配置）与资源；Fabric 入口与兼容探测不进 NeoForge。
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', '../26.x-common/src/main/java']
+            exclude 'com/aethelzero/AethelZero.java'
+            exclude 'com/aethelzero/client/**'
+            exclude 'com/aethelzero/compat/**'
+        }
+        resources {
+            srcDirs = ['src/main/resources', '../26.x-common/resources', '../../src/main/resources']
+            exclude 'fabric.mod.json'
+        }
+    }
+}
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') { expand 'version': project.version }
+}
+java { sourceCompatibility = JavaVersion.VERSION_25; targetCompatibility = JavaVersion.VERSION_25 }
+tasks.withType(JavaCompile).configureEach { it.options.release = 25; it.options.encoding = 'UTF-8' }
+jar { from('../../LICENSE') { rename { "${it}_${project.base.archivesName.get()}" } } }
