@@ -141,3 +141,5 @@
 提 Issue 或 PR 前先看 [贡献说明](CONTRIBUTING.md)。
 
 此文案由 Muse Spark 1.3 编辑
+
+> 更新提醒：本仓库更新（发版、版本或项目状态变化）时，记得同步更新 zhou 的 GitHub 个人主页（`zzy89216-gif/zzy89216-gif` Profile README）。
