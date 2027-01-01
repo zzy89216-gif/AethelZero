@@ -287,6 +287,8 @@ public class AethelZero implements ModInitializer {
                 // 维度规则：微重力缓降（摔落伤害减半靠 fallDistance 折算），孢光护符免减益占位
                 if (!player.onGround() && player.getDeltaMovement().y < -0.5) {
                     player.setDeltaMovement(player.getDeltaMovement().multiply(1.0, AethelZeroConfig.slowFallFactor, 1.0));
+                    // 服务端改速度必须标记同步，否则客户端预测会回弹（联机尤其明显）。
+                    player.hurtMarked = true;
                     player.fallDistance *= AethelZeroConfig.fallDistanceFactor;
                 }
                 AnchorState anchorState = AnchorState.get(server);
@@ -298,7 +300,10 @@ public class AethelZero implements ModInitializer {
                     if (level == null) continue;
                     BlockPos anchor = anchorState.anchor(player.getUUID());
                     // 锚点已被挖掉/堵住就回安全平台，不把人送进虚空或方块里。
-                    boolean useAnchor = anchor != null && isSafeStand(level, anchor);
+                    // 锚点区块没加载就不强行读方块（会同步加载/生成区块卡主线程），回安全平台。
+                    boolean useAnchor = anchor != null
+                            && level.hasChunk(anchor.getX() >> 4, anchor.getZ() >> 4)
+                            && isSafeStand(level, anchor);
                     BlockPos dest = useAnchor ? anchor : landing();
                     if (!useAnchor) ensurePlatform(level, anchorState);
                     level.playSound(null, dest, VOID_RETURN, SoundSource.PLAYERS, 1.0f, 1.0f);
