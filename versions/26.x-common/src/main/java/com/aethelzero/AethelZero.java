@@ -4,6 +4,7 @@ package com.aethelzero;
 // 主入口：注册方块/物品/实体、祭坛传送、虚空折返与微重力。服务端逻辑在此，客户端渲染见 client 包。
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import com.aethelzero.config.AethelZeroConfig;
 import com.aethelzero.compat.Compat;
@@ -68,6 +69,7 @@ public class AethelZero implements ModInitializer {
     public static final Block QUIET_STONE = registerBlock("quiet_stone", props -> new Block(props), BlockBehaviour.Properties.of().strength(1.5f, 6.0f).requiresCorrectToolForDrops());
     public static final Block STILL_WOOD_LOG = registerBlock("still_wood_log", props -> new Block(props), BlockBehaviour.Properties.of().strength(2.0f));
     public static final Block CORRIDOR_ALTAR = registerBlock("corridor_altar", props -> new AltarBlock(props), BlockBehaviour.Properties.of().strength(3.0f, 9.0f).requiresCorrectToolForDrops());
+    public static final Block CORRIDOR_ANCHOR = registerBlock("corridor_anchor", props -> new AnchorBlock(props), BlockBehaviour.Properties.of().strength(3.0f, 9.0f).requiresCorrectToolForDrops().lightLevel(state -> 10));
     public static final Block QUIET_STONE_BRICKS = registerBlock("quiet_stone_bricks", props -> new Block(props), BlockBehaviour.Properties.of().strength(1.5f, 6.0f).requiresCorrectToolForDrops());
     public static final Block STILL_WOOD_PLANKS = registerBlock("still_wood_planks", props -> new Block(props), BlockBehaviour.Properties.of().strength(2.0f));
     public static final Block RUSTED_COPPER_BLOCK = registerBlock("rusted_copper_block", props -> new Block(props), BlockBehaviour.Properties.of().strength(3.0f, 6.0f).requiresCorrectToolForDrops());
@@ -239,11 +241,17 @@ public class AethelZero implements ModInitializer {
     public void onInitialize() {
         AethelZeroConfig.load(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir());
         Compat.logDetected();
+        // 死亡不掉关键道具：死亡瞬间收进服务端暂存，重生后 tick 归还。
+        ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
+            if (entity instanceof ServerPlayer player) CorridorItems.stashKeyItems(player);
+            return true;
+        });
         // 苍木燃料走原版 logs_that_burn / wooden_* 标签（见 data/minecraft/tags），26.1 与 26.3 通用。
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
             entries.accept(QUIET_STONE);
             entries.accept(STILL_WOOD_LOG);
             entries.accept(CORRIDOR_ALTAR);
+            entries.accept(CORRIDOR_ANCHOR);
             entries.accept(QUIET_STONE_BRICKS); entries.accept(STILL_WOOD_PLANKS);
             entries.accept(RUSTED_COPPER_BLOCK); entries.accept(GLOW_CRYSTAL_BLOCK);
             entries.accept(AETHEL_ALLOY_BLOCK);
@@ -260,6 +268,7 @@ public class AethelZero implements ModInitializer {
                 .register(entries -> { entries.accept(QUIET_STONE_PICKAXE); entries.accept(RUIN_COMPASS); entries.accept(SPORE_WARD); entries.accept(QUIET_STONE_SHARD); entries.accept(GLOW_CRYSTAL); entries.accept(RUSTED_COPPER_INGOT); entries.accept(RUSTED_COPPER_NUGGET); entries.accept(AETHEL_ALLOY_NUGGET); entries.accept(SPORE_CLUSTER); entries.accept(REFRACTED_SHARD); entries.accept(CHRONO_SHARD); entries.accept(STILLWOOD_SAP); entries.accept(QUIET_STONE_AXE); entries.accept(QUIET_STONE_SHOVEL); entries.accept(QUIET_STONE_HOE); entries.accept(QUIET_STONE_SWORD); entries.accept(AETHEL_ALLOY_PICKAXE); entries.accept(AETHEL_ALLOY_AXE); entries.accept(AETHEL_ALLOY_SHOVEL); entries.accept(AETHEL_ALLOY_HOE); entries.accept(AETHEL_ALLOY_SWORD); entries.accept(RUSTED_COPPER_HELMET); entries.accept(RUSTED_COPPER_CHESTPLATE); entries.accept(RUSTED_COPPER_LEGGINGS); entries.accept(RUSTED_COPPER_BOOTS); entries.accept(AETHEL_ALLOY_HELMET); entries.accept(AETHEL_ALLOY_CHESTPLATE); entries.accept(AETHEL_ALLOY_LEGGINGS); entries.accept(AETHEL_ALLOY_BOOTS); entries.accept(SPORE_BERRY); entries.accept(REFRACTED_FRUIT); entries.accept(STILLWOOD_SAP_BOTTLE); entries.accept(CORRIDOR_STEW); entries.accept(MUSIC_DISC_QUIET_COURTYARD); entries.accept(MUSIC_DISC_RUSTED_MEGASTRUCTURE); entries.accept(MUSIC_DISC_SPOREGLOW_RIFT); entries.accept(MUSIC_DISC_FRACTURED_FIRMAMENT); entries.accept(MUSIC_DISC_CORRIDOR_SOVEREIGN); entries.accept(MUSIC_DISC_ARCHIVE_OF_TIME); entries.accept(MUSIC_DISC_MECHANICAL_SENTRY); entries.accept(MUSIC_DISC_SPOREGLOW_ALTAR); entries.accept(CORRIDOR_CODEX); entries.accept(CODEX_PAGE_1); entries.accept(CODEX_PAGE_2); entries.accept(CODEX_PAGE_3); entries.accept(CODEX_PAGE_4); entries.accept(CODEX_PAGE_5); });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                CorridorItems.restoreKeyItems(player);
                 if (!player.level().dimension().equals(DIMENSION)) continue;
                 // 维度规则：微重力缓降（摔落伤害减半靠 fallDistance 折算），孢光护符免减益占位
                 if (!player.onGround() && player.getDeltaMovement().y < -0.5) {
@@ -404,6 +413,24 @@ public class AethelZero implements ModInitializer {
                 serverPlayer.setDeltaMovement(0, 0, 0);
                 serverPlayer.fallDistance = 0;
             }
+            return InteractionResult.CONSUME;
+        }
+    }
+
+    /** 回廊锚点：空手右键登记进自己的锚点网，再右键传到下一个锚点，潜行右键注销。 */
+    static class AnchorBlock extends Block {
+        AnchorBlock(BlockBehaviour.Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                                   Player player, BlockHitResult hit) {
+            if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)
+                    || !(level instanceof ServerLevel serverLevel)) {
+                return InteractionResult.SUCCESS;
+            }
+            CorridorItems.useAnchor(serverPlayer, serverLevel, pos);
             return InteractionResult.CONSUME;
         }
     }

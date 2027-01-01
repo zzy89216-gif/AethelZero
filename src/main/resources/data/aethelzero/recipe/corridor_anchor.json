@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QGQ",
+    "G G",
+    "QGQ"
+  ],
+  "key": {
+    "Q": "aethelzero:quiet_stone_bricks",
+    "G": "aethelzero:glow_crystal"
+  },
+  "result": {
+    "id": "aethelzero:corridor_anchor",
+    "count": 1
+  }
+}

@@ -57,6 +57,7 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -83,6 +84,7 @@ public class AethelZero {
     public static final DeferredBlock<Block> QUIET_STONE = registerBlock("quiet_stone", props -> new Block(props), BlockBehaviour.Properties.of().strength(1.5f, 6.0f).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> STILL_WOOD_LOG = registerBlock("still_wood_log", props -> new Block(props), BlockBehaviour.Properties.of().strength(2.0f));
     public static final DeferredBlock<Block> CORRIDOR_ALTAR = registerBlock("corridor_altar", props -> new AltarBlock(props), BlockBehaviour.Properties.of().strength(3.0f, 9.0f).requiresCorrectToolForDrops());
+    public static final DeferredBlock<Block> CORRIDOR_ANCHOR = registerBlock("corridor_anchor", props -> new AnchorBlock(props), BlockBehaviour.Properties.of().strength(3.0f, 9.0f).requiresCorrectToolForDrops().lightLevel(state -> 10));
     public static final DeferredBlock<Block> QUIET_STONE_BRICKS = registerBlock("quiet_stone_bricks", props -> new Block(props), BlockBehaviour.Properties.of().strength(1.5f, 6.0f).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> STILL_WOOD_PLANKS = registerBlock("still_wood_planks", props -> new Block(props), BlockBehaviour.Properties.of().strength(2.0f));
     public static final DeferredBlock<Block> RUSTED_COPPER_BLOCK = registerBlock("rusted_copper_block", props -> new Block(props), BlockBehaviour.Properties.of().strength(3.0f, 6.0f).requiresCorrectToolForDrops());
@@ -266,6 +268,7 @@ public class AethelZero {
             event.accept(QUIET_STONE.get());
             event.accept(STILL_WOOD_LOG.get());
             event.accept(CORRIDOR_ALTAR.get());
+            event.accept(CORRIDOR_ANCHOR.get());
             event.accept(QUIET_STONE_BRICKS.get()); event.accept(STILL_WOOD_PLANKS.get());
             event.accept(RUSTED_COPPER_BLOCK.get()); event.accept(GLOW_CRYSTAL_BLOCK.get());
             event.accept(AETHEL_ALLOY_BLOCK.get());
@@ -278,8 +281,13 @@ public class AethelZero {
             event.accept(STILL_WOOD_BUTTON.get()); event.accept(STILL_WOOD_PRESSURE_PLATE.get());
             event.accept(POLISHED_QUIET_STONE.get()); event.accept(POLISHED_QUIET_STONE_STAIRS.get()); event.accept(POLISHED_QUIET_STONE_SLAB.get()); event.accept(POLISHED_QUIET_STONE_WALL.get()); event.accept(QUIET_STONE_TILES.get()); event.accept(QUIET_STONE_TILE_STAIRS.get()); event.accept(QUIET_STONE_TILE_SLAB.get()); event.accept(QUIET_STONE_TILE_WALL.get()); event.accept(CHISELED_QUIET_STONE.get()); event.accept(STILL_WOOD_WOOD.get()); event.accept(STRIPPED_STILL_WOOD_WOOD.get()); event.accept(GLOW_CRYSTAL_ORE.get()); event.accept(RUSTED_COPPER_ORE.get()); event.accept(SPORE_LANTERN.get()); event.accept(REFRACTED_GLASS.get()); event.accept(CHRONO_BLOCK.get());
         } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) { event.accept(QUIET_STONE_PICKAXE.get()); event.accept(RUIN_COMPASS.get()); event.accept(SPORE_WARD.get()); event.accept(QUIET_STONE_SHARD.get()); event.accept(GLOW_CRYSTAL.get()); event.accept(RUSTED_COPPER_INGOT.get()); event.accept(RUSTED_COPPER_NUGGET.get()); event.accept(AETHEL_ALLOY_NUGGET.get()); event.accept(SPORE_CLUSTER.get()); event.accept(REFRACTED_SHARD.get()); event.accept(CHRONO_SHARD.get()); event.accept(STILLWOOD_SAP.get()); event.accept(QUIET_STONE_AXE.get()); event.accept(QUIET_STONE_SHOVEL.get()); event.accept(QUIET_STONE_HOE.get()); event.accept(QUIET_STONE_SWORD.get()); event.accept(AETHEL_ALLOY_PICKAXE.get()); event.accept(AETHEL_ALLOY_AXE.get()); event.accept(AETHEL_ALLOY_SHOVEL.get()); event.accept(AETHEL_ALLOY_HOE.get()); event.accept(AETHEL_ALLOY_SWORD.get()); event.accept(RUSTED_COPPER_HELMET.get()); event.accept(RUSTED_COPPER_CHESTPLATE.get()); event.accept(RUSTED_COPPER_LEGGINGS.get()); event.accept(RUSTED_COPPER_BOOTS.get()); event.accept(AETHEL_ALLOY_HELMET.get()); event.accept(AETHEL_ALLOY_CHESTPLATE.get()); event.accept(AETHEL_ALLOY_LEGGINGS.get()); event.accept(AETHEL_ALLOY_BOOTS.get()); event.accept(SPORE_BERRY.get()); event.accept(REFRACTED_FRUIT.get()); event.accept(STILLWOOD_SAP_BOTTLE.get()); event.accept(CORRIDOR_STEW.get()); event.accept(MUSIC_DISC_QUIET_COURTYARD.get()); event.accept(MUSIC_DISC_RUSTED_MEGASTRUCTURE.get()); event.accept(MUSIC_DISC_SPOREGLOW_RIFT.get()); event.accept(MUSIC_DISC_FRACTURED_FIRMAMENT.get()); event.accept(MUSIC_DISC_CORRIDOR_SOVEREIGN.get()); event.accept(MUSIC_DISC_ARCHIVE_OF_TIME.get()); event.accept(MUSIC_DISC_MECHANICAL_SENTRY.get()); event.accept(MUSIC_DISC_SPOREGLOW_ALTAR.get()); event.accept(CORRIDOR_CODEX.get()); event.accept(CODEX_PAGE_1.get()); event.accept(CODEX_PAGE_2.get()); event.accept(CODEX_PAGE_3.get()); event.accept(CODEX_PAGE_4.get()); event.accept(CODEX_PAGE_5.get()); } });
+        // 死亡不掉关键道具：死亡瞬间收进服务端暂存，重生后 tick 归还。
+        NeoForge.EVENT_BUS.addListener((LivingDeathEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) CorridorItems.stashKeyItems(player);
+        });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> { var server = event.getServer();
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                CorridorItems.restoreKeyItems(player);
                 if (!player.level().dimension().equals(DIMENSION)) continue;
                 // 维度规则：微重力缓降（摔落伤害减半靠 fallDistance 折算），孢光护符免减益占位
                 if (!player.onGround() && player.getDeltaMovement().y < -0.5) {
@@ -424,6 +432,24 @@ public class AethelZero {
                 serverPlayer.setDeltaMovement(0, 0, 0);
                 serverPlayer.fallDistance = 0;
             }
+            return InteractionResult.CONSUME;
+        }
+    }
+
+    /** 回廊锚点：空手右键登记进自己的锚点网，再右键传到下一个锚点，潜行右键注销。 */
+    static class AnchorBlock extends Block {
+        AnchorBlock(BlockBehaviour.Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                                   Player player, BlockHitResult hit) {
+            if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)
+                    || !(level instanceof ServerLevel serverLevel)) {
+                return InteractionResult.SUCCESS;
+            }
+            CorridorItems.useAnchor(serverPlayer, serverLevel, pos);
             return InteractionResult.CONSUME;
         }
     }

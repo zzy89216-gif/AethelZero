@@ -186,5 +186,18 @@
   "advancement.aethelzero.all_bosses": "五席皆空",
   "advancement.aethelzero.all_bosses.desc": "击败五位回廊守卫",
   "advancement.aethelzero.refight": "再战回廊",
-  "advancement.aethelzero.refight.desc": "合成任意 Boss 召唤蛋，开启复战"
+  "advancement.aethelzero.refight.desc": "合成任意 Boss 召唤蛋，开启复战",
+  "block.aethelzero.corridor_anchor": "回廊锚点",
+  "jei.aethelzero.info.corridor_anchor": "回廊锚点：空手右键激活登记进你的锚点网（最多 8 个），再右键传到下一个锚点，跨维度也行；潜行右键注销。死亡不掉关键道具。",
+  "message.aethelzero.anchor_registered": "锚点已激活（%s/%s）。再激活一个锚点，右键它就能往返传送。",
+  "message.aethelzero.anchor_only_one": "这是你网里唯一的锚点。再放一个锚点并激活，就能往返。",
+  "message.aethelzero.anchor_full": "锚点网满了（最多 %s 个）。潜行右键旧锚点注销后再登记。",
+  "message.aethelzero.anchor_removed": "锚点已注销（%s/%s）。",
+  "message.aethelzero.anchor_not_registered": "这个锚点不在你的锚点网里。",
+  "message.aethelzero.anchor_travel": "锚点传送：%s, %s, %s",
+  "message.aethelzero.anchor_gone": "那个锚点已经不在了，已从你的锚点网注销。",
+  "message.aethelzero.anchor_blocked": "目标锚点上方被堵住了，先清出两格空间。",
+  "message.aethelzero.anchor_unsupported": "这个维度不能登记锚点。主世界、下界、末地和断界回廊可以。",
+  "message.aethelzero.codex_no_anchor": "还没有登记锚点。先放一个回廊锚点，空手右键激活。",
+  "message.aethelzero.kept_items_restored": "关键道具已回到你身上（死亡不掉）。"
 }
