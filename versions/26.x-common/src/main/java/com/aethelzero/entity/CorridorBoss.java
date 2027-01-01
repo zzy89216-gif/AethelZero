@@ -113,7 +113,7 @@ public class CorridorBoss extends Monster {
      */
     private void maybeApplyNgPlus() {
         if (ngPlus) return;
-        if (getTags().contains(NGPLUS_TAG)) {
+        if (ngPlusApplied()) {
             ngPlus = true;
             this.xpReward = 600;
             return;
@@ -140,6 +140,22 @@ public class CorridorBoss extends Monster {
         }
     }
 
+
+    /** 26.x 无 getTags：用生命上限是否已被放大判断 NG+ 是否已应用（属性随实体存档）。 */
+    private boolean ngPlusApplied() {
+        var health = getAttribute(Attributes.MAX_HEALTH);
+        if (health == null) return false;
+        String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+        double base = switch (id) {
+            case "sporeglow_altar" -> 320;
+            case "corridor_sovereign" -> 500;
+            case "stillwood_ancient" -> 260;
+            case "refract_warden" -> 300;
+            default -> 200;
+        };
+        return health.getBaseValue() > base * 1.3;
+    }
+
     private static boolean hasCodex(ServerPlayer player) {
         var inventory = player.getInventory();
         for (int i = 0; i < inventory.getContainerSize(); i++) {
@@ -154,7 +170,7 @@ public class CorridorBoss extends Monster {
 
     @Override
     public void die(DamageSource source) {
-        if ((ngPlus || getTags().contains(NGPLUS_TAG)) && !level().isClientSide()) {
+        if ((ngPlus || ngPlusApplied()) && !level().isClientSide()) {
             net.minecraft.world.item.Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
                         net.minecraft.resources.Identifier.fromNamespaceAndPath("aethelzero", "chrono_shard"));
                 if (item != null) {
