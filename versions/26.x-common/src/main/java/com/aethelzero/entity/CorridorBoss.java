@@ -25,7 +25,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
+import java.util.UUID;
 
 /** 三阶段 Boss 共用基类：血量阶段加速与增伤，Boss 血条同步。 */
 public class CorridorBoss extends Monster {
@@ -34,7 +35,7 @@ public class CorridorBoss extends Monster {
 
     public CorridorBoss(EntityType<? extends Monster> type, Level level) {
         super(type, level);
-        this.bossEvent = new ServerBossEvent(getDisplayName(), barColor(type),
+        this.bossEvent = new ServerBossEvent(UUID.randomUUID(), getDisplayName(), barColor(type),
                 BossEvent.BossBarOverlay.NOTCHED_10);
         this.bossEvent.setDarkenScreen(true);
         this.xpReward = 200;
@@ -77,8 +78,8 @@ public class CorridorBoss extends Monster {
     }
 
     @Override
-    protected void customServerAiStep() {
-        super.customServerAiStep();
+    protected void customServerAiStep(ServerLevel level) {
+        super.customServerAiStep(level);
         bossEvent.setProgress(getHealth() / getMaxHealth());
         int phase = phase();
         bossEvent.setName(getDisplayName().copy().append(
@@ -113,13 +114,13 @@ public class CorridorBoss extends Monster {
             default -> EntityType.SKELETON;
         };
         for (int i = 0; i < 2; i++) {
-            Monster mob = minion.create(level);
+            Monster mob = minion.create(level, null, blockPosition(), EntitySpawnReason.EVENT, false, false);
             if (mob == null) continue;
-            mob.moveTo(getX() + (random.nextDouble() - 0.5) * 6,
+            mob.snapTo(getX() + (random.nextDouble() - 0.5) * 6,
                     getY() + 1, getZ() + (random.nextDouble() - 0.5) * 6,
                     random.nextFloat() * 360, 0);
             mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockPosition()),
-                    MobSpawnType.EVENT, null);
+                    EntitySpawnReason.EVENT, null);
             mob.setTarget(getTarget());
             level.addFreshEntity(mob);
         }
@@ -135,7 +136,7 @@ public class CorridorBoss extends Monster {
             double dx = player.getX() - getX();
             double dz = player.getZ() - getZ();
             double dist = Math.max(0.5, Math.sqrt(dx * dx + dz * dz));
-            player.hurt(damageSources().mobAttack(this), 4.0f);
+            player.hurtServer(level, damageSources().mobAttack(this), 4.0f);
             player.setDeltaMovement(dx / dist * 1.1, 0.55, dz / dist * 1.1);
             player.hurtMarked = true;
         }

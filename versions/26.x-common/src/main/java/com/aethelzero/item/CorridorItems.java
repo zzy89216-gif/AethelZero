@@ -14,7 +14,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.component.Consumables;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import java.util.Set;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
@@ -30,21 +34,27 @@ public final class CorridorItems {
 
     public static final FoodProperties SPORE_BERRY_FOOD = new FoodProperties.Builder()
             .nutrition(5).saturationModifier(0.5f)
-            .effect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0), 1.0f)
             .build();
     public static final FoodProperties REFRACTED_FRUIT_FOOD = new FoodProperties.Builder()
             .nutrition(6).saturationModifier(0.7f)
-            .effect(new MobEffectInstance(MobEffects.SLOW_FALLING, 300, 0), 1.0f)
             .build();
     public static final FoodProperties SAP_BOTTLE_FOOD = new FoodProperties.Builder()
             .nutrition(4).saturationModifier(0.6f)
-            .effect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0f)
             .build();
     public static final FoodProperties CORRIDOR_STEW_FOOD = new FoodProperties.Builder()
             .nutrition(10).saturationModifier(0.9f)
             .effect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 1), 1.0f)
-            .effect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0), 1.0f)
             .build();
+
+    public static final Consumable SPORE_BERRY_CONSUMABLE = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 120, 0), 1.0f)).build();
+    public static final Consumable REFRACTED_FRUIT_CONSUMABLE = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 300, 0), 1.0f)).build();
+    public static final Consumable SAP_BOTTLE_CONSUMABLE = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0f)).build();
+    public static final Consumable CORRIDOR_STEW_CONSUMABLE = Consumables.defaultFood()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 1), 1.0f))
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0), 1.0f)).build();
 
     /** 护符在背包任意位置生效：清毒/凋零，裂谷深处给夜视。服务端每 tick 调用。 */
     public static void tickWard(ServerPlayer player, boolean hasWard) {
@@ -63,9 +73,9 @@ public final class CorridorItems {
         }
 
         @Override
-        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
-            if (level.isClientSide) return InteractionResultHolder.sidedSuccess(stack, true);
+            if (level.isClientSide()) return InteractionResult.SUCCESS;
             double dx = 0.5 - player.getX();
             double dz = 2.5 - player.getZ();
             int distance = (int) Math.round(Math.sqrt(dx * dx + dz * dz));
@@ -82,8 +92,8 @@ public final class CorridorItems {
                     (int) player.getY()), true);
             level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP,
                     SoundSource.PLAYERS, 0.5f, 1.4f);
-            player.getCooldowns().addCooldown(this, 20);
-            return InteractionResultHolder.sidedSuccess(stack, false);
+            player.getCooldowns().addCooldown(stack, 20);
+            return InteractionResult.SUCCESS;
         }
     }
 
@@ -94,9 +104,9 @@ public final class CorridorItems {
         }
 
         @Override
-        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
-            if (level.isClientSide) return InteractionResultHolder.sidedSuccess(stack, true);
+            if (level.isClientSide()) return InteractionResult.SUCCESS;
             Vec3 look = player.getLookAngle();
             player.setDeltaMovement(look.x * 1.35, Math.max(0.42, look.y * 0.9 + 0.35), look.z * 1.35);
             player.hurtMarked = true;
@@ -108,8 +118,8 @@ public final class CorridorItems {
             }
             level.playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT,
                     SoundSource.PLAYERS, 0.7f, 1.25f);
-            player.getCooldowns().addCooldown(this, 100);
-            return InteractionResultHolder.sidedSuccess(stack, false);
+            player.getCooldowns().addCooldown(stack, 100);
+            return InteractionResult.SUCCESS;
         }
     }
 
@@ -120,14 +130,14 @@ public final class CorridorItems {
         }
 
         @Override
-        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        public InteractionResult use(Level level, Player player, InteractionHand hand) {
             ItemStack stack = player.getItemInHand(hand);
-            if (level.isClientSide) return InteractionResultHolder.sidedSuccess(stack, true);
+            if (level.isClientSide()) return InteractionResult.SUCCESS;
             if (!(player instanceof ServerPlayer serverPlayer)
                     || !(level instanceof ServerLevel serverLevel)) {
-                return InteractionResultHolder.pass(stack);
+                return InteractionResult.PASS;
             }
-            AnchorState state = AnchorState.get(serverPlayer.server);
+            AnchorState state = AnchorState.get(serverLevel.getServer());
             BlockPos anchor = state.anchor(player.getUUID());
             BlockPos dest = anchor != null ? anchor
                     : new BlockPos(0, AethelZeroConfig.platformY + 1, 2);
@@ -135,13 +145,13 @@ public final class CorridorItems {
                     player.getX(), player.getY() + 1.0, player.getZ(),
                     32, 0.4, 0.7, 0.4, 0.08);
             serverPlayer.teleportTo(serverLevel, dest.getX() + 0.5, dest.getY(),
-                    dest.getZ() + 0.5, player.getYRot(), player.getXRot());
+                    dest.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
             serverPlayer.setDeltaMovement(0, 0, 0);
             serverPlayer.fallDistance = 0;
             player.displayClientMessage(
                     Component.translatable("message.aethelzero.codex_return"), true);
-            player.getCooldowns().addCooldown(this, 600);
-            return InteractionResultHolder.sidedSuccess(stack, false);
+            player.getCooldowns().addCooldown(stack, 600);
+            return InteractionResult.SUCCESS;
         }
     }
 }

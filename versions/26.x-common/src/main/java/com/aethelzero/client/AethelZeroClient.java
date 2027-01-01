@@ -11,6 +11,7 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 
@@ -28,7 +29,7 @@ public class AethelZeroClient implements ClientModInitializer {
         EntityRendererRegistry.register(type, context -> new BossRenderer(context, texture));
     }
 
-    static class BossRenderer extends LivingEntityRenderer<CorridorBoss, HumanoidModel<CorridorBoss>> {
+    static class BossRenderer extends LivingEntityRenderer<CorridorBoss, HumanoidRenderState, HumanoidModel<HumanoidRenderState>> {
         private final Identifier texture;
 
         BossRenderer(EntityRendererProvider.Context context, String texture) {
@@ -37,7 +38,12 @@ public class AethelZeroClient implements ClientModInitializer {
         }
 
         @Override
-        public Identifier getTextureLocation(CorridorBoss entity) {
+        public HumanoidRenderState createRenderState() {
+            return new HumanoidRenderState();
+        }
+
+        @Override
+        public Identifier getTextureLocation(HumanoidRenderState state) {
             return texture;
         }
     }
