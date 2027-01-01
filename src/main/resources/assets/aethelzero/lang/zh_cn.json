@@ -143,5 +143,9 @@
   "jei.aethelzero.info.codex_page_3": "残页三：孢光不是光，是呼吸。护符能让你在裂谷里多停留一会儿。",
   "jei.aethelzero.info.codex_page_4": "残页四：穹顶之上没有天空，只有碎裂的星环和主宰的回声。",
   "jei.aethelzero.info.codex_page_5": "残页五：时序核心不是终点。把五页残页与神器放在一起，典籍会自己合上。",
-  "jei.aethelzero.info.corridor_codex": "集齐五页典籍残页与回廊神器合成。剧情见 docs/story.md。"
+  "jei.aethelzero.info.corridor_codex": "集齐五页典籍残页与回廊神器合成。剧情见 docs/story.md。",
+  "entity.aethelzero.stillwood_ancient": "苍木古卫",
+  "entity.aethelzero.refract_warden": "折光守望者",
+  "item.aethelzero.stillwood_ancient_spawn_egg": "苍木古卫刷怪蛋",
+  "item.aethelzero.refract_warden_spawn_egg": "折光守望者刷怪蛋"
 }

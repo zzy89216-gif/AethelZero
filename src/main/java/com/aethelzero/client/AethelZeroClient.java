@@ -20,6 +20,8 @@ public class AethelZeroClient implements ClientModInitializer {
         register(AethelZero.MECHANICAL_SENTRY, "textures/entity/mechanical_sentry.png");
         register(AethelZero.SPOREGLOW_ALTAR, "textures/entity/sporeglow_altar.png");
         register(AethelZero.CORRIDOR_SOVEREIGN, "textures/entity/corridor_sovereign.png");
+        register(AethelZero.STILLWOOD_ANCIENT, "textures/entity/stillwood_ancient.png");
+        register(AethelZero.REFRACT_WARDEN, "textures/entity/refract_warden.png");
     }
 
     private void register(EntityType<CorridorBoss> type, String texture) {

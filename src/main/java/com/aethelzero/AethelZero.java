@@ -212,6 +212,8 @@ public class AethelZero implements ModInitializer {
     public static final EntityType<CorridorBoss> MECHANICAL_SENTRY = registerBoss("mechanical_sentry", 200, 8, 0.30);
     public static final EntityType<CorridorBoss> SPOREGLOW_ALTAR = registerBoss("sporeglow_altar", 320, 11, 0.32);
     public static final EntityType<CorridorBoss> CORRIDOR_SOVEREIGN = registerBoss("corridor_sovereign", 500, 15, 0.34);
+    public static final EntityType<CorridorBoss> STILLWOOD_ANCIENT = registerBoss("stillwood_ancient", 260, 9, 0.29);
+    public static final EntityType<CorridorBoss> REFRACT_WARDEN = registerBoss("refract_warden", 300, 10, 0.31);
 
     private static EntityType<CorridorBoss> registerBoss(String name, double health, double damage, double speed) {
         EntityType<CorridorBoss> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, id(name),
