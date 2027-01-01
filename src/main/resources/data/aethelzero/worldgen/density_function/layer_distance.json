@@ -1,0 +1,62 @@
+{
+  "type": "minecraft:min",
+  "argument1": {
+    "type": "minecraft:min",
+    "argument1": {
+      "type": "minecraft:min",
+      "argument1": {
+        "type": "minecraft:min",
+        "argument1": {
+          "type": "minecraft:square",
+          "argument": {
+            "type": "minecraft:y_clamped_gradient",
+            "from_y": -60,
+            "to_y": 28,
+            "from_value": -1,
+            "to_value": 1
+          }
+        },
+        "argument2": {
+          "type": "minecraft:square",
+          "argument": {
+            "type": "minecraft:y_clamped_gradient",
+            "from_y": 12,
+            "to_y": 100,
+            "from_value": -1,
+            "to_value": 1
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:square",
+        "argument": {
+          "type": "minecraft:y_clamped_gradient",
+          "from_y": 84,
+          "to_y": 172,
+          "from_value": -1,
+          "to_value": 1
+        }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:square",
+      "argument": {
+        "type": "minecraft:y_clamped_gradient",
+        "from_y": 156,
+        "to_y": 244,
+        "from_value": -1,
+        "to_value": 1
+      }
+    }
+  },
+  "argument2": {
+    "type": "minecraft:square",
+    "argument": {
+      "type": "minecraft:y_clamped_gradient",
+      "from_y": 228,
+      "to_y": 316,
+      "from_value": -1,
+      "to_value": 1
+    }
+  }
+}
