@@ -1,6 +1,6 @@
 # AethelZero
 
-[简体中文](README.md) | [English](README.en.md)
+[简体中文](README.md) | [English](README.en.md) | [Website](https://zzy89216-gif.github.io/AethelZero/)
 
 [![CI](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml/badge.svg?style=for-the-badge)](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zzy89216-gif/AethelZero?include_prereleases&label=release&style=for-the-badge)](https://github.com/zzy89216-gif/AethelZero/releases)
@@ -16,7 +16,7 @@ A vertical megastructure shattered by time, floating high above the world: five 
 **AethelZero** has no flat continent like the Overworld — only floating ecosystems, suspended bodies of water, mechanical ruins, and abyssal rifts. The deeper you go and the higher you climb, the more the rules and the dangers change.
 
 - Five biomes: Quiet Courtyard, Refracted Shallows, Rusted Megastructure, Sporeglow Rift, and Fractured Firmament
-- Three bosses: Mechanical Sentry, Sporeglow Altar, and Corridor Sovereign
+- Five bosses, one per biome, each with its own health-bar color and phase markers
 - Three material tiers with full tool, weapon, and armor sets; wood and ores work with vanilla
 - Twelve original tracks, eight music discs, twelve ruin structures, and a codex-page story (see [docs/story.md](docs/story.md))
 - Low-gravity slow fall, void return, and a safety platform

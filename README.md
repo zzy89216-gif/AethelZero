@@ -1,6 +1,6 @@
 # AethelZero（断界回廊）
 
-[简体中文](README.md) | [English](README.en.md)
+[简体中文](README.md) | [English](README.en.md) | [官网](https://zzy89216-gif.github.io/AethelZero/)
 
 [![CI](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml/badge.svg?style=for-the-badge)](https://github.com/zzy89216-gif/AethelZero/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/zzy89216-gif/AethelZero?include_prereleases&label=release&style=for-the-badge)](https://github.com/zzy89216-gif/AethelZero/releases)
