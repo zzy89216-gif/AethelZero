@@ -158,6 +158,28 @@ for name in sorted(structures):
         if loc.startswith("aethelzero:") and loc.split(":", 1)[1] not in nbts:
             err(f"模板池 {name} 引用不存在的 NBT {loc}")
 
+# 群系音乐引用与结构 NBT 尺寸/调色板
+import gzip as _gzip
+for p in sorted((data / "aethelzero/worldgen/biome").glob("*.json")):
+    doc = json.loads(p.read_text(encoding="utf-8"))
+    music = doc.get("effects", {}).get("music", {}).get("sound", "")
+    if music.startswith("aethelzero:") and music.split(":", 1)[1] not in sounds_json:
+        err(f"群系 {p.stem} 音乐引用不存在 {music}")
+for p in sorted((data / "aethelzero/structure").glob("*.nbt")):
+    raw = _gzip.decompress(p.read_bytes())
+    # size 是 NBT 头部第一个 list<int>：21x13x21 这类尺寸直接解析三元组
+    import struct as _struct
+    idx = raw.find(b"size")
+    if idx < 0:
+        err(f"结构 {p.stem} NBT 缺 size")
+        continue
+    dims = _struct.unpack(">iii", raw[idx + 9:idx + 21])
+    if any(d <= 0 or d > 32 for d in dims):
+        err(f"结构 {p.stem} NBT 尺寸 {dims} 超上限 32（防区块生成卡死）")
+    for ref in re.findall(rb"aethelzero:([a-z0-9_]+)", raw):
+        if ref.decode() not in set(blocks) and ref.decode() != "chests":  # 战利品表路径 aethelzero:chests/corridor_ruin
+            err(f"结构 {p.stem} 调色板引用未注册方块 aethelzero:{ref.decode()}")
+
 # 通用逻辑不 import 客户端渲染类
 for p in sorted((root / "src/main/java").rglob("*.java")):
     rel = p.relative_to(root).as_posix()
