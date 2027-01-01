@@ -1,0 +1,51 @@
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+body {
+  margin: 0;
+  background: #101418;
+  color: #e6e9ec;
+  font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+a { color: #7db1ff; }
+.site-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 16px 20px;
+}
+.brand { font-weight: 700; font-size: 18px; }
+.site-head nav { display: flex; gap: 18px; font-size: 15px; }
+.site-head nav a { color: #aab3bc; text-decoration: none; }
+main { max-width: 880px; margin: 0 auto; padding: 0 20px 48px; }
+.hero { padding: 40px 0 8px; }
+h1 { font-size: 40px; line-height: 1.25; margin: 0 0 16px; }
+h2 { font-size: 22px; margin: 40px 0 12px; }
+.lead { font-size: 17px; color: #c9d1d9; margin: 0 0 12px; }
+.status-line { color: #e8b34b; margin: 0 0 24px; }
+.btn-primary {
+  display: inline-block;
+  background: #2f7fe0;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 12px 28px;
+  border-radius: 8px;
+}
+.facts { margin: 0; padding-left: 20px; }
+.facts li { margin: 6px 0; }
+footer {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 20px;
+  color: #8a949e;
+  font-size: 14px;
+}
+@media (max-width: 560px) {
+  h1 { font-size: 32px; }
+  .hero { padding-top: 24px; }
+}
