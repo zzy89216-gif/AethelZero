@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/aethel_alloy"
+    "#c:ingots/aethel_alloy",
+    "#c:ingots/rusted_copper"
   ]
 }

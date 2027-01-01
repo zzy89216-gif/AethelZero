@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": "aethelzero:quiet_stone_tiles"
+  },
+  "result": {
+    "id": "aethelzero:quiet_stone_tiles_wall",
+    "count": 6
+  }
+}

@@ -13,5 +13,101 @@
     "sounds": [
       "aethelzero:boss_spawn"
     ]
+  },
+  "music.quiet_courtyard": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_quiet_courtyard",
+        "stream": true
+      }
+    ]
+  },
+  "music.refracted_shallows": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_refracted_shallows",
+        "stream": true
+      }
+    ]
+  },
+  "music.rusted_megastructure": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_rusted_megastructure",
+        "stream": true
+      }
+    ]
+  },
+  "music.sporeglow_rift": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_sporeglow_rift",
+        "stream": true
+      }
+    ]
+  },
+  "music.fractured_firmament": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_fractured_firmament",
+        "stream": true
+      }
+    ]
+  },
+  "music.corridor_sovereign": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_corridor_sovereign",
+        "stream": true
+      }
+    ]
+  },
+  "music.archive_of_time": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_archive_of_time",
+        "stream": true
+      }
+    ]
+  },
+  "music.corridor_dawn": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_corridor_dawn",
+        "stream": true
+      }
+    ]
+  },
+  "music.mechanical_sentry": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_mechanical_sentry",
+        "stream": true
+      }
+    ]
+  },
+  "music.sporeglow_altar": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_sporeglow_altar",
+        "stream": true
+      }
+    ]
+  },
+  "music.void_between": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_void_between",
+        "stream": true
+      }
+    ]
+  },
+  "music.first_light": {
+    "sounds": [
+      {
+        "name": "aethelzero:music_first_light",
+        "stream": true
+      }
+    ]
   }
 }

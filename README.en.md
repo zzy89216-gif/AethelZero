@@ -9,7 +9,7 @@
 
 A vertical megastructure shattered by time, floating high above the world: five biomes with their own ecosystems, a clear line of progression, custom physics, and multi-phase bosses.
 
-> **Status: 0.3.0, the first prerelease (1.21.1 Fabric as the main version, plus a 1.21.1 NeoForge port).** It builds in CI but has not been tested in game yet, and it is not a stable release. The dimension, five biomes, three material tiers, three bosses, the advancement tree, the safety platform, saved safety anchors, and one code-generated test ruin are in as a first playable pass. World-generated structures (Jigsaw structures placed with chunks) and multiplayer load testing are not done yet. Platform height, void return, and slow fall can be tuned in the config file, or in game if you also install Mod Menu and Cloth Config. See [docs/versions.md](docs/versions.md) for the version matrix and [docs/mechanics.md](docs/mechanics.md) for how the mechanics work (both in Chinese).
+> **Status: 0.4.0 prerelease (1.21.1 Fabric as the main version, plus a 1.21.1 NeoForge port).** It builds in CI but has not been tested in game yet, and it is not a stable release. The dimension, five biomes, three material tiers, three bosses, the advancement tree, the safety platform and anchors, twelve world-generated ruins, twelve original music tracks with eight discs, and the codex-page story are in. Multiplayer load testing is not done yet. Platform height, void return, and slow fall can be tuned in the config file, or in game if you also install Mod Menu and Cloth Config. See [docs/versions.md](docs/versions.md) for the version matrix and [docs/mechanics.md](docs/mechanics.md) for how the mechanics work (both in Chinese).
 
 ## What you play
 
@@ -17,15 +17,16 @@ A vertical megastructure shattered by time, floating high above the world: five 
 
 - Five biomes: Quiet Courtyard, Refracted Shallows, Rusted Megastructure, Sporeglow Rift, and Fractured Firmament
 - Three bosses: Mechanical Sentry, Sporeglow Altar, and Corridor Sovereign
-- Three material tiers, with wood and ores that work with vanilla
+- Three material tiers with full tool, weapon, and armor sets; wood and ores work with vanilla
+- Twelve original tracks, eight music discs, twelve ruin structures, and a codex-page story (see [docs/story.md](docs/story.md))
 - Low-gravity slow fall, void return, and a safety platform
 
 ## Versions and downloads
 
 | Game version | Loader | Status |
 | --- | --- | --- |
-| 1.21.1 | Fabric | Main version, first prerelease |
-| 1.21.1 | NeoForge | Port, first prerelease |
+| 1.21.1 | Fabric | Main version, prerelease |
+| 1.21.1 | NeoForge | Port, prerelease |
 | 1.20.1 | Forge | Planned |
 | 26.1.2 | NeoForge | Planned |
 | 26.4.1 | Fabric | Planned |

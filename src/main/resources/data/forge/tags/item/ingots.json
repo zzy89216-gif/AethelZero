@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#forge:ingots/aethel_alloy"
+    "#forge:ingots/aethel_alloy",
+    "#forge:ingots/rusted_copper"
   ]
 }

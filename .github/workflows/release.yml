@@ -1,6 +1,6 @@
 name: Release
 
-# 打 v 开头的 tag 触发，例如 v0.3.0。首个版本为预发布：未真机验证明说。
+# 打 v 开头的 tag 触发，例如 v0.4.0。预发布：未真机验证明说。
 on:
   push:
     tags: ["v*"]
@@ -45,7 +45,7 @@ jobs:
       - name: 生成发布说明（含 jar 大小实测）
         run: |
           {
-            echo "游戏版本：Minecraft 1.21.1（Fabric / NeoForge 两个 jar 分开下）。首个预发布，未真机验证，不是正式版。"
+            echo "游戏版本：Minecraft 1.21.1（Fabric / NeoForge 两个 jar 分开下）。预发布，未真机验证，不是正式版。"
             echo
             sed -n '/^## /,$p' CHANGELOG.md
             echo

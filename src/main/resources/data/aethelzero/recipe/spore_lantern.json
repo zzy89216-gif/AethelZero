@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IGI",
+    " I "
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "G": "aethelzero:glow_crystal"
+  },
+  "result": {
+    "id": "aethelzero:spore_lantern",
+    "count": 1
+  }
+}

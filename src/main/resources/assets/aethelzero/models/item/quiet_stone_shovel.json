@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "aethelzero:item/quiet_stone_shovel"
+  }
+}

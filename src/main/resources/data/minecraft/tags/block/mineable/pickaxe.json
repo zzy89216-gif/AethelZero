@@ -14,6 +14,20 @@
     "aethelzero:corridor_altar",
     "aethelzero:rusted_copper_block",
     "aethelzero:glow_crystal_block",
-    "aethelzero:aethel_alloy_block"
+    "aethelzero:aethel_alloy_block",
+    "aethelzero:polished_quiet_stone",
+    "aethelzero:polished_quiet_stone_stairs",
+    "aethelzero:polished_quiet_stone_slab",
+    "aethelzero:polished_quiet_stone_wall",
+    "aethelzero:quiet_stone_tiles",
+    "aethelzero:quiet_stone_tile_stairs",
+    "aethelzero:quiet_stone_tile_slab",
+    "aethelzero:quiet_stone_tile_wall",
+    "aethelzero:chiseled_quiet_stone",
+    "aethelzero:glow_crystal_ore",
+    "aethelzero:rusted_copper_ore",
+    "aethelzero:spore_lantern",
+    "aethelzero:refracted_glass",
+    "aethelzero:chrono_block"
   ]
 }

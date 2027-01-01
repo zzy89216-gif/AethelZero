@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "II ",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "I": "#c:ingots/aethel_alloy",
+    "S": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "aethelzero:aethel_alloy_hoe",
+    "count": 1
+  }
+}

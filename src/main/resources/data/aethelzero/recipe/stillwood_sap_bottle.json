@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:stillwood_sap",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "aethelzero:stillwood_sap_bottle",
+    "count": 1
+  }
+}

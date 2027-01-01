@@ -1,0 +1,15 @@
+{
+  "name": "aethelzero:ruin_firmament_ring",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "aethelzero:ruin_firmament_ring",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

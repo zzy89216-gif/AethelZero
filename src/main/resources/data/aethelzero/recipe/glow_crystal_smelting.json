@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": "aethelzero:glow_crystal_ore",
+  "result": {
+    "id": "aethelzero:glow_crystal"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

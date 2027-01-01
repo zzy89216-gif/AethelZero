@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:aethel_alloy_nugget",
+    "aethelzero:aethel_alloy_nugget",
+    "aethelzero:aethel_alloy_nugget",
+    "aethelzero:aethel_alloy_nugget",
+    "aethelzero:aethel_alloy_nugget",
+    "aethelzero:aethel_alloy_nugget",
+    "aethelzero:aethel_alloy_nugget",
+    "aethelzero:aethel_alloy_nugget",
+    "aethelzero:aethel_alloy_nugget"
+  ],
+  "result": {
+    "id": "aethelzero:aethel_alloy_ingot",
+    "count": 1
+  }
+}

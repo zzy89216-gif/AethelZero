@@ -29,6 +29,16 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.PickaxeItem;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ArmorMaterials;
+import net.minecraft.world.item.AxeItem;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.ShovelItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Tiers;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
@@ -120,6 +130,85 @@ public class AethelZero implements ModInitializer {
             new PickaxeItem(Tiers.STONE, new Item.Properties().attributes(
                     PickaxeItem.createAttributes(Tiers.STONE, 1.0f, -2.8f))));
 
+    // 0.4.0 内容扩充：建材变种、矿石、灯笼、折光玻璃、时序块。
+    public static final Block POLISHED_QUIET_STONE = registerBlock("polished_quiet_stone", new Block(BlockBehaviour.Properties.of().strength(1.5f, 6.0f).requiresCorrectToolForDrops()));
+    public static final Block POLISHED_QUIET_STONE_STAIRS = registerBlock("polished_quiet_stone_stairs", new StairBlock(POLISHED_QUIET_STONE.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(POLISHED_QUIET_STONE)));
+    public static final Block POLISHED_QUIET_STONE_SLAB = registerBlock("polished_quiet_stone_slab", new SlabBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_QUIET_STONE)));
+    public static final Block POLISHED_QUIET_STONE_WALL = registerBlock("polished_quiet_stone_wall", new WallBlock(BlockBehaviour.Properties.ofFullCopy(POLISHED_QUIET_STONE)));
+    public static final Block QUIET_STONE_TILES = registerBlock("quiet_stone_tiles", new Block(BlockBehaviour.Properties.of().strength(1.5f, 6.0f).requiresCorrectToolForDrops()));
+    public static final Block QUIET_STONE_TILE_STAIRS = registerBlock("quiet_stone_tile_stairs", new StairBlock(QUIET_STONE_TILES.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(QUIET_STONE_TILES)));
+    public static final Block QUIET_STONE_TILE_SLAB = registerBlock("quiet_stone_tile_slab", new SlabBlock(BlockBehaviour.Properties.ofFullCopy(QUIET_STONE_TILES)));
+    public static final Block QUIET_STONE_TILE_WALL = registerBlock("quiet_stone_tile_wall", new WallBlock(BlockBehaviour.Properties.ofFullCopy(QUIET_STONE_TILES)));
+    public static final Block CHISELED_QUIET_STONE = registerBlock("chiseled_quiet_stone", new Block(BlockBehaviour.Properties.of().strength(1.5f, 6.0f).requiresCorrectToolForDrops()));
+    public static final Block STILL_WOOD_WOOD = registerBlock("still_wood_wood", new Block(BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_LOG)));
+    public static final Block STRIPPED_STILL_WOOD_WOOD = registerBlock("stripped_still_wood_wood", new Block(BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_LOG)));
+    public static final Block GLOW_CRYSTAL_ORE = registerBlock("glow_crystal_ore", new Block(BlockBehaviour.Properties.of().strength(3.0f, 3.0f).requiresCorrectToolForDrops()));
+    public static final Block RUSTED_COPPER_ORE = registerBlock("rusted_copper_ore", new Block(BlockBehaviour.Properties.of().strength(3.0f, 3.0f).requiresCorrectToolForDrops()));
+    public static final Block SPORE_LANTERN = registerBlock("spore_lantern", new Block(BlockBehaviour.Properties.of().strength(0.6f).lightLevel(state -> 14).noOcclusion()));
+    public static final Block REFRACTED_GLASS = registerBlock("refracted_glass", new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)));
+    public static final Block CHRONO_BLOCK = registerBlock("chrono_block", new Block(BlockBehaviour.Properties.of().strength(5.0f, 12.0f).requiresCorrectToolForDrops().lightLevel(state -> 7)));
+    // 0.4.0 材料、工具武器、盔甲、食物、唱片与典籍残页。
+    public static final Item QUIET_STONE_SHARD = registerItem("quiet_stone_shard", new Item(new Item.Properties()));
+    public static final Item GLOW_CRYSTAL = registerItem("glow_crystal", new Item(new Item.Properties()));
+    public static final Item RUSTED_COPPER_INGOT = registerItem("rusted_copper_ingot", new Item(new Item.Properties()));
+    public static final Item RUSTED_COPPER_NUGGET = registerItem("rusted_copper_nugget", new Item(new Item.Properties()));
+    public static final Item AETHEL_ALLOY_NUGGET = registerItem("aethel_alloy_nugget", new Item(new Item.Properties()));
+    public static final Item SPORE_CLUSTER = registerItem("spore_cluster", new Item(new Item.Properties()));
+    public static final Item REFRACTED_SHARD = registerItem("refracted_shard", new Item(new Item.Properties()));
+    public static final Item CHRONO_SHARD = registerItem("chrono_shard", new Item(new Item.Properties()));
+    public static final Item STILLWOOD_SAP = registerItem("stillwood_sap", new Item(new Item.Properties()));
+    public static final Item QUIET_STONE_AXE = registerItem("quiet_stone_axe", new AxeItem(Tiers.STONE, new Item.Properties().attributes(AxeItem.createAttributes(Tiers.STONE, 6.0f, -3.2f))));
+    public static final Item QUIET_STONE_SHOVEL = registerItem("quiet_stone_shovel", new ShovelItem(Tiers.STONE, new Item.Properties().attributes(ShovelItem.createAttributes(Tiers.STONE, 1.5f, -3.0f))));
+    public static final Item QUIET_STONE_HOE = registerItem("quiet_stone_hoe", new HoeItem(Tiers.STONE, new Item.Properties().attributes(HoeItem.createAttributes(Tiers.STONE, -1.0f, -2.0f))));
+    public static final Item QUIET_STONE_SWORD = registerItem("quiet_stone_sword", new SwordItem(Tiers.STONE, new Item.Properties().attributes(SwordItem.createAttributes(Tiers.STONE, 3.0f, -2.4f))));
+    public static final Item AETHEL_ALLOY_PICKAXE = registerItem("aethel_alloy_pickaxe", new PickaxeItem(Tiers.DIAMOND, new Item.Properties().attributes(PickaxeItem.createAttributes(Tiers.DIAMOND, 1.0f, -2.8f))));
+    public static final Item AETHEL_ALLOY_AXE = registerItem("aethel_alloy_axe", new AxeItem(Tiers.DIAMOND, new Item.Properties().attributes(AxeItem.createAttributes(Tiers.DIAMOND, 5.0f, -3.0f))));
+    public static final Item AETHEL_ALLOY_SHOVEL = registerItem("aethel_alloy_shovel", new ShovelItem(Tiers.DIAMOND, new Item.Properties().attributes(ShovelItem.createAttributes(Tiers.DIAMOND, 1.5f, -3.0f))));
+    public static final Item AETHEL_ALLOY_HOE = registerItem("aethel_alloy_hoe", new HoeItem(Tiers.DIAMOND, new Item.Properties().attributes(HoeItem.createAttributes(Tiers.DIAMOND, -3.0f, 0.0f))));
+    public static final Item AETHEL_ALLOY_SWORD = registerItem("aethel_alloy_sword", new SwordItem(Tiers.DIAMOND, new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND, 3.0f, -2.4f))));
+    public static final Item RUSTED_COPPER_HELMET = registerItem("rusted_copper_helmet", new ArmorItem(ArmorMaterials.IRON, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(15))));
+    public static final Item RUSTED_COPPER_CHESTPLATE = registerItem("rusted_copper_chestplate", new ArmorItem(ArmorMaterials.IRON, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(15))));
+    public static final Item RUSTED_COPPER_LEGGINGS = registerItem("rusted_copper_leggings", new ArmorItem(ArmorMaterials.IRON, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(15))));
+    public static final Item RUSTED_COPPER_BOOTS = registerItem("rusted_copper_boots", new ArmorItem(ArmorMaterials.IRON, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(15))));
+    public static final Item AETHEL_ALLOY_HELMET = registerItem("aethel_alloy_helmet", new ArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(33))));
+    public static final Item AETHEL_ALLOY_CHESTPLATE = registerItem("aethel_alloy_chestplate", new ArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(33))));
+    public static final Item AETHEL_ALLOY_LEGGINGS = registerItem("aethel_alloy_leggings", new ArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(33))));
+    public static final Item AETHEL_ALLOY_BOOTS = registerItem("aethel_alloy_boots", new ArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(33))));
+    public static final Item SPORE_BERRY = registerItem("spore_berry", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5f).build())));
+    public static final Item REFRACTED_FRUIT = registerItem("refracted_fruit", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7f).build())));
+    public static final Item STILLWOOD_SAP_BOTTLE = registerItem("stillwood_sap_bottle", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build())));
+    public static final Item CORRIDOR_STEW = registerItem("corridor_stew", new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.9f).build())));
+    public static final Item MUSIC_DISC_QUIET_COURTYARD = registerItem("music_disc_quiet_courtyard", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_quiet_courtyard")))));
+    public static final Item MUSIC_DISC_RUSTED_MEGASTRUCTURE = registerItem("music_disc_rusted_megastructure", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_rusted_megastructure")))));
+    public static final Item MUSIC_DISC_SPOREGLOW_RIFT = registerItem("music_disc_sporeglow_rift", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_sporeglow_rift")))));
+    public static final Item MUSIC_DISC_FRACTURED_FIRMAMENT = registerItem("music_disc_fractured_firmament", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_fractured_firmament")))));
+    public static final Item MUSIC_DISC_CORRIDOR_SOVEREIGN = registerItem("music_disc_corridor_sovereign", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_corridor_sovereign")))));
+    public static final Item MUSIC_DISC_ARCHIVE_OF_TIME = registerItem("music_disc_archive_of_time", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_archive_of_time")))));
+    public static final Item MUSIC_DISC_MECHANICAL_SENTRY = registerItem("music_disc_mechanical_sentry", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_mechanical_sentry")))));
+    public static final Item MUSIC_DISC_SPOREGLOW_ALTAR = registerItem("music_disc_sporeglow_altar", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_sporeglow_altar")))));
+    public static final Item CORRIDOR_CODEX = registerItem("corridor_codex", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final Item CODEX_PAGE_1 = registerItem("codex_page_1", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final Item CODEX_PAGE_2 = registerItem("codex_page_2", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final Item CODEX_PAGE_3 = registerItem("codex_page_3", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final Item CODEX_PAGE_4 = registerItem("codex_page_4", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    public static final Item CODEX_PAGE_5 = registerItem("codex_page_5", new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
+    // 原创配乐与音效事件（群系音乐、唱片、祭坛/折返）。
+    public static final SoundEvent ALTAR_ACTIVATE = registerSound("altar_activate");
+    public static final SoundEvent VOID_RETURN = registerSound("void_return");
+    public static final SoundEvent BOSS_SPAWN = registerSound("boss_spawn");
+    public static final SoundEvent MUSIC_QUIET_COURTYARD = registerSound("music.quiet_courtyard");
+    public static final SoundEvent MUSIC_REFRACTED_SHALLOWS = registerSound("music.refracted_shallows");
+    public static final SoundEvent MUSIC_RUSTED_MEGASTRUCTURE = registerSound("music.rusted_megastructure");
+    public static final SoundEvent MUSIC_SPOREGLOW_RIFT = registerSound("music.sporeglow_rift");
+    public static final SoundEvent MUSIC_FRACTURED_FIRMAMENT = registerSound("music.fractured_firmament");
+    public static final SoundEvent MUSIC_CORRIDOR_SOVEREIGN = registerSound("music.corridor_sovereign");
+    public static final SoundEvent MUSIC_ARCHIVE_OF_TIME = registerSound("music.archive_of_time");
+    public static final SoundEvent MUSIC_CORRIDOR_DAWN = registerSound("music.corridor_dawn");
+    public static final SoundEvent MUSIC_MECHANICAL_SENTRY = registerSound("music.mechanical_sentry");
+    public static final SoundEvent MUSIC_SPOREGLOW_ALTAR = registerSound("music.sporeglow_altar");
+    public static final SoundEvent MUSIC_VOID_BETWEEN = registerSound("music.void_between");
+    public static final SoundEvent MUSIC_FIRST_LIGHT = registerSound("music.first_light");
+
     public static final EntityType<CorridorBoss> MECHANICAL_SENTRY = registerBoss("mechanical_sentry", 200, 8, 0.30);
     public static final EntityType<CorridorBoss> SPOREGLOW_ALTAR = registerBoss("sporeglow_altar", 320, 11, 0.32);
     public static final EntityType<CorridorBoss> CORRIDOR_SOVEREIGN = registerBoss("corridor_sovereign", 500, 15, 0.34);
@@ -158,6 +247,12 @@ public class AethelZero implements ModInitializer {
         return Registry.register(BuiltInRegistries.ITEM, id(name), item);
     }
 
+    private static SoundEvent registerSound(String name) {
+        ResourceLocation soundId = id(name);
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, soundId,
+                SoundEvent.createVariableRangeEvent(soundId));
+    }
+
     @Override
     public void onInitialize() {
         AethelZeroConfig.load(net.fabricmc.loader.api.FabricLoader.getInstance().getConfigDir());
@@ -165,7 +260,7 @@ public class AethelZero implements ModInitializer {
         // 苍木与原版木材同等作燃料。
         for (Block wood : new Block[]{STILL_WOOD_LOG, STRIPPED_STILL_WOOD_LOG, STILL_WOOD_PLANKS,
                 STILL_WOOD_STAIRS, STILL_WOOD_SLAB, STILL_WOOD_FENCE, STILL_WOOD_FENCE_GATE,
-                STILL_WOOD_TRAPDOOR, STILL_WOOD_BUTTON, STILL_WOOD_PRESSURE_PLATE}) {
+                STILL_WOOD_TRAPDOOR, STILL_WOOD_BUTTON, STILL_WOOD_PRESSURE_PLATE, STILL_WOOD_WOOD, STRIPPED_STILL_WOOD_WOOD}) {
             FuelRegistry.INSTANCE.add(wood, 300);
         }
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS).register(entries -> {
@@ -182,9 +277,10 @@ public class AethelZero implements ModInitializer {
             entries.accept(STILL_WOOD_STAIRS); entries.accept(STILL_WOOD_SLAB); entries.accept(STILL_WOOD_FENCE);
             entries.accept(STILL_WOOD_FENCE_GATE); entries.accept(STILL_WOOD_DOOR); entries.accept(STILL_WOOD_TRAPDOOR);
             entries.accept(STILL_WOOD_BUTTON); entries.accept(STILL_WOOD_PRESSURE_PLATE);
+            entries.accept(POLISHED_QUIET_STONE); entries.accept(POLISHED_QUIET_STONE_STAIRS); entries.accept(POLISHED_QUIET_STONE_SLAB); entries.accept(POLISHED_QUIET_STONE_WALL); entries.accept(QUIET_STONE_TILES); entries.accept(QUIET_STONE_TILE_STAIRS); entries.accept(QUIET_STONE_TILE_SLAB); entries.accept(QUIET_STONE_TILE_WALL); entries.accept(CHISELED_QUIET_STONE); entries.accept(STILL_WOOD_WOOD); entries.accept(STRIPPED_STILL_WOOD_WOOD); entries.accept(GLOW_CRYSTAL_ORE); entries.accept(RUSTED_COPPER_ORE); entries.accept(SPORE_LANTERN); entries.accept(REFRACTED_GLASS); entries.accept(CHRONO_BLOCK);
         });
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
-                .register(entries -> { entries.accept(QUIET_STONE_PICKAXE); entries.accept(RUIN_COMPASS); entries.accept(SPORE_WARD); });
+                .register(entries -> { entries.accept(QUIET_STONE_PICKAXE); entries.accept(RUIN_COMPASS); entries.accept(SPORE_WARD); entries.accept(QUIET_STONE_SHARD); entries.accept(GLOW_CRYSTAL); entries.accept(RUSTED_COPPER_INGOT); entries.accept(RUSTED_COPPER_NUGGET); entries.accept(AETHEL_ALLOY_NUGGET); entries.accept(SPORE_CLUSTER); entries.accept(REFRACTED_SHARD); entries.accept(CHRONO_SHARD); entries.accept(STILLWOOD_SAP); entries.accept(QUIET_STONE_AXE); entries.accept(QUIET_STONE_SHOVEL); entries.accept(QUIET_STONE_HOE); entries.accept(QUIET_STONE_SWORD); entries.accept(AETHEL_ALLOY_PICKAXE); entries.accept(AETHEL_ALLOY_AXE); entries.accept(AETHEL_ALLOY_SHOVEL); entries.accept(AETHEL_ALLOY_HOE); entries.accept(AETHEL_ALLOY_SWORD); entries.accept(RUSTED_COPPER_HELMET); entries.accept(RUSTED_COPPER_CHESTPLATE); entries.accept(RUSTED_COPPER_LEGGINGS); entries.accept(RUSTED_COPPER_BOOTS); entries.accept(AETHEL_ALLOY_HELMET); entries.accept(AETHEL_ALLOY_CHESTPLATE); entries.accept(AETHEL_ALLOY_LEGGINGS); entries.accept(AETHEL_ALLOY_BOOTS); entries.accept(SPORE_BERRY); entries.accept(REFRACTED_FRUIT); entries.accept(STILLWOOD_SAP_BOTTLE); entries.accept(CORRIDOR_STEW); entries.accept(MUSIC_DISC_QUIET_COURTYARD); entries.accept(MUSIC_DISC_RUSTED_MEGASTRUCTURE); entries.accept(MUSIC_DISC_SPOREGLOW_RIFT); entries.accept(MUSIC_DISC_FRACTURED_FIRMAMENT); entries.accept(MUSIC_DISC_CORRIDOR_SOVEREIGN); entries.accept(MUSIC_DISC_ARCHIVE_OF_TIME); entries.accept(MUSIC_DISC_MECHANICAL_SENTRY); entries.accept(MUSIC_DISC_SPOREGLOW_ALTAR); entries.accept(CORRIDOR_CODEX); entries.accept(CODEX_PAGE_1); entries.accept(CODEX_PAGE_2); entries.accept(CODEX_PAGE_3); entries.accept(CODEX_PAGE_4); entries.accept(CODEX_PAGE_5); });
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 if (!player.level().dimension().equals(DIMENSION)) continue;
@@ -205,6 +301,7 @@ public class AethelZero implements ModInitializer {
                     boolean useAnchor = anchor != null && isSafeStand(level, anchor);
                     BlockPos dest = useAnchor ? anchor : landing();
                     if (!useAnchor) ensurePlatform(level, anchorState);
+                    level.playSound(null, dest, VOID_RETURN, SoundSource.PLAYERS, 1.0f, 1.0f);
                     player.teleportTo(level, dest.getX() + 0.5, dest.getY(),
                             dest.getZ() + 0.5, player.getYRot(), player.getXRot());
                     player.setDeltaMovement(0, 0, 0);
@@ -212,7 +309,7 @@ public class AethelZero implements ModInitializer {
                 }
             }
         });
-        LOGGER.info("AethelZero M1 skeleton loaded");
+        LOGGER.info("AethelZero loaded");
     }
 
     /** 脚下有支撑、头脚两格无碰撞才算能站。 */
@@ -305,6 +402,7 @@ public class AethelZero implements ModInitializer {
                 return InteractionResult.SUCCESS;
             }
             boolean inDimension = level.dimension().equals(DIMENSION);
+            level.playSound(null, pos, ALTAR_ACTIVATE, SoundSource.BLOCKS, 1.0f, 1.0f);
             ServerLevel target = serverPlayer.server.getLevel(inDimension ? Level.OVERWORLD : DIMENSION);
             if (target == null) return InteractionResult.FAIL;
             if (inDimension) {

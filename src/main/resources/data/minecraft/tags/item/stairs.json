@@ -3,6 +3,8 @@
   "values": [
     "aethelzero:quiet_stone_stairs",
     "aethelzero:quiet_stone_brick_stairs",
-    "aethelzero:still_wood_stairs"
+    "aethelzero:still_wood_stairs",
+    "aethelzero:polished_quiet_stone_stairs",
+    "aethelzero:quiet_stone_tile_stairs"
   ]
 }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "P"
+  ],
+  "key": {
+    "P": "aethelzero:polished_quiet_stone_slab"
+  },
+  "result": {
+    "id": "aethelzero:chiseled_quiet_stone",
+    "count": 1
+  }
+}
