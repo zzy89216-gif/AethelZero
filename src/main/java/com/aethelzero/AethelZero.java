@@ -159,12 +159,12 @@ public class AethelZero implements ModInitializer {
     public static final Item STILLWOOD_SAP = registerItem("stillwood_sap", new Item(new Item.Properties()));
     public static final Item QUIET_STONE_AXE = registerItem("quiet_stone_axe", new AxeItem(Tiers.STONE, new Item.Properties().attributes(AxeItem.createAttributes(Tiers.STONE, 6.0f, -3.2f))));
     public static final Item QUIET_STONE_SHOVEL = registerItem("quiet_stone_shovel", new ShovelItem(Tiers.STONE, new Item.Properties().attributes(ShovelItem.createAttributes(Tiers.STONE, 1.5f, -3.0f))));
-    public static final Item QUIET_STONE_HOE = registerItem("quiet_stone_hoe", new HoeItem(Tiers.STONE, new Item.Properties().attributes(HoeItem.createAttributes(Tiers.STONE, -1.0f, -2.0f))));
+    public static final Item QUIET_STONE_HOE = registerItem("quiet_stone_hoe", new HoeItem(Tiers.STONE, new Item.Properties().attributes(HoeItem.createAttributes(Tiers.STONE, -1, -2.0f))));
     public static final Item QUIET_STONE_SWORD = registerItem("quiet_stone_sword", new SwordItem(Tiers.STONE, new Item.Properties().attributes(SwordItem.createAttributes(Tiers.STONE, 3.0f, -2.4f))));
     public static final Item AETHEL_ALLOY_PICKAXE = registerItem("aethel_alloy_pickaxe", new PickaxeItem(Tiers.DIAMOND, new Item.Properties().attributes(PickaxeItem.createAttributes(Tiers.DIAMOND, 1.0f, -2.8f))));
     public static final Item AETHEL_ALLOY_AXE = registerItem("aethel_alloy_axe", new AxeItem(Tiers.DIAMOND, new Item.Properties().attributes(AxeItem.createAttributes(Tiers.DIAMOND, 5.0f, -3.0f))));
     public static final Item AETHEL_ALLOY_SHOVEL = registerItem("aethel_alloy_shovel", new ShovelItem(Tiers.DIAMOND, new Item.Properties().attributes(ShovelItem.createAttributes(Tiers.DIAMOND, 1.5f, -3.0f))));
-    public static final Item AETHEL_ALLOY_HOE = registerItem("aethel_alloy_hoe", new HoeItem(Tiers.DIAMOND, new Item.Properties().attributes(HoeItem.createAttributes(Tiers.DIAMOND, -3.0f, 0.0f))));
+    public static final Item AETHEL_ALLOY_HOE = registerItem("aethel_alloy_hoe", new HoeItem(Tiers.DIAMOND, new Item.Properties().attributes(HoeItem.createAttributes(Tiers.DIAMOND, -3, 0.0f))));
     public static final Item AETHEL_ALLOY_SWORD = registerItem("aethel_alloy_sword", new SwordItem(Tiers.DIAMOND, new Item.Properties().attributes(SwordItem.createAttributes(Tiers.DIAMOND, 3.0f, -2.4f))));
     public static final Item RUSTED_COPPER_HELMET = registerItem("rusted_copper_helmet", new ArmorItem(ArmorMaterials.IRON, ArmorItem.Type.HELMET, new Item.Properties().durability(ArmorItem.Type.HELMET.getDurability(15))));
     public static final Item RUSTED_COPPER_CHESTPLATE = registerItem("rusted_copper_chestplate", new ArmorItem(ArmorMaterials.IRON, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(15))));
