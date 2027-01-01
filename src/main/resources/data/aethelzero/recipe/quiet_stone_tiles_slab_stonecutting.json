@@ -2,7 +2,7 @@
   "type": "minecraft:stonecutting",
   "ingredient": "aethelzero:quiet_stone",
   "result": {
-    "id": "aethelzero:quiet_stone_tiles_slab",
+    "id": "aethelzero:quiet_stone_tile_slab",
     "count": 2
   }
 }

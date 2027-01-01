@@ -134,7 +134,7 @@
 ## 八、许可证
 
 - <strong>代码（Code）</strong>：按 [LGPL-3.0](LICENSE) 开源。
-- <strong>资产（Assets）</strong>：贴图、模型、音效、BGM 与剧情文本保留所有权利（All Rights Reserved），未经授权不得使用或改头换面再分发。仓库根目录的 [LICENSE](LICENSE) 只覆盖代码，不覆盖资产。
+- <strong>资产（Assets）</strong>：贴图、模型、音效、BGM 与剧情文本保留所有权利（All Rights Reserved），未经授权不得使用或改头换面再分发。仓库根目录的 [LICENSE](LICENSE) 只覆盖代码，不覆盖资产；资产口径见 [ASSETS_LICENSE.md](ASSETS_LICENSE.md)。
 
 ---
 
