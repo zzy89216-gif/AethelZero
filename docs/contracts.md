@@ -11,6 +11,7 @@
 - 维度 ID：`aethelzero:aethelzero`，维度类型同名；代码 `AethelZero.DIMENSION`、
   `data/aethelzero/dimension/aethelzero.json` 的 `type`、
   `data/aethelzero/dimension_type/aethelzero.json` 三处必须一致，CI 校验。
+- 定版文案：群系寂静石庭、折光水泽、锈蚀巨构、孢光裂谷、断界穹顶；Boss 机械哨塔、孢光圣坛、断界主宰。浮空生态、悬浮水、机械遗迹、深渊裂谷，往下越深往上越高规则不同。
 - 群系 5 个：`quiet_courtyard`、`refracted_shallows`、`rusted_megastructure`、
   `sporeglow_rift`、`fractured_firmament`；维度 `biome_source` 必须恰好引用这 5 个。
 - 结构 12 座 `ruin_*`：`worldgen/structure`、`worldgen/template_pool`、
