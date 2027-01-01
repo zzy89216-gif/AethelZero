@@ -186,5 +186,18 @@
   "advancement.aethelzero.all_bosses": "Five Seats Emptied",
   "advancement.aethelzero.all_bosses.desc": "Defeat all five corridor guardians",
   "advancement.aethelzero.refight": "Fight Again",
-  "advancement.aethelzero.refight.desc": "Craft any boss summon egg for a rematch"
+  "advancement.aethelzero.refight.desc": "Craft any boss summon egg for a rematch",
+  "block.aethelzero.corridor_anchor": "Corridor Anchor",
+  "jei.aethelzero.info.corridor_anchor": "Corridor Anchor: right-click empty-handed to register it in your anchor network (up to 8); right-click again to travel to the next anchor, across dimensions too. Sneak-right-click to unregister. Key items are kept on death.",
+  "message.aethelzero.anchor_registered": "Anchor activated (%s/%s). Activate another anchor, then right-click to travel between them.",
+  "message.aethelzero.anchor_only_one": "This is the only anchor in your network. Place and activate another to travel.",
+  "message.aethelzero.anchor_full": "Anchor network is full (max %s). Sneak-right-click an old anchor to unregister it first.",
+  "message.aethelzero.anchor_removed": "Anchor unregistered (%s/%s).",
+  "message.aethelzero.anchor_not_registered": "This anchor is not in your network.",
+  "message.aethelzero.anchor_travel": "Anchor travel: %s, %s, %s",
+  "message.aethelzero.anchor_gone": "That anchor is gone and has been removed from your network.",
+  "message.aethelzero.anchor_blocked": "The space above the target anchor is blocked. Clear two blocks first.",
+  "message.aethelzero.anchor_unsupported": "Anchors cannot be registered in this dimension. Overworld, Nether, End and the AethelZero dimension work.",
+  "message.aethelzero.codex_no_anchor": "No anchor registered yet. Place a Corridor Anchor and right-click it empty-handed.",
+  "message.aethelzero.kept_items_restored": "Your key items are back (kept on death)."
 }

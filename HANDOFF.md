@@ -17,7 +17,7 @@
 - 0.5.0 预发布：1.21.1 Fabric 主版本 + 1.21.1 NeoForge 移植，两版共享数据和资源。物品注册表 98（41 方块、44 新物品含唱片与残页、5 个 Boss 刷怪蛋等）；5 个 Boss 每群系一位、专属血条颜色与阶段刻度；自有维度噪声与垂直分层、矿石生态自然生成（未真机验证）。
 - 已做：维度入口、安全平台、安全锚点保存、测试遗迹、12 座 Jigsaw 遗迹结构、12 首原创配乐（群系音乐+8 唱片）、原创像素材质（方块/物品 16×16、生物 64×64，scripts/redraw_textures.py 可复现）、典籍残页剧情、配置、与原版互通、JEI/Sodium/地图/Trinkets/Curios/Mod Menu/Cloth Config 兼容、Create 条件配方。jar 体积主要来自 12 首配乐（响度归一约 -18 LUFS、首尾淡化），贴图已降回原版尺寸，不凑体积。
 - 26.1.2 / 26.3 Fabric 移植工程在 `versions/26.1.2-fabric`、`versions/26.3-fabric`（共享 `versions/26.x-common`，CI 构建，未真机验证）；26.1.2 NeoForge 移植工程在 `versions/26.1.2-neoforge`（CI 构建，未真机验证）。26.4.1 NeoForge 暂缓，等稳定版；1.20.1 Forge 还没移植；1.12.2 不做了，见 [docs/versions.md](docs/versions.md)。
-- 联机：zhou 派下个版本顺手做，本版不做。
+- 联机/锚点：回廊锚点网（每人最多 8 个、跨维度循环传送、潜行注销）与死亡不掉关键道具已落地（服务端 SavedData 按玩家存，未真机、未联机压测）。
 
 ## 没验证
 - 还没真机验证，首版大概率有报错，靠玩家反馈来修。

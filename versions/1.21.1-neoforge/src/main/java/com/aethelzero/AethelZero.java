@@ -57,6 +57,7 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -95,6 +96,7 @@ public class AethelZero {
     public static final DeferredBlock<Block> QUIET_STONE = block("quiet_stone", () -> new Block(BlockBehaviour.Properties.of().strength(1.5f, 6.0f).requiresCorrectToolForDrops()));
     public static final DeferredBlock<Block> STILL_WOOD_LOG = block("still_wood_log", () -> new Block(BlockBehaviour.Properties.of().strength(2.0f)));
     public static final DeferredBlock<Block> CORRIDOR_ALTAR = block("corridor_altar", () -> new AltarBlock());
+    public static final DeferredBlock<Block> CORRIDOR_ANCHOR = block("corridor_anchor", () -> new AnchorBlock());
     public static final DeferredBlock<Block> QUIET_STONE_BRICKS = block("quiet_stone_bricks", () -> new Block(BlockBehaviour.Properties.of().strength(1.5f, 6.0f).requiresCorrectToolForDrops()));
     public static final DeferredBlock<Block> STILL_WOOD_PLANKS = block("still_wood_planks", () -> new Block(BlockBehaviour.Properties.of().strength(2.0f)));
     public static final DeferredBlock<Block> RUSTED_COPPER_BLOCK = block("rusted_copper_block", () -> new Block(BlockBehaviour.Properties.of().strength(3.0f, 6.0f).requiresCorrectToolForDrops()));
@@ -251,7 +253,7 @@ public class AethelZero {
         });
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-                for (DeferredBlock<Block> block : new DeferredBlock[]{QUIET_STONE, STILL_WOOD_LOG, CORRIDOR_ALTAR, QUIET_STONE_BRICKS, STILL_WOOD_PLANKS, RUSTED_COPPER_BLOCK, GLOW_CRYSTAL_BLOCK, AETHEL_ALLOY_BLOCK, QUIET_STONE_STAIRS, QUIET_STONE_SLAB, QUIET_STONE_WALL, QUIET_STONE_BRICK_STAIRS, QUIET_STONE_BRICK_SLAB, QUIET_STONE_BRICK_WALL, QUIET_STONE_BUTTON, QUIET_STONE_PRESSURE_PLATE, STRIPPED_STILL_WOOD_LOG, STILL_WOOD_STAIRS, STILL_WOOD_SLAB, STILL_WOOD_FENCE, STILL_WOOD_FENCE_GATE, STILL_WOOD_DOOR, STILL_WOOD_TRAPDOOR, STILL_WOOD_BUTTON, STILL_WOOD_PRESSURE_PLATE, POLISHED_QUIET_STONE, POLISHED_QUIET_STONE_STAIRS, POLISHED_QUIET_STONE_SLAB, POLISHED_QUIET_STONE_WALL, QUIET_STONE_TILES, QUIET_STONE_TILE_STAIRS, QUIET_STONE_TILE_SLAB, QUIET_STONE_TILE_WALL, CHISELED_QUIET_STONE, STILL_WOOD_WOOD, STRIPPED_STILL_WOOD_WOOD, GLOW_CRYSTAL_ORE, RUSTED_COPPER_ORE, SPORE_LANTERN, REFRACTED_GLASS, CHRONO_BLOCK}) {
+                for (DeferredBlock<Block> block : new DeferredBlock[]{QUIET_STONE, STILL_WOOD_LOG, CORRIDOR_ALTAR, CORRIDOR_ANCHOR, QUIET_STONE_BRICKS, STILL_WOOD_PLANKS, RUSTED_COPPER_BLOCK, GLOW_CRYSTAL_BLOCK, AETHEL_ALLOY_BLOCK, QUIET_STONE_STAIRS, QUIET_STONE_SLAB, QUIET_STONE_WALL, QUIET_STONE_BRICK_STAIRS, QUIET_STONE_BRICK_SLAB, QUIET_STONE_BRICK_WALL, QUIET_STONE_BUTTON, QUIET_STONE_PRESSURE_PLATE, STRIPPED_STILL_WOOD_LOG, STILL_WOOD_STAIRS, STILL_WOOD_SLAB, STILL_WOOD_FENCE, STILL_WOOD_FENCE_GATE, STILL_WOOD_DOOR, STILL_WOOD_TRAPDOOR, STILL_WOOD_BUTTON, STILL_WOOD_PRESSURE_PLATE, POLISHED_QUIET_STONE, POLISHED_QUIET_STONE_STAIRS, POLISHED_QUIET_STONE_SLAB, POLISHED_QUIET_STONE_WALL, QUIET_STONE_TILES, QUIET_STONE_TILE_STAIRS, QUIET_STONE_TILE_SLAB, QUIET_STONE_TILE_WALL, CHISELED_QUIET_STONE, STILL_WOOD_WOOD, STRIPPED_STILL_WOOD_WOOD, GLOW_CRYSTAL_ORE, RUSTED_COPPER_ORE, SPORE_LANTERN, REFRACTED_GLASS, CHRONO_BLOCK}) {
                     event.accept(block.get());
                 }
             } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
@@ -304,6 +306,10 @@ public class AethelZero {
                 event.accept(CODEX_PAGE_5.get());
             }
         });
+        // 死亡不掉关键道具：死亡瞬间收进服务端暂存，重生后 tick 归还。
+        NeoForge.EVENT_BUS.addListener((LivingDeathEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) CorridorItems.stashKeyItems(player);
+        });
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> tick(event.getServer()));
         for (String modId : new String[]{"sodium", "iris", "xaerominimap", "xaeroworldmap",
                 "journeymap", "jei", "create", "curios", "mekanism", "ae2"}) {
@@ -314,6 +320,7 @@ public class AethelZero {
 
     private static void tick(MinecraftServer server) {
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            CorridorItems.restoreKeyItems(player);
             if (!player.level().dimension().equals(DIMENSION)) continue;
             if (!player.onGround() && player.getDeltaMovement().y < -0.5) {
                 player.setDeltaMovement(player.getDeltaMovement()
@@ -445,6 +452,25 @@ public class AethelZero {
                 serverPlayer.setDeltaMovement(0, 0, 0);
                 serverPlayer.fallDistance = 0;
             }
+            return InteractionResult.CONSUME;
+        }
+    }
+
+    /** 回廊锚点：空手右键登记进自己的锚点网，再右键传到下一个锚点，潜行右键注销。 */
+    static class AnchorBlock extends Block {
+        AnchorBlock() {
+            super(BlockBehaviour.Properties.of().strength(3.0f, 9.0f)
+                    .requiresCorrectToolForDrops().lightLevel(state -> 10));
+        }
+
+        @Override
+        protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
+                                                   Player player, BlockHitResult hit) {
+            if (level.isClientSide || !(player instanceof ServerPlayer serverPlayer)
+                    || !(level instanceof ServerLevel serverLevel)) {
+                return InteractionResult.SUCCESS;
+            }
+            CorridorItems.useAnchor(serverPlayer, serverLevel, pos);
             return InteractionResult.CONSUME;
         }
     }

@@ -7,6 +7,10 @@ package com.aethelzero.item;
 import com.aethelzero.config.AethelZeroConfig;
 import com.aethelzero.data.AnchorState;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -18,9 +22,12 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
@@ -63,6 +70,153 @@ public final class CorridorItems {
         if (player.tickCount % 40 == 0) {
             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 260, 0, true, false));
         }
+    }
+
+
+    /** 死亡不掉的关键道具：推进道具、残页、典籍、神器、护符、罗盘。 */
+    private static final Set<String> KEY_ITEMS = Set.of(
+            "rusted_key", "resonance_core", "chrono_core", "corridor_relic",
+            "corridor_codex", "codex_page_1", "codex_page_2", "codex_page_3",
+            "codex_page_4", "codex_page_5", "ruin_compass", "spore_ward");
+
+    private static void overlay(ServerPlayer player, String key, Object... args) {
+        player.sendOverlayMessage(Component.translatable(key, args));
+    }
+
+    /** 只认主世界/下界/末地/断界回廊四处锚点，其余维度不登记，免得传不回来。 */
+    private static String dimensionId(ServerLevel level) {
+        ResourceKey<Level> dimension = level.dimension();
+        if (dimension.equals(Level.OVERWORLD)) return "minecraft:overworld";
+        if (dimension.equals(Level.NETHER)) return "minecraft:the_nether";
+        if (dimension.equals(Level.END)) return "minecraft:the_end";
+        if (dimension.equals(ResourceKey.create(Registries.DIMENSION,
+                Identifier.fromNamespaceAndPath("aethelzero", "aethelzero")))) {
+            return "aethelzero:aethelzero";
+        }
+        return null;
+    }
+
+    private static ServerLevel levelFor(ServerPlayer player, String dimension) {
+        var server = player.level().getServer();
+        return switch (dimension) {
+            case "minecraft:overworld" -> server.getLevel(Level.OVERWORLD);
+            case "minecraft:the_nether" -> server.getLevel(Level.NETHER);
+            case "minecraft:the_end" -> server.getLevel(Level.END);
+            case "aethelzero:aethelzero" -> server.getLevel(ResourceKey.create(
+                    Registries.DIMENSION, Identifier.fromNamespaceAndPath("aethelzero", "aethelzero")));
+            default -> null;
+        };
+    }
+
+    /** 传送到已登记锚点上方；锚点被挖掉就注销，被堵住就拒绝，不把人送进方块或虚空。 */
+    private static boolean travelToNode(ServerPlayer player, AnchorState state, AnchorState.Node node) {
+        ServerLevel target = levelFor(player, node.dimension());
+        BlockPos pos = node.pos();
+        if (target == null) {
+            state.removeNode(player.getUUID(), node.dimension(), pos);
+            overlay(player, "message.aethelzero.anchor_gone");
+            return false;
+        }
+        // 快速旅行要落到远处，先加载目标区块再验锚点还在不在（同类传送方块的做法）。
+        target.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+        var blockId = BuiltInRegistries.BLOCK.getKey(target.getBlockState(pos).getBlock());
+        if (!"aethelzero".equals(blockId.getNamespace()) || !"corridor_anchor".equals(blockId.getPath())) {
+            state.removeNode(player.getUUID(), node.dimension(), pos);
+            overlay(player, "message.aethelzero.anchor_gone");
+            return false;
+        }
+        BlockPos stand = pos.above();
+        if (!target.getBlockState(stand).getCollisionShape(target, stand).isEmpty()
+                || !target.getBlockState(stand.above()).getCollisionShape(target, stand.above()).isEmpty()) {
+            overlay(player, "message.aethelzero.anchor_blocked");
+            return false;
+        }
+        if (player.level() instanceof ServerLevel from) {
+            from.sendParticles(ParticleTypes.PORTAL,
+                    player.getX(), player.getY() + 1.0, player.getZ(), 32, 0.4, 0.7, 0.4, 0.08);
+        }
+        player.teleportTo(target, stand.getX() + 0.5, stand.getY(),
+                stand.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
+        player.setDeltaMovement(0, 0, 0);
+        player.fallDistance = 0;
+        target.playSound(null, stand, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 0.7f, 1.1f);
+        overlay(player, "message.aethelzero.anchor_travel", pos.getX(), pos.getY(), pos.getZ());
+        return true;
+    }
+
+    /**
+     * 回廊锚点（空手右键）：没登记就激活登记进自己的锚点网；已登记就传到网里下一个锚点，
+     * 跨维度也行；潜行右键注销。锚点网按玩家存服务端，联机互不干扰。
+     */
+    public static void useAnchor(ServerPlayer player, ServerLevel level, BlockPos pos) {
+        String dimension = dimensionId(level);
+        if (dimension == null) {
+            overlay(player, "message.aethelzero.anchor_unsupported");
+            return;
+        }
+        AnchorState state = AnchorState.get(level.getServer());
+        List<AnchorState.Node> nodes = state.nodes(player.getUUID());
+        AnchorState.Node here = new AnchorState.Node(dimension, pos.immutable());
+        if (player.isShiftKeyDown()) {
+            if (state.removeNode(player.getUUID(), dimension, pos)) {
+                overlay(player, "message.aethelzero.anchor_removed", nodes.size() - 1, AnchorState.MAX_NODES);
+            } else {
+                overlay(player, "message.aethelzero.anchor_not_registered");
+            }
+            return;
+        }
+        if (!nodes.contains(here)) {
+            int result = state.registerNode(player.getUUID(), dimension, pos);
+            if (result == -2) {
+                overlay(player, "message.aethelzero.anchor_full", AnchorState.MAX_NODES);
+            } else {
+                level.playSound(null, pos, SoundEvents.BEACON_ACTIVATE, SoundSource.BLOCKS, 0.8f, 1.2f);
+                overlay(player, "message.aethelzero.anchor_registered", result, AnchorState.MAX_NODES);
+            }
+            return;
+        }
+        if (nodes.size() < 2) {
+            overlay(player, "message.aethelzero.anchor_only_one");
+            return;
+        }
+        travelToNode(player, state, nodes.get((nodes.indexOf(here) + 1) % nodes.size()));
+    }
+
+    /** 死亡瞬间把关键道具收进服务端暂存，不随尸体掉落；普通装备照常掉。 */
+    public static void stashKeyItems(ServerPlayer player) {
+        List<String> kept = new ArrayList<>();
+        var inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+            if (stack.isEmpty()) continue;
+            var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+            if ("aethelzero".equals(id.getNamespace()) && KEY_ITEMS.contains(id.getPath())) {
+                for (int n = 0; n < stack.getCount(); n++) kept.add(id.getPath());
+                inventory.setItem(i, ItemStack.EMPTY);
+            }
+        }
+        if (!kept.isEmpty()) {
+            AnchorState.get(player.level().getServer()).stashKeptItems(player.getUUID(), kept);
+        }
+    }
+
+    /** 重生后（服务端 tick 里）把暂存的关键道具还给玩家；背包满了就掉在脚下。 */
+    public static void restoreKeyItems(ServerPlayer player) {
+        if (player.tickCount % 20 != 0 || player.getHealth() <= 0 || player.isDeadOrDying()) return;
+        AnchorState state = AnchorState.get(player.level().getServer());
+        if (!state.hasKeptItems(player.getUUID())) return;
+        for (String path : state.takeKeptItems(player.getUUID())) {
+            Item item = BuiltInRegistries.ITEM.getValue(
+                    Identifier.fromNamespaceAndPath("aethelzero", path));
+            if (item != null) {
+                ItemStack stack = new ItemStack(item);
+                if (!player.getInventory().add(stack)) {
+                    player.level().addFreshEntity(new ItemEntity(
+                            player.level(), player.getX(), player.getY(), player.getZ(), stack));
+                }
+            }
+        }
+        overlay(player, "message.aethelzero.kept_items_restored");
     }
 
     /** 遗迹罗盘：报安全平台方位、距离与当前高度层，浮空世界不迷路。 */
@@ -122,7 +276,8 @@ public final class CorridorItems {
         }
     }
 
-    /** 回廊典籍：维度内右键回最近安全锚点；锚点失效回安全平台。通关后的快速旅行。 */
+    /** 回廊典籍：优先走锚点网（同维度最近锚点，站在锚点旁则去下一个，跨维度也行）；
+     *  没登记锚点时，维度内回最近安全锚点/安全平台，维度外提示先激活锚点。 */
     public static class CorridorCodexItem extends Item {
         public CorridorCodexItem(Properties properties) {
             super(properties);
@@ -136,7 +291,44 @@ public final class CorridorItems {
                     || !(level instanceof ServerLevel serverLevel)) {
                 return InteractionResult.PASS;
             }
+
             AnchorState state = AnchorState.get(serverLevel.getServer());
+            List<AnchorState.Node> nodes = state.nodes(player.getUUID());
+            if (!nodes.isEmpty()) {
+                String dimension = dimensionId(serverLevel);
+                AnchorState.Node target = null;
+                for (AnchorState.Node node : nodes) {
+                    BlockPos pos = node.pos();
+                    if (node.dimension().equals(dimension)
+                            && player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) < 9.0) {
+                        // 站在锚点旁用典籍：去网里下一个，和锚点方块右键一致。
+                        target = nodes.size() > 1
+                                ? nodes.get((nodes.indexOf(node) + 1) % nodes.size()) : node;
+                        break;
+                    }
+                }
+                if (target == null) {
+                    double best = Double.MAX_VALUE;
+                    for (AnchorState.Node node : nodes) {
+                        if (!node.dimension().equals(dimension)) continue;
+                        BlockPos pos = node.pos();
+                        double dist = player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+                        if (dist < best) {
+                            best = dist;
+                            target = node;
+                        }
+                    }
+                }
+                if (target == null) target = nodes.get(0);
+                if (travelToNode(serverPlayer, state, target)) {
+                    player.getCooldowns().addCooldown(stack, 200);
+                }
+                return InteractionResult.SUCCESS;
+            }
+            if (!"aethelzero:aethelzero".equals(dimensionId(serverLevel))) {
+                overlay(serverPlayer, "message.aethelzero.codex_no_anchor");
+                return InteractionResult.SUCCESS;
+            }
             BlockPos anchor = state.anchor(player.getUUID());
             BlockPos dest = anchor != null ? anchor
                     : new BlockPos(0, AethelZeroConfig.platformY + 1, 2);
@@ -147,9 +339,8 @@ public final class CorridorItems {
                     dest.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
             serverPlayer.setDeltaMovement(0, 0, 0);
             serverPlayer.fallDistance = 0;
-            serverPlayer.sendOverlayMessage(
-                    Component.translatable("message.aethelzero.codex_return"));
-            player.getCooldowns().addCooldown(stack, 600);
+            overlay(serverPlayer, "message.aethelzero.codex_return");
+            player.getCooldowns().addCooldown(stack, 200);
             return InteractionResult.SUCCESS;
         }
     }
