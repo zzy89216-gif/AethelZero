@@ -69,7 +69,7 @@ public final class CorridorItems {
     private static final Set<String> KEY_ITEMS = Set.of(
             "rusted_key", "resonance_core", "chrono_core", "corridor_relic",
             "corridor_codex", "codex_page_1", "codex_page_2", "codex_page_3",
-            "codex_page_4", "codex_page_5", "ruin_compass", "spore_ward");
+            "codex_page_4", "codex_page_5", "ruin_compass", "spore_ward", "refracted_glider");
 
     private static void overlay(ServerPlayer player, String key, Object... args) {
         player.displayClientMessage(Component.translatable(key, args), true);
@@ -260,6 +260,44 @@ public final class CorridorItems {
             level.playSound(null, player.blockPosition(), SoundEvents.ENDERMAN_TELEPORT,
                     SoundSource.PLAYERS, 0.7f, 1.25f);
             player.getCooldowns().addCooldown(this, 100);
+            return InteractionResultHolder.sidedSuccess(stack, false);
+        }
+    }
+
+
+    /** 折光滑翔翼（二章移动能力）：空中右键展开滑翔，缓降加朝视线水平推进；
+     *  地面用只提示不进冷却。跨浮岛不用再等神器，摔落清零防落地暴毙。 */
+    public static class RefractedGliderItem extends Item {
+        public RefractedGliderItem(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (level.isClientSide) return InteractionResultHolder.sidedSuccess(stack, true);
+            if (player.onGround() || player.isInWater()) {
+                if (player instanceof ServerPlayer serverPlayer) {
+                    overlay(serverPlayer, "message.aethelzero.glider_ground");
+                }
+                return InteractionResultHolder.sidedSuccess(stack, false);
+            }
+            Vec3 look = player.getLookAngle();
+            double horizontal = Math.sqrt(look.x * look.x + look.z * look.z);
+            double scale = horizontal > 0.01 ? 1.05 / horizontal : 0.0;
+            double vy = Math.min(0.22, Math.max(player.getDeltaMovement().y, -0.05) + look.y * 0.25);
+            player.setDeltaMovement(look.x * scale, vy, look.z * scale);
+            player.hurtMarked = true;
+            player.fallDistance = 0;
+            player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 140, 0, true, false));
+            if (level instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(ParticleTypes.END_ROD,
+                        player.getX(), player.getY() + 0.6, player.getZ(),
+                        20, 0.7, 0.15, 0.7, 0.02);
+            }
+            level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP,
+                    SoundSource.PLAYERS, 0.6f, 1.1f);
+            player.getCooldowns().addCooldown(this, 70);
             return InteractionResultHolder.sidedSuccess(stack, false);
         }
     }

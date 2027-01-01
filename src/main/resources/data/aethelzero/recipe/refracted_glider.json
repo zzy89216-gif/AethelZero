@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "R R",
+    "RGR",
+    " R "
+  ],
+  "key": {
+    "R": "aethelzero:refracted_shard",
+    "G": "aethelzero:glow_crystal"
+  },
+  "result": {
+    "id": "aethelzero:refracted_glider",
+    "count": 1
+  }
+}
