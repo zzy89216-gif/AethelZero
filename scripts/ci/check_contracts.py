@@ -109,7 +109,7 @@ for key, entry in sounds_json.items():
 # data 引用：aethelzero: 物品/方块 ID 必须已注册（结构/群系/维度单独校验）
 advancements = {p.stem for p in (data / "aethelzero/advancement").glob("*.json")}
 biome_names = {p.stem for p in (data / "aethelzero/worldgen/biome").glob("*.json")}
-known_refs = all_items | set(blocks) | set(bosses) | advancements | biome_names
+known_refs = all_items | set(blocks) | set(bosses) | advancements | biome_names | {"aethelzero"}  # 维度 ID
 for p in sorted(data.rglob("*.json")):
     rel = p.relative_to(data).as_posix()
     if rel.startswith("aethelzero/worldgen/") or rel.startswith("aethelzero/dimension"):

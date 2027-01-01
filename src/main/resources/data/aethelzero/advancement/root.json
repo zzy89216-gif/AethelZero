@@ -15,13 +15,22 @@
     "background": "aethelzero:textures/block/quiet_stone.png"
   },
   "criteria": {
-    "tick": {
-      "trigger": "minecraft:tick"
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aethelzero:corridor_altar"
+            ]
+          }
+        ]
+      }
     }
   },
   "requirements": [
     [
-      "tick"
+      "has"
     ]
   ]
 }

@@ -1,0 +1,71 @@
+{
+  "display": {
+    "icon": {
+      "id": "aethelzero:music_disc_archive_of_time"
+    },
+    "title": {
+      "translate": "advancement.aethelzero.discs"
+    },
+    "description": {
+      "translate": "advancement.aethelzero.discs.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aethelzero:music_disc_quiet_courtyard"
+            ]
+          },
+          {
+            "items": [
+              "aethelzero:music_disc_rusted_megastructure"
+            ]
+          },
+          {
+            "items": [
+              "aethelzero:music_disc_sporeglow_rift"
+            ]
+          },
+          {
+            "items": [
+              "aethelzero:music_disc_fractured_firmament"
+            ]
+          },
+          {
+            "items": [
+              "aethelzero:music_disc_corridor_sovereign"
+            ]
+          },
+          {
+            "items": [
+              "aethelzero:music_disc_archive_of_time"
+            ]
+          },
+          {
+            "items": [
+              "aethelzero:music_disc_mechanical_sentry"
+            ]
+          },
+          {
+            "items": [
+              "aethelzero:music_disc_sporeglow_altar"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "parent": "aethelzero:codex"
+}
