@@ -21,7 +21,7 @@ sourceSets {
     main {
         java {
             srcDirs = ['src/main/java', '../26.x-common/src/main/java']
-            exclude 'com/aethelzero/AethelZero.java'
+            exclude { details -> details.file.canonicalPath == file('../26.x-common/src/main/java/com/aethelzero/AethelZero.java').canonicalPath }
             exclude 'com/aethelzero/client/**'
             exclude 'com/aethelzero/compat/**'
         }
