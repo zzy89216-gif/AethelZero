@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:refracted_glass",
+    "aethelzero:refracted_shard",
+    "aethelzero:glow_crystal"
+  ],
+  "result": {
+    "id": "aethelzero:refract_warden_spawn_egg",
+    "count": 1
+  }
+}
