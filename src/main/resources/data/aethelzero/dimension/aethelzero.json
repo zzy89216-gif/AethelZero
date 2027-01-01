@@ -2,18 +2,18 @@
   "type": "aethelzero:aethelzero",
   "generator": {
     "type": "minecraft:noise",
-    "settings": "minecraft:overworld",
+    "settings": "aethelzero:aethelzero",
     "biome_source": {
       "type": "minecraft:multi_noise",
       "biomes": [
         {
           "biome": "aethelzero:quiet_courtyard",
           "parameters": {
-            "temperature": -1,
+            "temperature": 0,
             "humidity": 0,
             "continentalness": 0,
             "erosion": 0,
-            "depth": 0,
+            "depth": -0.85,
             "weirdness": 0,
             "offset": 0
           }
@@ -21,11 +21,11 @@
         {
           "biome": "aethelzero:refracted_shallows",
           "parameters": {
-            "temperature": -0.5,
-            "humidity": 0.5,
+            "temperature": 0,
+            "humidity": 0,
             "continentalness": 0,
             "erosion": 0,
-            "depth": 0,
+            "depth": -0.42,
             "weirdness": 0,
             "offset": 0
           }
@@ -45,11 +45,11 @@
         {
           "biome": "aethelzero:sporeglow_rift",
           "parameters": {
-            "temperature": 0.5,
-            "humidity": -0.5,
+            "temperature": 0,
+            "humidity": 0,
             "continentalness": 0,
             "erosion": 0,
-            "depth": 0,
+            "depth": 0.42,
             "weirdness": 0,
             "offset": 0
           }
@@ -57,11 +57,11 @@
         {
           "biome": "aethelzero:fractured_firmament",
           "parameters": {
-            "temperature": 1,
+            "temperature": 0,
             "humidity": 0,
             "continentalness": 0,
             "erosion": 0,
-            "depth": 0,
+            "depth": 0.85,
             "weirdness": 0,
             "offset": 0
           }

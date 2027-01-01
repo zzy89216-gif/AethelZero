@@ -16,7 +16,10 @@
       "replace_current_music": false
     }
   },
-  "carvers": [],
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:canyon"
+  ],
   "features": [
     [],
     [],
@@ -24,10 +27,16 @@
     [],
     [],
     [],
+    [
+      "aethelzero:ore_rusted_copper",
+      "aethelzero:ore_glow_crystal",
+      "aethelzero:ore_chrono"
+    ],
     [],
     [],
-    [],
-    [],
+    [
+      "aethelzero:patch_refracted_glass"
+    ],
     []
   ],
   "spawners": {},

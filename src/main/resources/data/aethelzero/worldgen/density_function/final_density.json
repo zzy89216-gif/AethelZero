@@ -1,0 +1,38 @@
+{
+  "type": "minecraft:interpolated",
+  "argument": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "minecraft:noise",
+        "noise": "aethelzero:island",
+        "xz_scale": 0.65,
+        "y_scale": 0.18
+      },
+      "argument2": 1.35
+    },
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:noise",
+          "noise": "aethelzero:detail",
+          "xz_scale": 1.4,
+          "y_scale": 0.7
+        },
+        "argument2": 0.28
+      },
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": "aethelzero:layer_distance",
+          "argument2": -1.25
+        },
+        "argument2": -0.18
+      }
+    }
+  }
+}
