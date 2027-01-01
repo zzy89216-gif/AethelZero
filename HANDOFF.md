@@ -2,7 +2,7 @@
 
 ## 现在到哪
 - 0.4.0 预发布：1.21.1 Fabric 主版本 + 1.21.1 NeoForge 移植，两版共享数据和资源。物品注册表 96（41 方块、44 新物品含唱片与残页、3 刷怪蛋等）。
-- 已做：维度入口、安全平台、安全锚点保存、测试遗迹、12 座 Jigsaw 遗迹结构、12 首原创配乐（群系音乐+8 唱片）、高清原创材质（方块 1024/物品 512）、典籍残页剧情、配置、与原版互通、JEI/Sodium/地图/Trinkets/Curios/Mod Menu/Cloth Config 兼容、Create 条件配方。jar 体积主要来自配乐与高清材质，属真实内容不是填充。
+- 已做：维度入口、安全平台、安全锚点保存、测试遗迹、12 座 Jigsaw 遗迹结构、12 首原创配乐（群系音乐+8 唱片）、原创像素材质（方块/物品 16×16、生物 64×64，scripts/redraw_textures.py 可复现）、典籍残页剧情、配置、与原版互通、JEI/Sodium/地图/Trinkets/Curios/Mod Menu/Cloth Config 兼容、Create 条件配方。jar 体积主要来自 12 首配乐（响度归一约 -18 LUFS、首尾淡化），贴图已降回原版尺寸，不凑体积。
 - 26.4.1 NeoForge 暂缓，等稳定版；1.20.1 Forge、26.1.2 还没移植；1.12.2 不做了，见 [docs/versions.md](docs/versions.md)。
 
 ## 没验证
