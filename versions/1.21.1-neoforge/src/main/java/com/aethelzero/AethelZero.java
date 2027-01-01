@@ -4,6 +4,7 @@ package com.aethelzero;
 import com.aethelzero.config.AethelZeroConfig;
 import com.aethelzero.data.AnchorState;
 import com.aethelzero.entity.CorridorBoss;
+import com.aethelzero.item.CorridorItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -124,12 +125,12 @@ public class AethelZero {
             () -> new ButtonBlock(BlockSetType.OAK, 30, BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_PLANKS.get()).noCollission()));
     public static final DeferredBlock<Block> STILL_WOOD_PRESSURE_PLATE = block("still_wood_pressure_plate",
             () -> new PressurePlateBlock(BlockSetType.OAK, BlockBehaviour.Properties.ofFullCopy(STILL_WOOD_PLANKS.get()).noCollission()));
-    public static final DeferredItem<Item> RUIN_COMPASS = ITEMS.register("ruin_compass", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> RUIN_COMPASS = ITEMS.register("ruin_compass", () -> new CorridorItems.RuinCompassItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> RUSTED_KEY = ITEMS.register("rusted_key", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> RESONANCE_CORE = ITEMS.register("resonance_core", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> AETHEL_ALLOY_INGOT = ITEMS.register("aethel_alloy_ingot", () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> CHRONO_CORE = ITEMS.register("chrono_core", () -> new Item(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> CORRIDOR_RELIC = ITEMS.register("corridor_relic", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> CORRIDOR_RELIC = ITEMS.register("corridor_relic", () -> new CorridorItems.CorridorRelicItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> SPORE_WARD = ITEMS.register("spore_ward", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> QUIET_STONE_PICKAXE = ITEMS.register("quiet_stone_pickaxe",
             () -> new PickaxeItem(Tiers.STONE, new Item.Properties().attributes(
@@ -178,10 +179,10 @@ public class AethelZero {
     public static final DeferredItem<Item> AETHEL_ALLOY_CHESTPLATE = ITEMS.register("aethel_alloy_chestplate", () -> new ArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.CHESTPLATE, new Item.Properties().durability(ArmorItem.Type.CHESTPLATE.getDurability(33))));
     public static final DeferredItem<Item> AETHEL_ALLOY_LEGGINGS = ITEMS.register("aethel_alloy_leggings", () -> new ArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.LEGGINGS, new Item.Properties().durability(ArmorItem.Type.LEGGINGS.getDurability(33))));
     public static final DeferredItem<Item> AETHEL_ALLOY_BOOTS = ITEMS.register("aethel_alloy_boots", () -> new ArmorItem(ArmorMaterials.DIAMOND, ArmorItem.Type.BOOTS, new Item.Properties().durability(ArmorItem.Type.BOOTS.getDurability(33))));
-    public static final DeferredItem<Item> SPORE_BERRY = ITEMS.register("spore_berry", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(5).saturationModifier(0.5f).build())));
-    public static final DeferredItem<Item> REFRACTED_FRUIT = ITEMS.register("refracted_fruit", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(6).saturationModifier(0.7f).build())));
-    public static final DeferredItem<Item> STILLWOOD_SAP_BOTTLE = ITEMS.register("stillwood_sap_bottle", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(4).saturationModifier(0.6f).build())));
-    public static final DeferredItem<Item> CORRIDOR_STEW = ITEMS.register("corridor_stew", () -> new Item(new Item.Properties().food(new FoodProperties.Builder().nutrition(10).saturationModifier(0.9f).build())));
+    public static final DeferredItem<Item> SPORE_BERRY = ITEMS.register("spore_berry", () -> new Item(new Item.Properties().food(CorridorItems.SPORE_BERRY_FOOD)));
+    public static final DeferredItem<Item> REFRACTED_FRUIT = ITEMS.register("refracted_fruit", () -> new Item(new Item.Properties().food(CorridorItems.REFRACTED_FRUIT_FOOD)));
+    public static final DeferredItem<Item> STILLWOOD_SAP_BOTTLE = ITEMS.register("stillwood_sap_bottle", () -> new Item(new Item.Properties().food(CorridorItems.SAP_BOTTLE_FOOD)));
+    public static final DeferredItem<Item> CORRIDOR_STEW = ITEMS.register("corridor_stew", () -> new Item(new Item.Properties().food(CorridorItems.CORRIDOR_STEW_FOOD)));
     public static final DeferredItem<Item> MUSIC_DISC_QUIET_COURTYARD = ITEMS.register("music_disc_quiet_courtyard", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_quiet_courtyard")))));
     public static final DeferredItem<Item> MUSIC_DISC_RUSTED_MEGASTRUCTURE = ITEMS.register("music_disc_rusted_megastructure", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_rusted_megastructure")))));
     public static final DeferredItem<Item> MUSIC_DISC_SPOREGLOW_RIFT = ITEMS.register("music_disc_sporeglow_rift", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_sporeglow_rift")))));
@@ -190,7 +191,7 @@ public class AethelZero {
     public static final DeferredItem<Item> MUSIC_DISC_ARCHIVE_OF_TIME = ITEMS.register("music_disc_archive_of_time", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_archive_of_time")))));
     public static final DeferredItem<Item> MUSIC_DISC_MECHANICAL_SENTRY = ITEMS.register("music_disc_mechanical_sentry", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_mechanical_sentry")))));
     public static final DeferredItem<Item> MUSIC_DISC_SPOREGLOW_ALTAR = ITEMS.register("music_disc_sporeglow_altar", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE).jukeboxPlayable(ResourceKey.create(Registries.JUKEBOX_SONG, id("music_disc_sporeglow_altar")))));
-    public static final DeferredItem<Item> CORRIDOR_CODEX = ITEMS.register("corridor_codex", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+    public static final DeferredItem<Item> CORRIDOR_CODEX = ITEMS.register("corridor_codex", () -> new CorridorItems.CorridorCodexItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final DeferredItem<Item> CODEX_PAGE_1 = ITEMS.register("codex_page_1", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<Item> CODEX_PAGE_2 = ITEMS.register("codex_page_2", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
     public static final DeferredItem<Item> CODEX_PAGE_3 = ITEMS.register("codex_page_3", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
@@ -317,8 +318,10 @@ public class AethelZero {
             if (!player.onGround() && player.getDeltaMovement().y < -0.5) {
                 player.setDeltaMovement(player.getDeltaMovement()
                         .multiply(1.0, AethelZeroConfig.slowFallFactor, 1.0));
+                player.hurtMarked = true;
                 player.fallDistance *= AethelZeroConfig.fallDistanceFactor;
             }
+            CorridorItems.tickWard(player, player.getInventory().contains(new ItemStack(SPORE_WARD.get())));
             AnchorState state = AnchorState.get(server);
             if (player.onGround() && player.getY() >= 0) {
                 state.setAnchor(player.getUUID(), player.blockPosition());
