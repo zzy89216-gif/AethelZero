@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "aethelzero:mechanical_sentry_spawn_egg"
+    },
+    "title": {
+      "translate": "advancement.aethelzero.refight"
+    },
+    "description": {
+      "translate": "advancement.aethelzero.refight.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aethelzero:refract_warden_spawn_egg"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "parent": "aethelzero:all_bosses"
+}

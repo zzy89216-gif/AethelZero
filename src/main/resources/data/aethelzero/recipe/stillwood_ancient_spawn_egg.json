@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:still_wood_log",
+    "aethelzero:stillwood_sap",
+    "aethelzero:quiet_stone"
+  ],
+  "result": {
+    "id": "aethelzero:stillwood_ancient_spawn_egg",
+    "count": 1
+  }
+}

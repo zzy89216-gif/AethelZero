@@ -182,5 +182,9 @@
   "message.aethelzero.layer.1": "下层生态圈",
   "message.aethelzero.layer.2": "中层生态圈",
   "message.aethelzero.layer.3": "上层生态圈",
-  "message.aethelzero.layer.4": "断界穹顶层"
+  "message.aethelzero.layer.4": "断界穹顶层",
+  "advancement.aethelzero.all_bosses": "五席皆空",
+  "advancement.aethelzero.all_bosses.desc": "击败五位回廊守卫",
+  "advancement.aethelzero.refight": "再战回廊",
+  "advancement.aethelzero.refight.desc": "合成任意 Boss 召唤蛋，开启复战"
 }

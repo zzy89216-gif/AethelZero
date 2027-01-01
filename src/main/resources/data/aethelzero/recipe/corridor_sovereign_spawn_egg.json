@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:chrono_core",
+    "aethelzero:aethel_alloy_block",
+    "aethelzero:resonance_core"
+  ],
+  "result": {
+    "id": "aethelzero:corridor_sovereign_spawn_egg",
+    "count": 1
+  }
+}

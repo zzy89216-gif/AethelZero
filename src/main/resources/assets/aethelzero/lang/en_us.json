@@ -182,5 +182,9 @@
   "message.aethelzero.layer.1": "lower ecocircle",
   "message.aethelzero.layer.2": "middle ecocircle",
   "message.aethelzero.layer.3": "upper ecocircle",
-  "message.aethelzero.layer.4": "fractured firmament layer"
+  "message.aethelzero.layer.4": "fractured firmament layer",
+  "advancement.aethelzero.all_bosses": "Five Seats Emptied",
+  "advancement.aethelzero.all_bosses.desc": "Defeat all five corridor guardians",
+  "advancement.aethelzero.refight": "Fight Again",
+  "advancement.aethelzero.refight.desc": "Craft any boss summon egg for a rematch"
 }

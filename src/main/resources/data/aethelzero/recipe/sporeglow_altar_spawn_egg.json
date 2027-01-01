@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:spore_lantern",
+    "aethelzero:spore_cluster",
+    "aethelzero:glow_crystal_block"
+  ],
+  "result": {
+    "id": "aethelzero:sporeglow_altar_spawn_egg",
+    "count": 1
+  }
+}

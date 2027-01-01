@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:rusted_copper_block",
+    "aethelzero:glow_crystal",
+    "aethelzero:quiet_stone_bricks"
+  ],
+  "result": {
+    "id": "aethelzero:mechanical_sentry_spawn_egg",
+    "count": 1
+  }
+}
