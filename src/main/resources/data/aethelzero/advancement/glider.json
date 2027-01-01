@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "aethelzero:refracted_glider"
+    },
+    "title": {
+      "translate": "advancement.aethelzero.glider"
+    },
+    "description": {
+      "translate": "advancement.aethelzero.glider.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aethelzero:refracted_glider"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "parent": "aethelzero:enter"
+}

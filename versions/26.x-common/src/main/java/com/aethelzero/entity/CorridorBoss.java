@@ -32,6 +32,9 @@ import java.util.UUID;
 public class CorridorBoss extends Monster {
     private final ServerBossEvent bossEvent;
     private int abilityCooldown;
+    /** 二周目标记走实体标签持久化，区块重载不会重复叠加数值。 */
+    private static final String NGPLUS_TAG = "aethelzero_ngplus";
+    private boolean ngPlus;
 
     public CorridorBoss(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -80,10 +83,12 @@ public class CorridorBoss extends Monster {
     @Override
     protected void customServerAiStep(ServerLevel level) {
         super.customServerAiStep(level);
+        maybeApplyNgPlus();
         bossEvent.setProgress(getHealth() / getMaxHealth());
         int phase = phase();
         bossEvent.setName(getDisplayName().copy().append(
-                Component.literal(" · " + new String[]{"I", "II", "III"}[phase - 1])));
+                Component.literal(" · " + new String[]{"I", "II", "III"}[phase - 1]
+                        + (ngPlus ? " · NG+" : ""))));
         if (phase == 3) bossEvent.setColor(BossEvent.BossBarColor.RED);
         var speed = getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.setBaseValue(0.28 + phase * 0.04);
@@ -91,14 +96,74 @@ public class CorridorBoss extends Monster {
         if (--abilityCooldown > 0) return;
         // 阶段技能：二阶段召小怪，三阶段冲击波。冷却防刷屏，联机只在服务端判定。
         if (phase == 2) {
-            abilityCooldown = 160;
+            abilityCooldown = ngPlus ? 110 : 160;
             summonMinions(serverLevel);
         } else if (phase == 3) {
-            abilityCooldown = 110;
+            abilityCooldown = ngPlus ? 75 : 110;
             shockwave(serverLevel);
         } else {
             abilityCooldown = 20;
         }
+    }
+
+    /**
+     * 二周目强化：Boss 满血时，32 格内有玩家带着回廊典籍（通关证明）就进入 NG+：
+     * 生命 ×1.6、攻击 ×1.3、经验 200→600、阶段技能冷却缩短，死亡额外掉 2 枚时序碎片。
+     * 只在满血触发，打到一半典籍玩家才到场不会把 Boss 回满；标签持久化防重载重复叠加。
+     */
+    private void maybeApplyNgPlus() {
+        if (ngPlus) return;
+        if (getTags().contains(NGPLUS_TAG)) {
+            ngPlus = true;
+            this.xpReward = 600;
+            return;
+        }
+        if (!(level() instanceof ServerLevel serverLevel) || tickCount % 20 != 0) return;
+        if (getHealth() < getMaxHealth() * 0.99f) return;
+        for (ServerPlayer player : serverLevel.getEntitiesOfClass(
+                ServerPlayer.class, getBoundingBox().inflate(32))) {
+            if (!hasCodex(player)) continue;
+            var health = getAttribute(Attributes.MAX_HEALTH);
+            var damage = getAttribute(Attributes.ATTACK_DAMAGE);
+            if (health != null) health.setBaseValue(health.getBaseValue() * 1.6);
+            if (damage != null) damage.setBaseValue(damage.getBaseValue() * 1.3);
+            setHealth(getMaxHealth());
+            this.xpReward = 600;
+            addTag(NGPLUS_TAG);
+            ngPlus = true;
+            serverLevel.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 1.5, getZ(),
+                    40, 1.0, 0.8, 1.0, 0.05);
+            serverLevel.playSound(null, blockPosition(), SoundEvents.EVOKER_CAST_SPELL,
+                    SoundSource.HOSTILE, 1.0f, 0.6f);
+            player.sendOverlayMessage(Component.translatable("message.aethelzero.boss_ngplus"));
+            return;
+        }
+    }
+
+    private static boolean hasCodex(ServerPlayer player) {
+        var inventory = player.getInventory();
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            var stack = inventory.getItem(i);
+            if (stack.isEmpty()) continue;
+            var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+            if (id != null && "aethelzero".equals(id.getNamespace())
+                    && "corridor_codex".equals(id.getPath())) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void die(DamageSource source) {
+        if ((ngPlus || getTags().contains(NGPLUS_TAG)) && !level().isClientSide()) {
+            net.minecraft.world.item.Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(
+                        net.minecraft.resources.Identifier.fromNamespaceAndPath("aethelzero", "chrono_shard"));
+                if (item != null) {
+                    level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(
+                            level(), getX(), getY() + 0.5, getZ(),
+                            new net.minecraft.world.item.ItemStack(item, 2)));
+                }
+        }
+        super.die(source);
     }
 
     private void summonMinions(ServerLevel level) {

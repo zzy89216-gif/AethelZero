@@ -199,5 +199,11 @@
   "message.aethelzero.anchor_blocked": "The space above the target anchor is blocked. Clear two blocks first.",
   "message.aethelzero.anchor_unsupported": "Anchors cannot be registered in this dimension. Overworld, Nether, End and the AethelZero dimension work.",
   "message.aethelzero.codex_no_anchor": "No anchor registered yet. Place a Corridor Anchor and right-click it empty-handed.",
-  "message.aethelzero.kept_items_restored": "Your key items are back (kept on death)."
+  "message.aethelzero.kept_items_restored": "Your key items are back (kept on death).",
+  "item.aethelzero.refracted_glider": "Refracted Glider",
+  "jei.aethelzero.info.refracted_glider": "Refracted Glider: right-click mid-air to glide with slow falling and a forward push. 3.5s cooldown. Kept on death.",
+  "message.aethelzero.glider_ground": "The glider opens mid-air. Jump off the island first, then right-click.",
+  "message.aethelzero.boss_ngplus": "New Game+ : it recognizes the Corridor Codex. Health, damage and drops are upgraded.",
+  "advancement.aethelzero.glider": "Wings of Refraction",
+  "advancement.aethelzero.glider.desc": "Craft a Refracted Glider and glide between islands"
 }

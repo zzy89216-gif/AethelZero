@@ -134,6 +134,7 @@ public class AethelZero {
     public static final DeferredItem<Item> CHRONO_CORE = ITEMS.register("chrono_core", () -> new Item(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> CORRIDOR_RELIC = ITEMS.register("corridor_relic", () -> new CorridorItems.CorridorRelicItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<Item> SPORE_WARD = ITEMS.register("spore_ward", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final DeferredItem<Item> REFRACTED_GLIDER = ITEMS.register("refracted_glider", () -> new CorridorItems.RefractedGliderItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
     public static final DeferredItem<Item> QUIET_STONE_PICKAXE = ITEMS.register("quiet_stone_pickaxe",
             () -> new PickaxeItem(Tiers.STONE, new Item.Properties().attributes(
                     PickaxeItem.createAttributes(Tiers.STONE, 1.0f, -2.8f))));
@@ -260,6 +261,7 @@ public class AethelZero {
                 event.accept(QUIET_STONE_PICKAXE.get());
                 event.accept(RUIN_COMPASS.get());
                 event.accept(SPORE_WARD.get());
+                event.accept(REFRACTED_GLIDER.get());
                 event.accept(QUIET_STONE_SHARD.get());
                 event.accept(GLOW_CRYSTAL.get());
                 event.accept(RUSTED_COPPER_INGOT.get());
