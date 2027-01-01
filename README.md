@@ -28,11 +28,13 @@
 | 1.21.1 | Fabric | 主版本，预发布 |
 | 1.21.1 | NeoForge | 移植版，预发布 |
 | 1.20.1 | Forge | 计划中 |
-| 26.1.2 | NeoForge | 计划中 |
+| 26.1.2 | Fabric | 移植工程，CI 构建，未真机验证，未发 jar |
+| 26.3 | Fabric | 移植工程，CI 构建，未真机验证，未发 jar |
+| 26.1.2 | NeoForge | 移植工程，CI 构建，未真机验证，未发 jar |
 | 26.4.1 | Fabric | 计划中 |
 | 26.4.1 | NeoForge | 暂缓，等稳定版 |
 
-下载见 [Releases](https://github.com/zzy89216-gif/AethelZero/releases)。预发布版未真机验证，遇到报错请带上日志提 Issue。
+下载见 [Releases](https://github.com/zzy89216-gif/AethelZero/releases)：0.5.0 预发布只有 1.21.1 Fabric 与 1.21.1 NeoForge 两个 jar，26.x 移植还在仓库里 CI 构建、没发 jar。预发布版未真机验证，遇到报错请带上日志提 Issue。主线在 0.5.0 之后的新内容（锚点网、章节移动、二周目强化等）还没发版，见 [CHANGELOG.md](CHANGELOG.md) 未发布段。
 
 ## 许可证
 
