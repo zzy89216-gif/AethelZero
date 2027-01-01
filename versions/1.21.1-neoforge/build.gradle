@@ -38,6 +38,7 @@ sourceSets {
             include 'com/aethelzero/neoforge/**'
             include 'com/aethelzero/data/**'
             include 'com/aethelzero/entity/**'
+            include 'com/aethelzero/item/**'
             include 'com/aethelzero/config/**'
             // 同名主类只取 NeoForge 版，排除 Fabric 入口避免重复类
             exclude { details -> details.file.canonicalPath == file('../../src/main/java/com/aethelzero/AethelZero.java').canonicalPath }

@@ -20,10 +20,17 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
 
 /** 三阶段 Boss 共用基类：血量阶段加速与增伤，Boss 血条同步。 */
 public class CorridorBoss extends Monster {
     private final ServerBossEvent bossEvent;
+    private int abilityCooldown;
 
     public CorridorBoss(EntityType<? extends Monster> type, Level level) {
         super(type, level);
@@ -79,6 +86,63 @@ public class CorridorBoss extends Monster {
         if (phase == 3) bossEvent.setColor(BossEvent.BossBarColor.RED);
         var speed = getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.setBaseValue(0.28 + phase * 0.04);
+        if (!(level() instanceof ServerLevel serverLevel) || getTarget() == null) return;
+        if (--abilityCooldown > 0) return;
+        // 阶段技能：二阶段召小怪，三阶段冲击波。冷却防刷屏，联机只在服务端判定。
+        if (phase == 2) {
+            abilityCooldown = 160;
+            summonMinions(serverLevel);
+        } else if (phase == 3) {
+            abilityCooldown = 110;
+            shockwave(serverLevel);
+        } else {
+            abilityCooldown = 20;
+        }
+    }
+
+    private void summonMinions(ServerLevel level) {
+        long nearby = level.getEntitiesOfClass(Monster.class, getBoundingBox().inflate(18),
+                mob -> mob != this && !(mob instanceof CorridorBoss)).size();
+        if (nearby >= 6) return;
+        String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
+        EntityType<? extends Monster> minion = switch (id) {
+            case "sporeglow_altar" -> EntityType.SPIDER;
+            case "stillwood_ancient" -> EntityType.ZOMBIE;
+            case "refract_warden" -> EntityType.DROWNED;
+            case "corridor_sovereign" -> EntityType.ENDERMITE;
+            default -> EntityType.SKELETON;
+        };
+        for (int i = 0; i < 2; i++) {
+            Monster mob = minion.create(level);
+            if (mob == null) continue;
+            mob.moveTo(getX() + (random.nextDouble() - 0.5) * 6,
+                    getY() + 1, getZ() + (random.nextDouble() - 0.5) * 6,
+                    random.nextFloat() * 360, 0);
+            mob.finalizeSpawn(level, level.getCurrentDifficultyAt(blockPosition()),
+                    MobSpawnType.EVENT, null);
+            mob.setTarget(getTarget());
+            level.addFreshEntity(mob);
+        }
+        level.sendParticles(ParticleTypes.SOUL, getX(), getY() + 1.5, getZ(),
+                30, 1.2, 0.8, 1.2, 0.03);
+        level.playSound(null, blockPosition(), SoundEvents.EVOKER_CAST_SPELL,
+                SoundSource.HOSTILE, 1.0f, 0.8f);
+    }
+
+    private void shockwave(ServerLevel level) {
+        for (Player player : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(7))) {
+            if (player.isSpectator() || player.isCreative()) continue;
+            double dx = player.getX() - getX();
+            double dz = player.getZ() - getZ();
+            double dist = Math.max(0.5, Math.sqrt(dx * dx + dz * dz));
+            player.hurt(damageSources().mobAttack(this), 4.0f);
+            player.setDeltaMovement(dx / dist * 1.1, 0.55, dz / dist * 1.1);
+            player.hurtMarked = true;
+        }
+        level.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.5, getZ(),
+                18, 2.5, 0.4, 2.5, 0.02);
+        level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(),
+                SoundSource.HOSTILE, 0.8f, 1.2f);
     }
 
     @Override
