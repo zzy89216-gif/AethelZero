@@ -69,7 +69,8 @@ public final class CorridorItems {
     private static final Set<String> KEY_ITEMS = Set.of(
             "rusted_key", "resonance_core", "chrono_core", "corridor_relic",
             "corridor_codex", "codex_page_1", "codex_page_2", "codex_page_3",
-            "codex_page_4", "codex_page_5", "ruin_compass", "spore_ward", "refracted_glider");
+            "codex_page_4", "codex_page_5", "ruin_compass", "spore_ward", "refracted_glider",
+            "rusted_lift_hook");
 
     private static void overlay(ServerPlayer player, String key, Object... args) {
         player.displayClientMessage(Component.translatable(key, args), true);
@@ -298,6 +299,34 @@ public final class CorridorItems {
             level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP,
                     SoundSource.PLAYERS, 0.6f, 1.1f);
             player.getCooldowns().addCooldown(this, 70);
+            return InteractionResultHolder.sidedSuccess(stack, false);
+        }
+    }
+
+    /** 锈蚀升降索（三章移动能力，巨构电梯的随身版）：右键向上弹射并缓降，
+     *  爬巨构高墙、回浮岛上层不用搭柱子；摔落清零，冷却防连跳上天。 */
+    public static class RustedLiftHookItem extends Item {
+        public RustedLiftHookItem(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (level.isClientSide) return InteractionResultHolder.sidedSuccess(stack, true);
+            Vec3 look = player.getLookAngle();
+            player.setDeltaMovement(look.x * 0.45, 1.15, look.z * 0.45);
+            player.hurtMarked = true;
+            player.fallDistance = 0;
+            player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 100, 0, true, false));
+            if (level instanceof ServerLevel serverLevel) {
+                serverLevel.sendParticles(ParticleTypes.END_ROD,
+                        player.getX(), player.getY() + 0.4, player.getZ(),
+                        18, 0.3, 0.6, 0.3, 0.03);
+            }
+            level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP,
+                    SoundSource.PLAYERS, 0.6f, 0.8f);
+            player.getCooldowns().addCooldown(this, 100);
             return InteractionResultHolder.sidedSuccess(stack, false);
         }
     }
