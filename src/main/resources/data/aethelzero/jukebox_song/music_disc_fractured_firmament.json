@@ -1,0 +1,10 @@
+{
+  "comparator_output": 4,
+  "description": {
+    "translate": "jukebox_song.aethelzero.music_disc_fractured_firmament"
+  },
+  "length_in_seconds": 240.0,
+  "sound_event": {
+    "sound_id": "aethelzero:music.fractured_firmament"
+  }
+}

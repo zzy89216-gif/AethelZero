@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "III",
+    "III"
+  ],
+  "key": {
+    "I": "#c:ingots/aethel_alloy"
+  },
+  "result": {
+    "id": "aethelzero:aethel_alloy_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    " S ",
+    " S "
+  ],
+  "key": {
+    "I": "aethelzero:quiet_stone",
+    "S": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "aethelzero:quiet_stone_shovel",
+    "count": 1
+  }
+}

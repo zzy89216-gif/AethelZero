@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:spore_cluster"
+  ],
+  "result": {
+    "id": "aethelzero:spore_berry",
+    "count": 3
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:glow_crystal",
+    "aethelzero:resonance_core",
+    "minecraft:music_disc_13"
+  ],
+  "result": {
+    "id": "aethelzero:music_disc_sporeglow_altar",
+    "count": 1
+  }
+}

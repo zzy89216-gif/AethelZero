@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SS",
+    "SS"
+  ],
+  "key": {
+    "S": "aethelzero:refracted_shard"
+  },
+  "result": {
+    "id": "aethelzero:refracted_glass",
+    "count": 4
+  }
+}

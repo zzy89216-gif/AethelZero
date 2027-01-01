@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": "aethelzero:polished_quiet_stone"
+  },
+  "result": {
+    "id": "aethelzero:quiet_stone_tiles",
+    "count": 4
+  }
+}

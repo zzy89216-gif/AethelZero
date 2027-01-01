@@ -3,6 +3,8 @@
   "values": [
     "aethelzero:quiet_stone_slab",
     "aethelzero:quiet_stone_brick_slab",
-    "aethelzero:still_wood_slab"
+    "aethelzero:still_wood_slab",
+    "aethelzero:polished_quiet_stone_slab",
+    "aethelzero:quiet_stone_tile_slab"
   ]
 }

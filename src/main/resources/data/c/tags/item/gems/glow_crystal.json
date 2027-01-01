@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "aethelzero:glow_crystal_block"
+    "aethelzero:glow_crystal_block",
+    "aethelzero:glow_crystal"
   ]
 }

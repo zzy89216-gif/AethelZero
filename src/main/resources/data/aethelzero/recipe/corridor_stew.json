@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:spore_berry",
+    "aethelzero:refracted_fruit",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "aethelzero:corridor_stew",
+    "count": 1
+  }
+}

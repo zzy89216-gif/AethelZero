@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aethelzero:item/music_disc_fractured_firmament"
+  }
+}

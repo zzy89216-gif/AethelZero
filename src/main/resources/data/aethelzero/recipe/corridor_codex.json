@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:codex_page_1",
+    "aethelzero:codex_page_2",
+    "aethelzero:codex_page_3",
+    "aethelzero:codex_page_4",
+    "aethelzero:codex_page_5",
+    "aethelzero:corridor_relic"
+  ],
+  "result": {
+    "id": "aethelzero:corridor_codex",
+    "count": 1
+  }
+}

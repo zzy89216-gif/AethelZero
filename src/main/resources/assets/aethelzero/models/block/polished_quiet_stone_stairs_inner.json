@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "aethelzero:block/polished_quiet_stone",
+    "top": "aethelzero:block/polished_quiet_stone",
+    "side": "aethelzero:block/polished_quiet_stone"
+  }
+}

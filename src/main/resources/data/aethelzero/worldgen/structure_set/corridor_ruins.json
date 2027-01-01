@@ -1,0 +1,58 @@
+{
+  "structures": [
+    {
+      "structure": "aethelzero:ruin_quiet_courtyard",
+      "weight": 1
+    },
+    {
+      "structure": "aethelzero:ruin_quiet_shrine",
+      "weight": 1
+    },
+    {
+      "structure": "aethelzero:ruin_refracted_pier",
+      "weight": 1
+    },
+    {
+      "structure": "aethelzero:ruin_refracted_tower",
+      "weight": 1
+    },
+    {
+      "structure": "aethelzero:ruin_rusted_foundry",
+      "weight": 1
+    },
+    {
+      "structure": "aethelzero:ruin_rusted_bridge",
+      "weight": 1
+    },
+    {
+      "structure": "aethelzero:ruin_spore_grove",
+      "weight": 1
+    },
+    {
+      "structure": "aethelzero:ruin_spore_altar",
+      "weight": 1
+    },
+    {
+      "structure": "aethelzero:ruin_firmament_spire",
+      "weight": 1
+    },
+    {
+      "structure": "aethelzero:ruin_firmament_ring",
+      "weight": 1
+    },
+    {
+      "structure": "aethelzero:ruin_archive_vault",
+      "weight": 1
+    },
+    {
+      "structure": "aethelzero:ruin_codex_library",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 28,
+    "separation": 10,
+    "salt": 20270101
+  }
+}

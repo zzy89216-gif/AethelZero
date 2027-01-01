@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "aethelzero:rusted_copper_helmet",
+    "aethelzero:rusted_copper_chestplate",
+    "aethelzero:rusted_copper_leggings",
+    "aethelzero:rusted_copper_boots",
+    "aethelzero:aethel_alloy_helmet",
+    "aethelzero:aethel_alloy_chestplate",
+    "aethelzero:aethel_alloy_leggings",
+    "aethelzero:aethel_alloy_boots"
+  ]
+}

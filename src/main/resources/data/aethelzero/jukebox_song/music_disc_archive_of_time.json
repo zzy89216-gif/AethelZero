@@ -1,0 +1,10 @@
+{
+  "comparator_output": 6,
+  "description": {
+    "translate": "jukebox_song.aethelzero.music_disc_archive_of_time"
+  },
+  "length_in_seconds": 220.0,
+  "sound_event": {
+    "sound_id": "aethelzero:music.archive_of_time"
+  }
+}

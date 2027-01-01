@@ -1,0 +1,15 @@
+{
+  "name": "aethelzero:ruin_spore_grove",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "aethelzero:ruin_spore_grove",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

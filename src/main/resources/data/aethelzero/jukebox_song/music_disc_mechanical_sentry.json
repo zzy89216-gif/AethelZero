@@ -1,0 +1,10 @@
+{
+  "comparator_output": 7,
+  "description": {
+    "translate": "jukebox_song.aethelzero.music_disc_mechanical_sentry"
+  },
+  "length_in_seconds": 208.0,
+  "sound_event": {
+    "sound_id": "aethelzero:music.mechanical_sentry"
+  }
+}

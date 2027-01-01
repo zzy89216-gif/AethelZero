@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "SCS",
+    "SSS"
+  ],
+  "key": {
+    "S": "aethelzero:chrono_shard",
+    "C": "aethelzero:chrono_core"
+  },
+  "result": {
+    "id": "aethelzero:chrono_block",
+    "count": 1
+  }
+}

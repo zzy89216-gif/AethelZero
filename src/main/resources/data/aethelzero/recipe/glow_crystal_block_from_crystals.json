@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:glow_crystal",
+    "aethelzero:glow_crystal",
+    "aethelzero:glow_crystal",
+    "aethelzero:glow_crystal"
+  ],
+  "result": {
+    "id": "aethelzero:glow_crystal_block",
+    "count": 1
+  }
+}

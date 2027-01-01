@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "aethelzero:quiet_stone_shard",
+    "aethelzero:quiet_stone_shard",
+    "aethelzero:quiet_stone_shard",
+    "aethelzero:quiet_stone_shard"
+  ],
+  "result": {
+    "id": "aethelzero:quiet_stone",
+    "count": 1
+  }
+}
