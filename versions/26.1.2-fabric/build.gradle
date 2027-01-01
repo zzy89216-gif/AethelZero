@@ -1,7 +1,7 @@
 plugins { id 'net.fabricmc.fabric-loom' version '1.18.2'; id 'maven-publish' }
 version = project.mod_version
 group = 'com.aethelzero'
-base { archivesName = 'aethelzero-26.2-fabric' }
+base { archivesName = 'aethelzero-26.1.2-fabric' }
 repositories { mavenCentral() }
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"

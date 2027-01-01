@@ -124,8 +124,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - mc: "26.2"
-            dir: versions/26.2-fabric
+          - mc: "26.1.2"
+            dir: versions/26.1.2-fabric
           - mc: "26.3"
             dir: versions/26.3-fabric
     steps:
