@@ -1,0 +1,36 @@
+{
+  "display": {
+    "icon": {
+      "id": "aethelzero:rusted_lift_hook"
+    },
+    "title": {
+      "translate": "advancement.aethelzero.lift_hook"
+    },
+    "description": {
+      "translate": "advancement.aethelzero.lift_hook.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "has": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "aethelzero:rusted_lift_hook"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has"
+    ]
+  ],
+  "parent": "aethelzero:glider"
+}

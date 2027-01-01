@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "IGI",
+    " I "
+  ],
+  "key": {
+    "I": "aethelzero:rusted_copper_ingot",
+    "G": "aethelzero:glow_crystal"
+  },
+  "result": {
+    "id": "aethelzero:rusted_lift_hook",
+    "count": 1
+  }
+}

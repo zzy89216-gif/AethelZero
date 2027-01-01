@@ -205,5 +205,9 @@
   "message.aethelzero.glider_ground": "The glider opens mid-air. Jump off the island first, then right-click.",
   "message.aethelzero.boss_ngplus": "New Game+ : it recognizes the Corridor Codex. Health, damage and drops are upgraded.",
   "advancement.aethelzero.glider": "Wings of Refraction",
-  "advancement.aethelzero.glider.desc": "Craft a Refracted Glider and glide between islands"
+  "advancement.aethelzero.glider.desc": "Craft a Refracted Glider and glide between islands",
+  "item.aethelzero.rusted_lift_hook": "Rusted Lift Hook",
+  "jei.aethelzero.info.rusted_lift_hook": "Rusted Lift Hook: right-click to launch upward with slow falling, for megastructure walls without pillaring. 5s cooldown. Kept on death.",
+  "advancement.aethelzero.lift_hook": "Hook of the Megastructure",
+  "advancement.aethelzero.lift_hook.desc": "Craft a Rusted Lift Hook and rise up the megastructure walls"
 }

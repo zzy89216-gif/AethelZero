@@ -205,5 +205,9 @@
   "message.aethelzero.glider_ground": "滑翔翼要在空中展开。先跳下浮岛再右键。",
   "message.aethelzero.boss_ngplus": "二周目强化：它认出了回廊典籍，生命与攻击提升，掉落升级。",
   "advancement.aethelzero.glider": "折光之翼",
-  "advancement.aethelzero.glider.desc": "做出折光滑翔翼，空中右键滑翔跨岛"
+  "advancement.aethelzero.glider.desc": "做出折光滑翔翼，空中右键滑翔跨岛",
+  "item.aethelzero.rusted_lift_hook": "锈蚀升降索",
+  "jei.aethelzero.info.rusted_lift_hook": "锈蚀升降索：右键向上弹射并缓降，爬巨构高墙不用搭柱子，冷却 5 秒。死亡不掉。",
+  "advancement.aethelzero.lift_hook": "巨构之索",
+  "advancement.aethelzero.lift_hook.desc": "做出锈蚀升降索，右键升上巨构高墙"
 }
