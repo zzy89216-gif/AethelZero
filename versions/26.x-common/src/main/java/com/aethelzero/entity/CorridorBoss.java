@@ -107,11 +107,11 @@ public class CorridorBoss extends Monster {
         if (nearby >= 6) return;
         String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(getType()).getPath();
         EntityType<? extends Monster> minion = switch (id) {
-            case "sporeglow_altar" -> EntityType.SPIDER;
-            case "stillwood_ancient" -> EntityType.ZOMBIE;
-            case "refract_warden" -> EntityType.DROWNED;
-            case "corridor_sovereign" -> EntityType.ENDERMITE;
-            default -> EntityType.SKELETON;
+            case "sporeglow_altar" -> (EntityType<? extends Monster>) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("spider"));
+            case "stillwood_ancient" -> (EntityType<? extends Monster>) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("zombie"));
+            case "refract_warden" -> (EntityType<? extends Monster>) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("drowned"));
+            case "corridor_sovereign" -> (EntityType<? extends Monster>) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("endermite"));
+            default -> (EntityType<? extends Monster>) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("skeleton"));
         };
         for (int i = 0; i < 2; i++) {
             Monster mob = minion.create(level, null, blockPosition(), EntitySpawnReason.EVENT, false, false);
@@ -138,7 +138,7 @@ public class CorridorBoss extends Monster {
             double dist = Math.max(0.5, Math.sqrt(dx * dx + dz * dz));
             player.hurtServer(level, damageSources().mobAttack(this), 4.0f);
             player.setDeltaMovement(dx / dist * 1.1, 0.55, dz / dist * 1.1);
-            player.hurtMarked = true;
+            if (player instanceof ServerPlayer serverPlayer) serverPlayer.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(serverPlayer));
         }
         level.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.5, getZ(),
                 18, 2.5, 0.4, 2.5, 0.02);

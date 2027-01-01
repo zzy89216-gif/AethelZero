@@ -28,10 +28,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.AxeItem;
-import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -283,7 +280,7 @@ public class AethelZero implements ModInitializer {
                 if (!player.onGround() && player.getDeltaMovement().y < -0.5) {
                     player.setDeltaMovement(player.getDeltaMovement().multiply(1.0, AethelZeroConfig.slowFallFactor, 1.0));
                     // 服务端改速度必须标记同步，否则客户端预测会回弹（联机尤其明显）。
-                    player.hurtMarked = true;
+                    if (player instanceof ServerPlayer serverPlayer) serverPlayer.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(serverPlayer));
                     player.fallDistance *= AethelZeroConfig.fallDistanceFactor;
                 }
                 CorridorItems.tickWard(player, player.getInventory().contains(new ItemStack(SPORE_WARD)));

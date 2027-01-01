@@ -43,7 +43,6 @@ public final class CorridorItems {
             .build();
     public static final FoodProperties CORRIDOR_STEW_FOOD = new FoodProperties.Builder()
             .nutrition(10).saturationModifier(0.9f)
-            .effect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 1), 1.0f)
             .build();
 
     public static final Consumable SPORE_BERRY_CONSUMABLE = Consumables.defaultFood()
@@ -51,7 +50,7 @@ public final class CorridorItems {
     public static final Consumable REFRACTED_FRUIT_CONSUMABLE = Consumables.defaultFood()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 300, 0), 1.0f)).build();
     public static final Consumable SAP_BOTTLE_CONSUMABLE = Consumables.defaultFood()
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 300, 0), 1.0f)).build();
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.SPEED, 300, 0), 1.0f)).build();
     public static final Consumable CORRIDOR_STEW_CONSUMABLE = Consumables.defaultFood()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 1), 1.0f))
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0), 1.0f)).build();
@@ -84,12 +83,12 @@ public final class CorridorItems {
             int sector = (int) Math.floor(((Math.atan2(dx, dz) * 180.0 / Math.PI) + 360.0 + 22.5) / 45.0) % 8;
             int layer = player.getY() < 24 ? 0 : player.getY() < 92 ? 1
                     : player.getY() < 164 ? 2 : player.getY() < 236 ? 3 : 4;
-            player.displayClientMessage(Component.translatable(
+            ((ServerPlayer) player).sendOverlayMessage(Component.translatable(
                     "message.aethelzero.compass",
                     Component.translatable("message.aethelzero.direction." + dirs[sector]),
                     distance,
                     Component.translatable("message.aethelzero.layer." + layer),
-                    (int) player.getY()), true);
+                    (int) player.getY()));
             level.playSound(null, player.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP,
                     SoundSource.PLAYERS, 0.5f, 1.4f);
             player.getCooldowns().addCooldown(stack, 20);
@@ -109,7 +108,7 @@ public final class CorridorItems {
             if (level.isClientSide()) return InteractionResult.SUCCESS;
             Vec3 look = player.getLookAngle();
             player.setDeltaMovement(look.x * 1.35, Math.max(0.42, look.y * 0.9 + 0.35), look.z * 1.35);
-            player.hurtMarked = true;
+            if (player instanceof ServerPlayer serverPlayer) serverPlayer.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(serverPlayer));
             player.fallDistance = 0;
             if (level instanceof ServerLevel serverLevel) {
                 serverLevel.sendParticles(ParticleTypes.END_ROD,
@@ -148,8 +147,8 @@ public final class CorridorItems {
                     dest.getZ() + 0.5, Set.of(), player.getYRot(), player.getXRot(), false);
             serverPlayer.setDeltaMovement(0, 0, 0);
             serverPlayer.fallDistance = 0;
-            player.displayClientMessage(
-                    Component.translatable("message.aethelzero.codex_return"), true);
+            serverPlayer.sendOverlayMessage(
+                    Component.translatable("message.aethelzero.codex_return"));
             player.getCooldowns().addCooldown(stack, 600);
             return InteractionResult.SUCCESS;
         }
