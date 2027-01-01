@@ -1,6 +1,6 @@
 # 贡献说明
 
-欢迎提议题和 PR。先说清现状：本项目目前是设计阶段，仓库只有设计文档，还没有可运行代码（见 README 路线图 M1）。
+欢迎提议题和 PR。现状：1.21.1 Fabric 主版本与 NeoForge 移植已预发布、未真机验证；改内容前先读 [docs/contracts.md](docs/contracts.md) 与 [HANDOFF.md](HANDOFF.md)。
 
 ## 提议题
 
@@ -13,10 +13,10 @@
 - main 有分支保护，必须走 PR，不能直接推。
 - 一个 PR 只做一件事，改动尽量小。
 - 正文写清改了什么、怎么验证；没验证的明说。
-- CI 三条：文档检查（内部链接与格式）、资源与配置校验（JSON/YAML 能解析、资源路径全小写、语言文件对齐、模型贴图引用存在、许可证头只警告）、构建（有 Gradle 工程后自动真构建并上传 jar，没有就跳过不假装）。本地可先跑 `python3 scripts/ci/check_docs.py` 和 `python3 scripts/ci/check_resources.py`。
+- CI 四条：文档、资源校验、Fabric 构建、NeoForge 构建，须全绿。本地先跑 `scripts/ci/` 下四个检查（见 [scripts/README.md](scripts/README.md)）。
 - 资源文件放 `src/main/resources/assets/aethelzero/` 与 `data/aethelzero/`，路径全小写不带空格；语言文件 `lang/en_us.json` 与 `zh_cn.json` 键尽量对齐。
 - Java 文件建议带许可证头：`// SPDX-License-Identifier: LGPL-3.0-only`。
-- 发版打 `v*` tag 触发 Release 工作流构建上传 jar；没有工程前打 tag 会明确报错，不会假发版。
+- 发版打 `v*` tag 触发 Release 工作流构建上传双加载器 jar，文件名带游戏版本与加载器。
 
 ## 许可证
 

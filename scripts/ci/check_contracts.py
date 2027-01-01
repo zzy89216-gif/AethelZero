@@ -135,6 +135,19 @@ dim_biomes = {b["biome"].split(":", 1)[1]
 if dim_biomes != biome_files:
     err(f"维度群系与群系文件不一致 dim={sorted(dim_biomes)} files={sorted(biome_files)}")
 
+# 自有维度生成引用对齐（不借主世界 noise_settings）
+if dim["generator"].get("settings") != "aethelzero:aethelzero":
+    err("维度未使用自有 noise_settings aethelzero:aethelzero")
+for kind in ("noise_settings", "noise", "density_function", "configured_feature", "placed_feature"):
+    if not list((data / f"aethelzero/worldgen/{kind}").glob("*.json")):
+        err(f"缺 worldgen/{kind}")
+for p in sorted((data / "aethelzero/worldgen").rglob("*.json")):
+    text = p.read_text(encoding="utf-8")
+    for ref in re.findall(r'"aethelzero:([a-z0-9_]+)"', text):
+        known = set(blocks) | biome_names | {q.stem for q in (data / "aethelzero/worldgen").rglob("*.json")} | {q.stem for q in (data / "aethelzero/tags").rglob("*.json")}
+        if ref not in known and ref != "aethelzero":
+            err(f"{p.relative_to(root)}: worldgen 引用不存在 aethelzero:{ref}")
+
 # 结构四处对齐 + Jigsaw 上限
 structures = {p.stem for p in (data / "aethelzero/worldgen/structure").glob("*.json")}
 pools = {p.stem for p in (data / "aethelzero/worldgen/template_pool").glob("*.json")}

@@ -163,5 +163,9 @@
   "advancement.aethelzero.codex": "回廊承认你",
   "advancement.aethelzero.codex.desc": "合成回廊典籍",
   "advancement.aethelzero.discs": "时之档案",
-  "advancement.aethelzero.discs.desc": "集齐八张唱片"
+  "advancement.aethelzero.discs.desc": "集齐八张唱片",
+  "entity.aethelzero.stillwood_ancient": "苍木古卫",
+  "entity.aethelzero.refract_warden": "折光守望者",
+  "item.aethelzero.stillwood_ancient_spawn_egg": "苍木古卫刷怪蛋",
+  "item.aethelzero.refract_warden_spawn_egg": "折光守望者刷怪蛋"
 }

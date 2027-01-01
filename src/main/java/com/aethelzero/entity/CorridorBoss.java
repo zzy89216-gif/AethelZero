@@ -27,9 +27,21 @@ public class CorridorBoss extends Monster {
 
     public CorridorBoss(EntityType<? extends Monster> type, Level level) {
         super(type, level);
-        this.bossEvent = new ServerBossEvent(getDisplayName(),
-                BossEvent.BossBarColor.PURPLE, BossEvent.BossBarOverlay.PROGRESS);
+        this.bossEvent = new ServerBossEvent(getDisplayName(), barColor(type),
+                BossEvent.BossBarOverlay.NOTCHED_10);
+        this.bossEvent.setDarkenScreen(true);
         this.xpReward = 200;
+    }
+
+    /** 每个 Boss 专属血条颜色，与贴图发光色对应。 */
+    private static BossEvent.BossBarColor barColor(EntityType<?> type) {
+        String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type).getPath();
+        return switch (id) {
+            case "mechanical_sentry" -> BossEvent.BossBarColor.YELLOW;
+            case "sporeglow_altar", "stillwood_ancient" -> BossEvent.BossBarColor.GREEN;
+            case "refract_warden" -> BossEvent.BossBarColor.BLUE;
+            default -> BossEvent.BossBarColor.PURPLE;
+        };
     }
 
     public static AttributeSupplier.Builder createAttributes(double health, double damage, double speed) {
@@ -62,6 +74,9 @@ public class CorridorBoss extends Monster {
         super.customServerAiStep();
         bossEvent.setProgress(getHealth() / getMaxHealth());
         int phase = phase();
+        bossEvent.setName(getDisplayName().copy().append(
+                Component.literal(" · " + new String[]{"I", "II", "III"}[phase - 1])));
+        if (phase == 3) bossEvent.setColor(BossEvent.BossBarColor.RED);
         var speed = getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.setBaseValue(0.28 + phase * 0.04);
     }

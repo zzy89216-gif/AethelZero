@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "aethelzero:quiet_stone",
+    "aethelzero:quiet_stone_bricks",
+    "aethelzero:quiet_stone_tiles",
+    "aethelzero:polished_quiet_stone",
+    "aethelzero:chiseled_quiet_stone",
+    "aethelzero:rusted_copper_block",
+    "aethelzero:chrono_block"
+  ]
+}

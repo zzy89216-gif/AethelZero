@@ -163,5 +163,9 @@
   "advancement.aethelzero.codex": "The Corridor Admits You",
   "advancement.aethelzero.codex.desc": "Craft the corridor codex",
   "advancement.aethelzero.discs": "Archive of Time",
-  "advancement.aethelzero.discs.desc": "Collect all eight discs"
+  "advancement.aethelzero.discs.desc": "Collect all eight discs",
+  "entity.aethelzero.stillwood_ancient": "Stillwood Ancient",
+  "entity.aethelzero.refract_warden": "Refract Warden",
+  "item.aethelzero.stillwood_ancient_spawn_egg": "Stillwood Ancient Spawn Egg",
+  "item.aethelzero.refract_warden_spawn_egg": "Refract Warden Spawn Egg"
 }

@@ -1,7 +1,20 @@
 # 交接文档
 
+## 仓库地图（先看这里，别乱翻）
+- `src/`：1.21.1 Fabric 主版本代码与资源（assets/data）。
+- `versions/1.21.1-neoforge/`：NeoForge 移植工程，共享数据资源；其余 `versions/*` 只是占位说明。
+- `docs/`：契约、机制、剧情、兼容、版本矩阵，索引见 [docs/README.md](docs/README.md)。
+- `scripts/`：CI 校验、Datagen、贴图重绘，索引见 [scripts/README.md](scripts/README.md)。
+- `.github/`：CI/Release 工作流、议题与 PR 模板。
+
+## 接手硬约束
+1. 仅在当前 1.21.1 范围内改代码，不主动动 1.20.1 / 26.1.2 / 26.4.1 构建配置。
+2. 每次改动单分支 + PR + CI 全绿；禁止把未真机验证项写入“已完成/已稳定”。
+3. 新资产须原创，代码 LGPL-3.0，美术/模型/音频/剧情保留所有权利。
+4. 更新发版或项目状态时，同步 zhou 的 GitHub 个人主页。
+
 ## 现在到哪
-- 0.4.0 预发布：1.21.1 Fabric 主版本 + 1.21.1 NeoForge 移植，两版共享数据和资源。物品注册表 96（41 方块、44 新物品含唱片与残页、3 刷怪蛋等）。
+- 0.4.0 预发布：1.21.1 Fabric 主版本 + 1.21.1 NeoForge 移植，两版共享数据和资源。物品注册表 98（41 方块、44 新物品含唱片与残页、5 个 Boss 刷怪蛋等）；5 个 Boss 每群系一位、专属血条颜色与阶段刻度；自有维度噪声与垂直分层、矿石生态自然生成（未真机验证）。
 - 已做：维度入口、安全平台、安全锚点保存、测试遗迹、12 座 Jigsaw 遗迹结构、12 首原创配乐（群系音乐+8 唱片）、原创像素材质（方块/物品 16×16、生物 64×64，scripts/redraw_textures.py 可复现）、典籍残页剧情、配置、与原版互通、JEI/Sodium/地图/Trinkets/Curios/Mod Menu/Cloth Config 兼容、Create 条件配方。jar 体积主要来自 12 首配乐（响度归一约 -18 LUFS、首尾淡化），贴图已降回原版尺寸，不凑体积。
 - 26.4.1 NeoForge 暂缓，等稳定版；1.20.1 Forge、26.1.2 还没移植；1.12.2 不做了，见 [docs/versions.md](docs/versions.md)。
 
@@ -141,3 +154,5 @@
 提 Issue 或 PR 前先看 [贡献说明](CONTRIBUTING.md)。
 
 此文案由 Muse Spark 1.3 编辑
+
+> 更新提醒：本仓库更新（发版、版本或项目状态变化）时，记得同步更新 zhou 的 GitHub 个人主页（`zzy89216-gif/zzy89216-gif` Profile README）。
