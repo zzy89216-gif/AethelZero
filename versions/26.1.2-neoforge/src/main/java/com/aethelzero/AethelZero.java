@@ -206,7 +206,7 @@ public class AethelZero {
                         .sized(1.2f, 2.6f).clientTrackingRange(10)
                         .build(ResourceKey.create(Registries.ENTITY_TYPE, id(name))));
         ITEMS.registerItem(name + "_spawn_egg",
-                props -> new SpawnEggItem(props.spawnEgg(type.get())), new Item.Properties());
+                props -> new SpawnEggItem(props.spawnEgg(type.get())), Item.Properties::new);
         BOSS_ATTRIBUTES.put(name, new double[]{health, damage, speed});
         return type;
     }
@@ -229,7 +229,7 @@ public class AethelZero {
     private static DeferredBlock<Block> registerBlock(String name,
                                        java.util.function.Function<BlockBehaviour.Properties, Block> factory,
                                        BlockBehaviour.Properties properties) {
-        DeferredBlock<Block> block = BLOCKS.registerBlock(name, factory, properties);
+        DeferredBlock<Block> block = BLOCKS.registerBlock(name, factory, () -> properties);
         ITEMS.registerSimpleBlockItem(name, block);
         return block;
     }
@@ -237,7 +237,7 @@ public class AethelZero {
     private static DeferredItem<Item> registerItem(String name,
                                      java.util.function.Function<Item.Properties, Item> factory,
                                      Item.Properties properties) {
-        return ITEMS.registerItem(name, factory, properties);
+        return ITEMS.registerItem(name, factory, () -> properties);
     }
 
     private static DeferredHolder<SoundEvent, SoundEvent> registerSound(String name) {
