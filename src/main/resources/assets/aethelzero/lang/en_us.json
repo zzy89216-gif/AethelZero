@@ -143,5 +143,9 @@
   "jei.aethelzero.info.codex_page_3": "Page III: Sporeglow is not light but breath. A ward lets you linger in the rift a little longer.",
   "jei.aethelzero.info.codex_page_4": "Page IV: Above the firmament there is no sky, only a fractured star ring and the Sovereign echo.",
   "jei.aethelzero.info.codex_page_5": "Page V: The chrono core is not the end. Put the five pages with the relic and the codex closes itself.",
-  "jei.aethelzero.info.corridor_codex": "Crafted from the five codex pages and the corridor relic. Story in docs/story.md."
+  "jei.aethelzero.info.corridor_codex": "Crafted from the five codex pages and the corridor relic. Story in docs/story.md.",
+  "entity.aethelzero.stillwood_ancient": "Stillwood Ancient",
+  "entity.aethelzero.refract_warden": "Refract Warden",
+  "item.aethelzero.stillwood_ancient_spawn_egg": "Stillwood Ancient Spawn Egg",
+  "item.aethelzero.refract_warden_spawn_egg": "Refract Warden Spawn Egg"
 }

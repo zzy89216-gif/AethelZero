@@ -215,6 +215,8 @@ public class AethelZero {
     public static final DeferredHolder<EntityType<?>, EntityType<CorridorBoss>> MECHANICAL_SENTRY = boss("mechanical_sentry");
     public static final DeferredHolder<EntityType<?>, EntityType<CorridorBoss>> SPOREGLOW_ALTAR = boss("sporeglow_altar");
     public static final DeferredHolder<EntityType<?>, EntityType<CorridorBoss>> CORRIDOR_SOVEREIGN = boss("corridor_sovereign");
+    public static final DeferredHolder<EntityType<?>, EntityType<CorridorBoss>> STILLWOOD_ANCIENT = boss("stillwood_ancient");
+    public static final DeferredHolder<EntityType<?>, EntityType<CorridorBoss>> REFRACT_WARDEN = boss("refract_warden");
 
     private static DeferredHolder<EntityType<?>, EntityType<CorridorBoss>> boss(String name) {
         DeferredHolder<EntityType<?>, EntityType<CorridorBoss>> type = ENTITIES.register(name,
@@ -243,6 +245,8 @@ public class AethelZero {
             event.put(MECHANICAL_SENTRY.get(), CorridorBoss.createAttributes(200, 8, 0.30).build());
             event.put(SPOREGLOW_ALTAR.get(), CorridorBoss.createAttributes(320, 11, 0.32).build());
             event.put(CORRIDOR_SOVEREIGN.get(), CorridorBoss.createAttributes(500, 15, 0.34).build());
+            event.put(STILLWOOD_ANCIENT.get(), CorridorBoss.createAttributes(260, 9, 0.29).build());
+            event.put(REFRACT_WARDEN.get(), CorridorBoss.createAttributes(300, 10, 0.31).build());
         });
         modBus.addListener((BuildCreativeModeTabContentsEvent event) -> {
             if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
